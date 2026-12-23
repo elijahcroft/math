@@ -26,6 +26,11 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | 3/4 of the maximin share on a cycle, Lonc, Truszczynski 2020 | Survived short searches with 4 to 7 agents |
 | Tax rate 1/7 for bin packing games, Kern, Qiu 2012 | Survived; largest ratio found 1.159, below 7/6 |
 | Complete and EF1 reviewer assignments, Payan, Zick 2022, Conj. 3.1 | No example in 1.95 million small random cases; open |
+| Clumsy packing of the 3x6 rectangle, Miller, O'Connor, Shank 2022, Question 4.1 | 6, not 8: [clumsy-packing](clumsy-packing) |
+| Influence number of the minimum spanning tree at most 8, Biniaz, Maheshwari, Smid | Survived about 10 minutes of annealing with 10 to 18 points |
+| Spanning trees of degree at most 3 or 4 in the plane, Fekete and co-authors 1997, Conj. 7 | Survived for 5 to 8 points; the conjectured ratios are reached |
+| Rectilinear crossings of regular graphs, Alpert, Feder, Harborth 2009, Conj. 3.3 | Survived; exact for 8 points in convex position and degree 4 |
+| Tatami tilings, Erickson, Ruskey, Schurch, Woodcock 2011, Conj. 1 and 2 | Hold up to height 16 (the authors had 11); degrees for 12 to 16 modulo a large prime |
 | Leximin allocates at least half of the units, Kurokawa, Procaccia, Shah 2015/2018, Conjecture 13 | Proved: [leximin-allocations](leximin-allocations) |
 | Equalising vaccination strategy, Ball, Mollison, Scalia-Tomba 1997 | Proved for households of up to 11, open beyond: [equalising-strategy](equalising-strategy) |
 | Growth-rate number against vaccination number, arXiv:1410.4469, Appendix F | Proved: [reproduction-numbers](reproduction-numbers) |
