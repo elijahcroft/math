@@ -27,6 +27,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Weighted fair sequences, Conjecture 1 (Pessoa, Aloise, Cabral, Comput. Oper. Res. 91, 2018) | Open, being worked on by two agents. Held in exact searches with 3 to 7 symbols; the obvious exchange argument fails at length 15 |
 | Local-global conjecture for weighted completion times to a power below 1 (arXiv:1304.6188) | Open. Held in 232,463 random cases (floating point) |
 | Smallest variance first for appointments with exponential service times | Open for 3 or more patients. Held in small tests |
+| Search game with booby traps, arXiv:1903.12231, Conjecture 15 | **False:** [booby-traps](booby-traps) |
+| Partition strategy for one booby trap on stars and trees (arXiv:2412.01688) | Open. Held in about 750 floating point cases |
+| Best pure sequence for searching two boxes (arXiv:2306.10908, Conjecture 21) | Open. An AI agent has a short proof for m = 3, not checked. Held numerically for m up to 8 |
+| Berry's Conjecture B on two-armed bandits (1972) | Open. Held in about 1,900 floating point cases |
 | Feldman bandit with three or more arms (Nouiehed and Ross, J. Appl. Probab. 55, 2018) | Open. Held for 3 to 5 arms and short horizons |
 | Consensus is fastest on the complete graph (arXiv:1511.05435) | Open. Held on all graphs with up to 6 vertices |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
