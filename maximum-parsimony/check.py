@@ -53,3 +53,17 @@ for n, k, R in ((10, 2, 150), (11, 2, 150), (13, 3, 60), (14, 3, 60), (15, 3, 60
             if splits(U) == splits(T): continue
             d = int(score(U, n)[A].astype(int).sum()) - k * int(A.sum()); neg += d <= 0; m = d if m is None else min(m, d)
     print('n = %d, k = %d (6k-2 = %d): smallest total(T\') - total(T) = %d, cases <= 0: %d' % (n, k, 6 * k - 2, m, neg), flush=True)
+def cat(L):                                     # caterpillar on the leaves L
+    t = L[0]
+    for x in L[1:]: t = (t, x)
+    return t
+for n in range(6, 16):                          # Theorem 3: swap two of the four subtrees around an edge; leaf 0 sits in the first one
+    k = n // 3; sz = (1, 1, 2, 2) if n == 6 else (2, 2, 2, n - 6); L = list(range(n)); P = []; i = 0
+    for z in sz: P.append(L[i:i + z]); i += z
+    A, B, C, D = P; a = A[1:]
+    tree = lambda p, q, r: (0, ((a[0], (p, (q, r))) if a else (p, (q, r))))
+    b, c, d = cat(B), cat(C), cat(D); X = score(tree(b, c, d), n); Y = score(tree(c, b, d), n)
+    out = []
+    for j in ((n - 3) // 3, k):
+        if j >= 1: s = X == j; out.append((j, int(Y[s].astype(int).sum()) - j * int(s.sum())))
+    print('n = %d, one swap, sizes %s: (k, total(T\') - total(T)) =' % (n, sz), out)

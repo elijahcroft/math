@@ -3,7 +3,7 @@
 **Conjecture.** Fischer (2019), stated as Conjecture 1 in arXiv:2403.01282. Let T be a binary tree with n labelled leaves (species). A *character* gives each leaf one of two states. Its score on a tree is the least number of
 changes along the edges that explains it. Let A_k(T) be all characters with score exactly k on T. If 1 <= k < n/4, then T is the only tree with the smallest total score on A_k(T).
 
-**Status: still open in general.** Found in the literature: k = 1; k = 2 with n >= 9; and, for n >= 12k, against trees that differ by one local swap (NNI). What is proved here:
+**Status: still open in general.** Known before: k = 1 (Buneman); k = 2 with n >= 9 (Fischer 2019); and, for n >= 12k, against trees that differ by one local swap (NNI). What is proved here:
 
 1. **Theorem 2.** The conjecture holds against **every** other tree when **n >= 6k-2**.
 2. **Theorem 3.** Against trees one local swap away it holds for every n >= 3k+3, and that bound cannot be improved for any n >= 6.
@@ -50,5 +50,7 @@ and (1,1,2,2) for n = 6, give a_(k-1) < a_(k-2). QED
 
 ## Status
 - **Checked:** found by an AI agent (Claude Opus) and followed line by line by a second instance of the same model, with a separate program. `check.py` tests Lemma 1 on random trees with up to 12 leaves and all characters, and compares
-  totals for up to 17 leaves; no violation. Theorem 3 uses a formula taken from the cited paper. Not peer reviewed.
-- **Newness:** a check is running. The agent found nothing like these theorems in the two main papers or by web search.
+  totals for up to 17 leaves; no violation. It also confirms that the bound in Theorem 3 is sharp for 6 to 15 leaves. Theorem 3 uses a formula taken from the cited paper. Not peer reviewed.
+- **Newness:** no proof against all trees for any k >= 3 and no counterexample found by 23 December 2026. Checked: Fischer 2019 (arXiv:1808.07098), arXiv:2403.01282, 2111.04385 (listing only), 2303.03238, 2408.07011, 2610.41725, the works
+  citing them by title, and web searches. For one swap the best published range found is n > 9k-11+sqrt(9k^2-22k+17), about 12k (arXiv:2403.01282, Theorem 3). Not read: the journal versions.
+- A related question, whether A_k(T) determines T at all, is settled: it does for n >= 2k+3 (Wilde and Fischer, arXiv:2408.07011).

@@ -1,5 +1,8 @@
 # Worst-case interpolation error with complex nodes: a conjecture that fails for odd derivatives
 
+> **The disproof is not new.** The conjecture was refuted first, for n = 2 and k = 1, in the public collection [trureturing](https://github.com/the-omega-institute/trureturing/pull/11705), merged on 1 October 2026. We found that out after
+> writing this page. We have not found the extension to all even n and all odd k, or the point about monomials, anywhere else.
+
 **Source.** Ostrovskii and Shcherbakov, arXiv:2508.13554v2 (August 2025), Section 6.
 
 **Setting.** g is an entire function whose n-th derivative is at most 1 in size on the closed unit disc D. It is interpolated at n nodes z_1, ..., z_n in D by a polynomial G of degree below n. Let f(z) = (z-z_1)...(z-z_n). The nodes are
@@ -21,4 +24,4 @@ g'' = (24+575z-24z^2)/577 is at most 1 in size on D, since 575^2+48^2 = 577^2, a
 
 **What may survive.** For even k no failure was found (floating point, n = 4, 6, 8), and k = 0 is true. The authors' own checks at z = 1 were for even k.
 
-**Status.** Found by AI agents (Claude Opus), then followed by hand by another instance of the same model. `check.py` does the examples in exact fractions. A newness check is running. A small result. Not peer reviewed.
+**Status.** Found by AI agents (Claude Opus), then followed by hand by another instance of the same model. `check.py` does the examples in exact fractions. A small result. Not peer reviewed.

@@ -10,7 +10,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Simplices, "exactly one exists" (Integers 24 (2024), #A60) | "At most one" settled by others; "at least one" fails too: [simplex-no-solution](simplex-no-solution) |
 | Laplacian energy, arXiv:2611.03879v2, row 40 | Settled by others on 11 December; smaller example here: [laplacian-energy](laplacian-energy) |
 | Gupta-Osogami moment conjecture for queues | False: [queue-moments](queue-moments) |
-| Interpolation, arXiv:2508.13554v2, Section 6 | Conjecture 6.1 is false for odd derivatives: [interpolation-errors](interpolation-errors). Even derivatives open. An AI agent also has a computer-assisted proof of Conjecture 6.3 for k = n-1, not rechecked here |
+| Interpolation, arXiv:2508.13554v2, Section 6 | Conjecture 6.1 is false for odd derivatives: [interpolation-errors](interpolation-errors). **Disproved first by others** (trureturing, 1 October 2026, n = 2). Even derivatives open. An AI agent also has a computer-assisted proof of Conjecture 6.3 for k = n-1, not rechecked here |
 | Maximum parsimony, arXiv:2403.01282, Conjecture 1 | Proved for n >= 6k-2: [maximum-parsimony](maximum-parsimony). Open for 4k+1 <= n <= 6k-3 |
 | Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
 | Bursty arrivals (MMPP), arXiv:1905.01736, Conjectures 4.1 and 4.2 | The first is true and the second is false, but **both were settled by others first** (He 2021; Shmalo, November 2026): [bursty-arrivals](bursty-arrivals) |
