@@ -1,0 +1,94 @@
+checking Defs
+checking General
+checking Example
+checking Main
+checking Bound
+checking Sanity
+CoreAuction\Sanity.lean:45:4: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+checking Audit
+def CoreAuction.PaymentRisesNoFasterThanBid : Prop :=
+∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+  (b : N → ℝ) (W : Finset N) (j : ↥W) (x : ℝ),
+  (∀ (i : N), 0 ≤ b i) →
+    b ↑j < x →
+      Efficient S b W →
+        Efficient S (Function.update b (↑j) x) W → payment S (Function.update b (↑j) x) W j - payment S b W j ≤ x - b ↑j
+def CoreAuction.MarginalIncentiveAtMostOne : Prop :=
+∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+  (b : N → ℝ) (W : Finset N) (j : ↥W) (m : ℝ),
+  (∀ (i : N), 0 ≤ b i) →
+    Efficient S b W →
+      HasDerivWithinAt (fun x => payment S (Function.update b (↑j) x) W j) m (Set.Ici (b ↑j)) (b ↑j) → m ≤ 1
+conjecture_false : ¬PaymentRisesNoFasterThanBid
+'CoreAuction.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+derivative_conjecture_false : ¬MarginalIncentiveAtMostOne
+'CoreAuction.derivative_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@counterexample : ∀ {t : ℝ},
+  3 ≤ t →
+    t ≤ 4 →
+      (∀ (i : Fin 15), (Example.S i).Nonempty) ∧
+        (∀ (i : Fin 15), 0 < Example.bids t i) ∧
+          (∀ (T : Finset (Fin 15)), Efficient Example.S (Example.bids t) T ↔ T = Example.W) ∧
+            payment Example.S (Example.bids t) Example.W Example.buyer0 = (6 * t - 8) / 5
+'CoreAuction.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+counterexample_relational : (∃ p,
+    IsClosestCorePoint Example.S (Example.bids 3) Example.W (vickrey Example.S (Example.bids 3) Example.W) p) ∧
+  (∃ p', IsClosestCorePoint Example.S (Example.bids 4) Example.W (vickrey Example.S (Example.bids 4) Example.W) p') ∧
+    ∀ (p p' : ↥Example.W → ℝ),
+      IsClosestCorePoint Example.S (Example.bids 3) Example.W (vickrey Example.S (Example.bids 3) Example.W) p →
+        IsClosestCorePoint Example.S (Example.bids 4) Example.W (vickrey Example.S (Example.bids 4) Example.W) p' →
+          p Example.buyer0 = 2 ∧ p' Example.buyer0 = 16 / 5
+'CoreAuction.counterexample_relational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hasDerivAt_payment : ∀ {t : ℝ},
+  3 < t →
+    t < 4 →
+      HasDerivAt
+        (fun x => payment Example.S (Function.update (Example.bids t) (↑Example.buyer0) x) Example.W Example.buyer0)
+        (6 / 5) t
+'CoreAuction.hasDerivAt_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@payment_spec : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] {S : N → Finset M}
+  {b : N → ℝ} {W : Finset N}, Efficient S b W → IsClosestCorePoint S b W (vickrey S b W) (payment S b W)
+'CoreAuction.payment_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@payment_unique : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] {S : N → Finset M}
+  {b : N → ℝ} {W : Finset N} {p : ↥W → ℝ}, IsClosestCorePoint S b W (vickrey S b W) p → payment S b W = p
+'CoreAuction.payment_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@vickrey_isGreatest : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N} (j : ↥W),
+  IsGreatest {x | ∃ T, Feasible S T ∧ ↑j ∉ T ∧ x = ∑ i ∈ T, b i - ∑ i ∈ W.erase ↑j, b i} (vickrey S b W j)
+'CoreAuction.vickrey_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+increment_implies_derivative : PaymentRisesNoFasterThanBid → MarginalIncentiveAtMostOne
+'CoreAuction.increment_implies_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@payment_rise_le : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N},
+  Efficient S b W →
+    ∀ (j : ↥W) {x : ℝ},
+      b ↑j ≤ x → payment S (Function.update b (↑j) x) W j - payment S b W j ≤ max 1 (√(↑W.card - 1) / 2) * (x - b ↑j)
+'CoreAuction.payment_rise_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@conjecture_true_of_card_le_five : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N},
+  Efficient S b W →
+    W.card ≤ 5 → ∀ (j : ↥W) {x : ℝ}, b ↑j ≤ x → payment S (Function.update b (↑j) x) W j - payment S b W j ≤ x - b ↑j
+'CoreAuction.conjecture_true_of_card_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Toy.paper_vickrey : vickrey Toy.S (Toy.bids 8) Toy.W Toy.w0 = 2 ∧ vickrey Toy.S (Toy.bids 8) Toy.W Toy.w1 = 2
+'CoreAuction.Toy.paper_vickrey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Toy.paper_blocked : Blocks Toy.S (Toy.bids 8) Toy.W (vickrey Toy.S (Toy.bids 8) Toy.W) {2} ∧
+  ¬InCore Toy.S (Toy.bids 8) Toy.W (vickrey Toy.S (Toy.bids 8) Toy.W)
+'CoreAuction.Toy.paper_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Toy.paper_payment : payment Toy.S (Toy.bids 8) Toy.W Toy.w0 = 5 ∧ payment Toy.S (Toy.bids 8) Toy.W Toy.w1 = 5
+'CoreAuction.Toy.paper_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.wrong_number_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.bound_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking that a wrong number is rejected (Lean must report an error here)
+CoreAuction\WrongNumber.lean:8:50: error: unsolved goals
+⊢ False
+rejected, as it should be
+second check with leanchecker, one module at a time to keep memory low
+leanchecker: Defs ok
+leanchecker: General ok
+leanchecker: Example ok
+leanchecker: Main ok
+leanchecker: Bound ok
+leanchecker: Sanity ok
+All good.
