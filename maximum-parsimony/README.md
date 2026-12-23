@@ -6,7 +6,7 @@ changes along the edges that explains it. Let A_k(T) be all characters with scor
 **Status: still open in general.** Known before: k = 1 (Buneman); k = 2 with n >= 9 (Fischer 2019); and, for n >= 12k, against trees that differ by one local swap (NNI). What is proved here:
 
 1. **Theorem 2.** The conjecture holds against **every** other tree when **n >= 6k-2**, and for k >= 3 already when **n >= 6k-3** (see "One step further").
-2. **Theorem 3.** Against trees one local swap away it holds for every n >= 3k+3, and that bound cannot be improved for any n >= 6.
+2. **Theorem 3.** Against trees one local swap away it holds for every n >= 3k+3, and that bound cannot be improved for any n >= 6. The newest version of arXiv:2403.01282 states a stronger Conjecture 2, the claim against every other tree for all n >= 3k+3. Theorem 3 is its one-swap case, and the sharpness shows that Conjecture 2 cannot be strengthened further.
 3. **Theorem 1.** With "at most k changes" in place of "exactly k", it holds against every other tree when n >= 4k+1.
 
 Theorems 1 and 2, with the improvement to 6k-3, are also proved in Lean 4: [lean](lean).

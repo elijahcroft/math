@@ -28,10 +28,12 @@ With s = 50: 101 voters with weight 198, 99 voters with weight 1, quota 9950 of 
 
 The same papers expected the game with weights (n-1, 1, ..., 1) to be the worst case for its number of voters. That fails for 12 voters: weights 9, 9, 9 and nine times 1, quota 18, gives the ratio 46/55 = 0.836 instead of 10/12 = 0.833.
 
-## A second, very small point
+## A second, very small point (published first by others)
 Conjecture 6 of arXiv:1405.0823 claims that the nucleolus (another way to share power) differs from the weights by at most D / min(q, 1-q). It fails for three voters with weights 2/5, 3/10, 3/10 and quota 13/20: every winning group needs voter 1, who therefore gets everything. The difference is 6/5, and the bound is 8/7.
+**This is not new.** A. Doi, [The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games](https://atsuhitodoi.github.io/paper2.pdf) (December 2026), already shows that the factor 1 fails and that 2 is best possible, and credits an earlier preprint by Z. He (13 December 2026).
 
 ## Status
-- **Newness:** check running. A first search found no earlier answer. It does not contradict Neyman's theorem (1982), which says that the difference tends to 0 as the largest weight does, without a rate.
+- **Newness:** no earlier answer found by 23 December 2026. The newest arXiv version of the paper (v2, 24 July 2026) still states Conjecture 2, and arXiv:1802.00497v3 still lists the question as open. Kurz's other conjectures are being worked on by others right now (see above), so this may change quickly.
+  *Not read:* the journal version (Theory and Decision 88 (2020)), most citing papers, and A. Neyman, "Renewal theory for sampling without replacement" (Ann. Probab. 10 (1982)). Neyman proves that the difference tends to 0 as the largest weight does; this result does not contradict it, but his paper could contain a similar example.
 - **Checked:** `python check.py` computes the power from its definition in exact fractions and compares it with a count over all orders on small games.
 - Example found by an AI agent (Claude Fable); proof for all s by a second model (Claude Opus). Not peer reviewed.

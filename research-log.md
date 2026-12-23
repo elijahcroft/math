@@ -34,9 +34,12 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Tensegrity stability (Volokh 2003): one strut per node and tight cables always give a stable structure | False by a flat six-node example found by an AI agent, checked by hand. Probably known in substance to engineers (Zhang, Guest, Ohsaki 2009, not read in full), so not listed as a result |
 | Barbell graphs have the largest Kemeny constant (arXiv:2108.01061) | Open. No better graph found by local search up to 26 vertices |
 | Density gap for disks on a triangular torus (Connelly, Dickinson, arXiv:1201.5965) | Open. Held in a light numerical test |
-| Voting power against voting weight, arXiv:1808.03197 Conjecture 2, arXiv:1405.0823 Conjecture 6 | **False:** [voting-power](voting-power) |
+| Voting power against voting weight, arXiv:1808.03197 Conjecture 2 | **False:** [voting-power](voting-power). (Conjecture 6 of arXiv:1405.0823 was refuted by others first) |
 | Best and worst format of a knockout tournament for the strongest player (arXiv:1612.04448) | Open. Held in about 4,100 floating point cases with 4 to 12 players |
 | Alternating picks are best for convex scoring (arXiv:1304.5892) | Open. Held for up to 11 items |
+| Best responses in routing games (Brun, Prabhu, Seregina 2013) | Open. The matrices alone do not force convergence (12 players, 3 links), but no real game showing this was found |
+| Balanced edge decompositions of bipartite graphs (Correa, Goemans) | Open. Held for about 320,000 small multigraphs |
+| Multirate Clos networks (Ngo, Vu 2003) | Open as far as seen. Held for about 1.2 million small cases |
 | Feldman bandit with three or more arms (Nouiehed and Ross, J. Appl. Probab. 55, 2018) | Open. Held for 3 to 5 arms and short horizons |
 | Consensus is fastest on the complete graph (arXiv:1511.05435) | Open. Held on all graphs with up to 6 vertices |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
