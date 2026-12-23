@@ -1,0 +1,4 @@
+node coupled.js 11 600000000 0.5 ; node coupled.js 12 600000000 0.5 ; node coupled.js 13 300000000 0.8
+load 0.8 seed 13: F 4.510634+-0.002382  D* 4.506389+-0.002300  difference 0.004245+-0.000916  (4.6 standard errors)
+load 0.5 seed 12: F 0.875509+-0.000176  D* 0.875128+-0.000182  difference 0.000381+-0.000075  (5.1 standard errors)
+load 0.5 seed 11: F 0.876298+-0.000181  D* 0.875694+-0.000185  difference 0.000604+-0.000075  (8.1 standard errors)

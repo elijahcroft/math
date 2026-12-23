@@ -13,14 +13,10 @@ Then the average time in the system is largest or smallest for the "principal re
 
 Both have the moments 15/4, 63/4, 279/4, 1287/4. For every arrival rate up to 1/3000, customers wait longer on average with G than with D*, by about 0.2%. This is proved below.
 
-**It also seems to fail in busy systems** (simulation, not proof). Take D* = 0, 4, 9 with chances 5/171, 18/19, 4/171 and F = 3, 5, 24 with chances 200/399, 180/361, 1/7581. They have the same four moments.
-With 1.2 billion customers per load:
+**It also fails in ordinary, busy systems.** With 2 servers, the service times 3, 5, 9 (chances 24/64, 36/64, 4/64) give a longer average wait than the claimed worst case 0, 4, 8 (chances 1/64, 54/64, 9/64) when the servers are busy 50%, 60%, 70%, 80% or 90% of the time. This is a computer-assisted proof in exact arithmetic, checked by two separate
+programs. A further certificate, checked by one program so far, covers every load from 40.5% to 98.6%. See [ordinary-loads](ordinary-loads).
 
-| share of capacity used | 30% | 40% | 50% | 60% | 70% | 80% |
-|---|---|---|---|---|---|---|
-| extra average wait with F | -0.07% | +0.11% | +0.20% | +0.22% | +0.20% | +0.14% |
-
-The standard errors are about 0.01 percentage points. So D* is not the worst case at 40% to 80% either. All gaps found for 4 moments are below 0.5%, so D* remains a good approximation.
+All gaps found for 4 moments are below 0.5%, so D* remains a good approximation.
 
 ## Theorem A (any number of servers)
 Let S be the service time, bounded, with mean m. Let g(x) = E(S-x)^+ and J_i = integral of g(x)^i over x >= 0, and let L be the arrival rate with Lm < 1. If the denominator is positive, the average wait W satisfies
@@ -53,12 +49,12 @@ Here "true" and "false" refer to the leading term, J_k.
 | 2, 3 | true (proved in the thesis) |
 | 4 | false for 2 servers, **true for 3 or more** ([proof](four-moments.md)) |
 | 5 | false for 2 to 5 servers, **true for 6 or more** ([proof](five-moments.md)) |
-| 6 or more | **false for every number of servers** |
+| 6 or more | **false for every number of servers** ([proof](six-moments.md)) |
 
-The last row comes from placing three of the values very close together; the full proof will be added here. For 2 servers and odd n >= 5 the claimed smallest case is never the smallest at low load.
+The last row comes from placing three of the values very close together. For 2 servers and odd n >= 5 the claimed smallest case is never the smallest at low load.
 
 ## Status
-- **Checked:** exact fractions (`python check_all.py`), including n = 6 with 2 to 12 servers. `check_first_proof.py` belongs to a different, earlier proof. `simulate.js` (Node) repeats the busy-load runs.
+- **Checked:** exact fractions (`python check_all.py`), including n = 6 with 2 to 12 servers. `check_first_proof.py` belongs to a different, earlier proof. `simulate.js` (Node) simulates another pair at busy loads.
 - **Two AI agents** disproved it separately with different proofs. The proofs were then followed step by step by a second AI model. One of the two agents refereed the other's
   statements without seeing the proofs: it proved the lower bound and the last statement on odd n again, and asked for more detail in the upper bound, now given in step 2. Not peer reviewed.
 - **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the thesis, the tech report, and the papers listed as citing the journal version (21 on Semantic Scholar, 16 on OpenAlex), mostly by title.

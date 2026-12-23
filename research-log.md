@@ -31,6 +31,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Partition strategy for one booby trap on stars and trees (arXiv:2412.01688) | Open. Held in about 750 floating point cases |
 | Best pure sequence for searching two boxes (arXiv:2306.10908, Conjecture 21) | Open. An AI agent has a short proof for m = 3, not checked. Held numerically for m up to 8 |
 | Berry's Conjecture B on two-armed bandits (1972) | Open. Held in about 1,900 floating point cases |
+| Tensegrity stability (Volokh 2003): one strut per node and tight cables always give a stable structure | False by a flat six-node example found by an AI agent, checked by hand. Probably known in substance to engineers (Zhang, Guest, Ohsaki 2009, not read in full), so not listed as a result |
+| Barbell graphs have the largest Kemeny constant (arXiv:2108.01061) | Open. No better graph found by local search up to 26 vertices |
+| Density gap for disks on a triangular torus (Connelly, Dickinson, arXiv:1201.5965) | Open. Held in a light numerical test |
 | Feldman bandit with three or more arms (Nouiehed and Ross, J. Appl. Probab. 55, 2018) | Open. Held for 3 to 5 arms and short horizons |
 | Consensus is fastest on the complete graph (arXiv:1511.05435) | Open. Held on all graphs with up to 6 vertices |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
