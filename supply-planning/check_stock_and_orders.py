@@ -52,20 +52,23 @@ def cost(N, q, mu, h, prod, make, sell):   # make[x], sell[i][x] in {0,1}; cost 
         A.append(row); rhs.append(r)
     try: return solve(A, rhs)[0]
     except StopIteration: return None
-prod = [(1, 5, F(1, 10)), (2, 80, F(1, 5)), (1, 100, F(1, 10))]
-import sys
-N, q, mu, h = int(sys.argv[1]) if len(sys.argv) > 1 else 4, 2, F(1, 2), 10
-best = {}
-for mk in product((0, 1), repeat=N+1-q):
-    make = list(mk)+[0]*q
-    for s1 in product((0, 1), repeat=N):
-        for s2 in product((0, 1), repeat=N-1):
-            for s3 in product((0, 1), repeat=N):
-                sell = [(0,)+s1, (0, 0)+s2, (0,)+s3]
-                g = cost(N, q, mu, h, prod, make, sell)
-                if g is None: continue
-                mono = all(list(z) == sorted(z) for z in sell)               # thresholds in stock for every product
-                mm = list(mk) == sorted(mk, reverse=True)
-                for key, ok in (('all', True), ('rule of thumb 1', all(list(z) == sorted(z) for z in sell[:2]) and all(list(sell[2][p::2]) == sorted(sell[2][p::2]) for p in (0, 1)) and all(mk[p::2] == tuple(sorted(mk[p::2], reverse=True)) for p in (0, 1))), ('thresholds for products 1 and 2, anything else free', all(list(z) == sorted(z) for z in sell[:2]))):
-                    if ok and (key not in best or g < best[key][0]): best[key] = (g, make, sell)
-for k, v in best.items(): print('B', k, v[0], float(v[0]), v[1], v[2])
+def enumerate_policies(N):
+    prod = [(1, 5, F(1, 10)), (2, 80, F(1, 5)), (1, 100, F(1, 10))]
+    q, mu, h = 2, F(1, 2), 10
+    best = {}
+    for mk in product((0, 1), repeat=N+1-q):
+        make = list(mk)+[0]*q
+        for s1 in product((0, 1), repeat=N):
+            for s2 in product((0, 1), repeat=N-1):
+                for s3 in product((0, 1), repeat=N):
+                    sell = [(0,)+s1, (0, 0)+s2, (0,)+s3]
+                    g = cost(N, q, mu, h, prod, make, sell)
+                    if g is None: continue
+                    mono = all(list(z) == sorted(z) for z in sell)               # thresholds in stock for every product
+                    mm = list(mk) == sorted(mk, reverse=True)
+                    for key, ok in (('all', True), ('rule of thumb 1', all(list(z) == sorted(z) for z in sell[:2]) and all(list(sell[2][p::2]) == sorted(sell[2][p::2]) for p in (0, 1)) and all(mk[p::2] == tuple(sorted(mk[p::2], reverse=True)) for p in (0, 1))), ('thresholds for products 1 and 2, anything else free', all(list(z) == sorted(z) for z in sell[:2]))):
+                        if ok and (key not in best or g < best[key][0]): best[key] = (g, make, sell)
+    for k, v in best.items(): print('B', k, v[0], float(v[0]), v[1], v[2])
+if __name__ == '__main__':
+    import sys
+    enumerate_policies(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
