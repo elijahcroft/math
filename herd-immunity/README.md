@@ -27,4 +27,4 @@ The [full proof](proof.md) is about one page and uses only the standard contact 
 - Not peer reviewed.
 
 ## Second result: Conjecture 6.2 of the thesis
-If the first epidemic runs under restrictions that move contacts from outside into the household, the immune share needed is even larger. Statement, proof and programs: [shifted-contacts](shifted-contacts).
+If the first epidemic runs under restrictions that move contacts from outside into the household, the immune share needed is even larger. Statement, proof, programs and a Lean 4 proof: [shifted-contacts](shifted-contacts).

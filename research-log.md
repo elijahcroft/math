@@ -26,7 +26,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | **Proved:** [patch-populations](patch-populations) |
 | Household epidemics, R_0 >= R_2, arXiv:1410.4469, Remark 1 | **Proved:** [household-epidemics](household-epidemics) |
 | Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | **Proved:** [herd-immunity](herd-immunity) |
-| Household epidemics, contacts moved into the household (Critcher's thesis, 2025, Conj. 6.2) | **Proved:** [shifted-contacts](herd-immunity/shifted-contacts) |
+| Household epidemics, contacts moved into the household (Critcher's thesis, 2025, Conj. 6.2) | **Proved**, also in Lean 4: [shifted-contacts](herd-immunity/shifted-contacts) |
 | Best uniform restriction of a first wave, several types without proportionate mixing (Critcher's thesis, 2025, end of Chapter 6) | **Not always the critical one:** [two-waves](two-waves) |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
 | Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | **False:** [neural-circuits](neural-circuits) |

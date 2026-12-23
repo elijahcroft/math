@@ -1,0 +1,3 @@
+states reached 1505963 edges 2353785
+states with an infinite future 98285
+potential: sweeps 15 largest value 46 edges checked 132767 edges violating 0 => mean(12) <= 8/9 mean(14) on every circular word

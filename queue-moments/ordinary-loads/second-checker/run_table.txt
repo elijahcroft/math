@@ -1,0 +1,15 @@
+4s load 1/2 first [3, 5, 9] E[W] in [0.876125, 0.876158]
+4s load 1/2 second [0, 4, 8] E[W] in [0.875612, 0.875613]
+separated: True
+4s load 3/5 first [3, 5, 9] E[W] in [1.457869, 1.457874]
+4s load 3/5 second [0, 4, 8] E[W] in [1.456511, 1.456512]
+separated: True
+4s load 7/10 first [3, 5, 9] E[W] in [2.461591, 2.461592]
+4s load 7/10 second [0, 4, 8] E[W] in [2.459106, 2.459107]
+separated: True
+4s load 4/5 first [3, 5, 9] E[W] in [4.511303, 4.511304]
+4s load 4/5 second [0, 4, 8] E[W] in [4.507426, 4.507428]
+separated: True
+4s load 9/10 first [3, 5, 9] E[W] in [10.731251, 10.731253]
+4s load 9/10 second [0, 4, 8] E[W] in [10.725750, 10.725752]
+separated: True

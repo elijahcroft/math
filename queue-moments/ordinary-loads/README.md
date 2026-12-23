@@ -43,7 +43,7 @@ Treating h as a polynomial in 1/L lets one certificate cover an interval of load
 | 4 | F = {1: 2/9, 6: 3/4, 10: 1/36} | D* = {0: 3/28, 4: 5/12, 7: 10/21} | 0.1% to 6% |
 | 4 | F = {1: 9/110, 6: 48/55, 9: 1/22} | D* = {0: 16/385, 5: 27/55, 7: 36/77} | 5.5% to 8.6% |
 | 4 | F = {7: 16848/34789, 9: 16016/31127, 26: 693/591413} | D* = {0: 11/1831, 8: 9009/9155, 18: 91/9155} | 25% to 42% |
-| 4 | F = {3: 3/8, 5: 9/16, 9: 1/16} | D* = {0: 1/64, 4: 27/32, 8: 9/64} | **40.5% to 98.6%** |
+| 4 | F = {3: 3/8, 5: 9/16, 9: 1/16} | D* = {0: 1/64, 4: 27/32, 8: 9/64} | **39.8% to 99.9%** |
 | 5 | D = {1: 40/259, 4: 30/37, 8: 9/259} | F = {0: 9/185, 3: 144/259, 5: 72/185, 10: 8/1295} | 0.1% to 7.5% |
 | 5 | D = {1: 8/63, 6: 11/14, 10: 11/126} | F = {0: 11/196, 4: 55/168, 7: 88/147, 12: 1/56} | 7% to 12% |
 | 5 | D = {1: 88/367, 8: 132/367, 11: 147/367} | F = {0: 196/1835, 3: 77/367, 10: 1232/1835, 15: 22/1835} | 11.5% to 57% |
@@ -53,7 +53,10 @@ For 5 moments the conjecture calls D the case with the *shortest* wait. So with 
 
 ## What is checked, and what is not
 - **Theorem F:** two separately written programs, `verify.py` (Python) and `verify2.js` (JavaScript), prove it. A second Claude Opus followed the argument, repeated the JavaScript check for all five loads from a clean copy, and ran its own simulation (`coupled.js`), which agrees: at 50% load the gap is 5 and 8 standard errors above 0 in two runs.
-- **Theorem G is weaker:** only one program (`cert2.py`) covers whole ranges. The second program confirms each pair at one or more single loads. A separate range check is planned.
-- **Not known:** 4 moments at loads of about 13% to 24% (a search found no failure, so the conjecture may hold there), and 3 or more servers at ordinary loads.
+- **Theorem G, main row (4 moments, 39.8% to 99.9%):** two separately written programs. `cert2.py` covers 40.5% to 98.6%; the referee program [second-checker](second-checker) covers 39.8% to 99.9% in 13 pieces. A second Claude Opus verified those 13 saved certificates again from a clean copy (`recheck.py`, exact arithmetic, two minutes).
+- **Theorem G, 5 moments:** the referee program confirms every load from 0.1% to 48% and from 56% to 95%. **From 48% to 56% only `cert2.py` proves it;** the referee's bounds were too wide there.
+- **Theorem G, the other three rows for 4 moments:** covered as ranges by `cert2.py` only; the second program confirms each at one or more single loads.
+- **The argument itself** was refereed line by line by Claude Fable, which found no error.
+- **Not known:** 4 moments at loads of about 13% to 24% (a search found no failure, so the conjecture may hold there), and 3 or more servers at ordinary loads. Simulations suggest that with 3 and 4 servers the conjecture for 4 moments also fails from about 40% to 50% load upwards (same F and D*, 0.1% to 0.2% longer, up to 12 standard errors), although it is true there in very quiet systems. That is not proved.
 
 To repeat 50% load: `python dump.py`, then `node verify2.js cert_F_half.json cert_D_half.json` (a few seconds; needs numpy and Node). The end points of all ranges are in `results/`. Not peer reviewed.

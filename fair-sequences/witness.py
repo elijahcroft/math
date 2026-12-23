@@ -1,14 +1,16 @@
-# Checks the timetable directly from the definition (no search). Tasks are numbered 1 to 11.
+# Checks the timetable directly from the definition (no search). Tasks are numbered 1 to 10.
 from fractions import Fraction
-c = [1260, 840, 840, 420, 280, 280, 280, 252, 210, 180, 105]
+c = [336, 335, 252, 251, 168, 167, 144, 126, 112, 63]
 w = [int(x) for x in """
-    2 1 3 4 5 1 2 8 3 1 6 10 2 1 3 4 7 1 2 9 3 1 5 8 2 1 3 4 6 1 2 10 3 1 7 8 2 1 3 4 5 1 2 9 3 1 6 11
-    2 1 3 4 7 1 2 8 3 1 5 10 2 1 3 4 6 1 2 9 3 1 7 8 2 1 3 4 5 1 2 10 3 1 6 8 2 1 3 4 7 1 2 9 3 1 5 11
-    2 1 3 4 6 1 2 8 3 1 7 10 2 1 3 4 5 1 2 9 3 1 6 8 2 1 3 4 7 1 2 10 3 1 5 8 2 1 3 4 6 1 2 9 3 1 7 11
+    1 3 2 4 5 7 1 8 2 3 6 4 1 9 2 7 5 3 1 4 2 10 6 8
+    1 3 2 4 5 7 1 9 2 3 6 4 1 7 2 8 5 3 1 4 2 9 6 7
+    1 3 2 4 5 10 1 8 2 3 6 4 1 7 2 9 5 3 1 4 2 7 6 8
+    1 3 2 4 5 9 1 7 2 3 6 4 1 10 2 8 5 3 1 4 2 7 6 9
 """.split()]
 T = len(w); D = []
-for i in range(1, 12):
+for i in range(1, 11):
     p = [t for t in range(T) if w[t] == i]
     D.append(max((p[(j+1) % len(p)] - p[j]) % T or T for j in range(len(p))))
-print('length', T, '| turns', [w.count(i) for i in range(1, 12)], '| longest waits', D, '| value', max(a*b for a, b in zip(c, D)))
-print('a value below 5040 would need a sum of 1/D of at least', float(sum(Fraction(1, 5040//x-1) for x in c)), '> 1')
+print('length', T, '| turns', [w.count(i) for i in range(1, 11)], '| longest waits', D, '| value', max(a*b for a, b in zip(c, D)))
+print('waits allowed for value 2016:', [2016//x for x in c])
+print('waits allowed below 2016:    ', [-(-2016//x)-1 for x in c], '| sum of 1/wait', sum(Fraction(1, -(-2016//x)-1) for x in c), '> 1')

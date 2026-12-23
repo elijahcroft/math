@@ -14,7 +14,7 @@ Then the average time in the system is largest or smallest for the "principal re
 Both have the moments 15/4, 63/4, 279/4, 1287/4. For every arrival rate up to 1/3000, customers wait longer on average with G than with D*, by about 0.2%. This is proved below.
 
 **It also fails in ordinary, busy systems.** With 2 servers, the service times 3, 5, 9 (chances 24/64, 36/64, 4/64) give a longer average wait than the claimed worst case 0, 4, 8 (chances 1/64, 54/64, 9/64) when the servers are busy 50%, 60%, 70%, 80% or 90% of the time. This is a computer-assisted proof in exact arithmetic, checked by two separate
-programs. A further certificate, checked by one program so far, covers every load from 40.5% to 98.6%. See [ordinary-loads](ordinary-loads).
+programs. Further certificates, again checked by two separate programs, cover every load from 40.5% to 98.6%, and one of the two programs reaches 39.8% to 99.9%. See [ordinary-loads](ordinary-loads).
 
 All gaps found for 4 moments are below 0.5%, so D* remains a good approximation.
 
