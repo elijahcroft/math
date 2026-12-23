@@ -31,4 +31,4 @@ Let D = B_i \ B_j and T = the part of D done before j, so β = D \ T, and M₀ c
 
 Found by Claude Opus 5.6, checked by another Claude Opus 5.6.
 
-**Newness (23 December 2026).** No correction found in web searches or in the register of deposited papers. The publisher's page was not opened. The authors should be told first. Not peer reviewed.
+**Newness (23 December 2026).** No correction found in web searches or in the register of deposited papers. The publisher's page was not opened. The authors were written to on 23 December 2026. Not peer reviewed.
