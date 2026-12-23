@@ -5,11 +5,13 @@ changes along the edges that explains it. Let A_k(T) be all characters with scor
 
 **Status: still open in general.** Known before: k = 1 (Buneman); k = 2 with n >= 9 (Fischer 2019); and, for n >= 12k, against trees that differ by one local swap (NNI). What is proved here:
 
-1. **Theorem 2.** The conjecture holds against **every** other tree when **n >= 6k-2**.
+1. **Theorem 2.** The conjecture holds against **every** other tree when **n >= 6k-2**, and for k >= 3 already when **n >= 6k-3** (see "One step further").
 2. **Theorem 3.** Against trees one local swap away it holds for every n >= 3k+3, and that bound cannot be improved for any n >= 6.
 3. **Theorem 1.** With "at most k changes" in place of "exactly k", it holds against every other tree when n >= 4k+1.
 
-Open: exactly k changes, trees further than one swap away, 4k+1 <= n <= 6k-3. The first case is k = 3 and n = 13, 14, 15.
+Theorems 1 and 2, with the improvement to 6k-3, are also proved in Lean 4: [lean](lean).
+
+Open: exactly k changes, trees further than one swap away, 4k+1 <= n <= 6k-4. The first case is k = 3 and n = 13, 14.
 
 ## Notation
 T' is another binary tree; X and Y are the scores on T and T'. f^v is f with leaf v flipped, D_vX(f) = X(f^v)-X(f), one of -1, 0, 1: v is *lowering*, *neutral* or *raising*.
@@ -42,6 +44,10 @@ k = 1 is clear, and k = 2 with n = 10 is known. Let k >= 2 and R = {f : X < Y, X
    The middle step uses the equal distributions. The total of Y-k over A_k(T) is U-B >= 0.
 4. *Strict.* R contains a split of T not in T'. Step 1 is strict if n >= 6k-1, or if some f in R has Y different from k. Let n = 6k-2, k >= 3. If the split has Y = k, some flip gives Y = k+1 and X <= 2 < k, still in R. QED
 
+## One step further: n >= 6k-3 for k >= 3
+*New lemma.* If a character of score k >= 1 has at least 2k-1 lowering leaves, then one of its two states occurs on at most k leaves. (Proof in Lean, `Few.lean`.) Then its score is at most k on every tree: change the state of these leaves one by one.
+In step 2 only characters f' with score k on T and score above k on T' count. So each of them has at most 2k-2 lowering leaves, and 2k-1 can be replaced by 2k-2 in steps 1 to 3. Step 1 then needs only n >= 6k-3. This also proves the case k = 2, n = 10 without the literature.
+
 ## Theorem 3 (one local swap, n >= 3k+3)
 From the proof in arXiv:2403.01282: if the four subtrees around the swapped edge have n1, ..., n4 leaves, the difference of the totals is 2(a_(k-1)-a_(k-2)), where a_s is the coefficient of x^s in the product of P_(n1), ..., P_(n4), and
 P_m(x) = sum over j of C(m-1-j,j)(2x)^j. Let p_j be the coefficients of P_m. Then (j+1)p_(j+1) = g p_j with g = 2(m-1-2j)(m-2-2j)/(m-1-j) >= 1.5m-3.5j-3 (complete the square; for m = 1, g = 0). Let s = k-1 >= 1, so n >= 3s+6.
@@ -51,6 +57,7 @@ and (1,1,2,2) for n = 6, give a_(k-1) < a_(k-2). QED
 ## Status
 - **Checked:** found by an AI agent (Claude Opus) and followed line by line by a second instance of the same model, with a separate program. `check.py` tests Lemma 1 on random trees with up to 12 leaves and all characters, and compares
   totals for up to 17 leaves; no violation. It also confirms that the bound in Theorem 3 is sharp for 6 to 15 leaves. Theorem 3 uses a formula taken from the cited paper. Not peer reviewed.
+- **Lean 4:** Theorems 1 and 2 and the bound 6k-3 are proved in Lean from the textbook definitions (graphs, and the score as a minimum over all assignments). A second run from a clean copy accepted all modules; only the three standard axioms are used. Theorem 3 is not in Lean.
 - **Newness:** no proof against all trees for any k >= 3 and no counterexample found by 23 December 2026. Checked: Fischer 2019 (arXiv:1808.07098), arXiv:2403.01282, 2111.04385 (listing only), 2303.03238, 2408.07011, 2610.41725, the works
   citing them by title, and web searches. For one swap the best published range found is n > 9k-11+sqrt(9k^2-22k+17), about 12k (arXiv:2403.01282, Theorem 3). Not read: the journal versions.
 - A related question, whether A_k(T) determines T at all, is settled: it does for n >= 2k+3 (Wilde and Fischer, arXiv:2408.07011).

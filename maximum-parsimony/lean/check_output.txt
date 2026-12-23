@@ -1,0 +1,68 @@
+lean: Defs (2 s, peak 685 MB)
+lean: Counting (5 s, peak 868 MB)
+lean: Lemma1 (14 s, peak 1,323 MB)
+lean: Few (5 s, peak 983 MB)
+lean: Steel (4 s, peak 846 MB)
+lean: Clusters (4 s, peak 770 MB)
+lean: Statement (3 s, peak 731 MB)
+lean: Bridge (5 s, peak 851 MB)
+lean: Main (3 s, peak 753 MB)
+lean: Examples (3 s, peak 824 MB)
+lean: Audit (3 s, peak 769 MB)
+@atMost_unique : ∀ {n : ℕ} (k : ℕ),
+  1 ≤ k →
+    4 * k + 1 ≤ n →
+      ∀ (T T' : PhyloTree n), ¬T.Iso T' → ∑ f with T.score f ≤ k, T.score f < ∑ f with T.score f ≤ k, T'.score f
+@exact_unique : ∀ {n : ℕ} (k : ℕ),
+  1 ≤ k →
+    6 * k ≤ n + 2 →
+      ∀ (T T' : PhyloTree n), ¬T.Iso T' → ∑ f with T.score f = k, T.score f < ∑ f with T.score f = k, T'.score f
+@exact_unique_sharper : ∀ {n : ℕ} (k : ℕ),
+  3 ≤ k →
+    6 * k ≤ n + 3 →
+      ∀ (T T' : PhyloTree n), ¬T.Iso T' → ∑ f with T.score f = k, T.score f < ∑ f with T.score f = k, T'.score f
+@atMost_unique_iff : ∀ {n : ℕ} (k : ℕ),
+  1 ≤ k →
+    4 * k + 1 ≤ n →
+      ∀ (T T' : PhyloTree n), ∑ f with T.score f ≤ k, T'.score f ≤ ∑ f with T.score f ≤ k, T.score f ↔ T.Iso T'
+@exact_unique_iff : ∀ {n : ℕ} (k : ℕ),
+  1 ≤ k →
+    6 * k ≤ n + 2 ∨ 3 ≤ k ∧ 6 * k ≤ n + 3 →
+      ∀ (T T' : PhyloTree n), ∑ f with T.score f = k, T'.score f ≤ ∑ f with T.score f = k, T.score f ↔ T.Iso T'
+@PhyloTree.lemma1 : ∀ {n : ℕ} [NeZero n] (T : PhyloTree n) (f : Fin n → Bool),
+  ∑ v, (1 - (↑(T.score (Parsimony.flip v f)) - ↑(T.score f))) ≤ 4 * ↑(T.score f) ∧
+    (1 ≤ T.score f →
+      4 * T.score f + 1 ≤ n → ∑ v, (1 - (↑(T.score (Parsimony.flip v f)) - ↑(T.score f))) ≤ 4 * ↑(T.score f) - 1)
+@PhyloTree.lowering : ∀ {n : ℕ} [NeZero n] (T : PhyloTree n) (f : Fin n → Bool),
+  1 ≤ T.score f →
+    4 * T.score f + 1 ≤ n →
+      {v | T.score (Parsimony.flip v f) + 1 = T.score f}.card ≤ 2 * T.score f - 1 ∧
+        ∀ (T' : PhyloTree n),
+          T.score f < T'.score f → {v | T.score (Parsimony.flip v f) + 1 = T.score f}.card ≤ 2 * T.score f - 2
+@PhyloTree.card_score_eq : ∀ {n : ℕ} [NeZero n] (T T' : PhyloTree n) (j : ℕ),
+  {f | T.score f = j}.card = {f | T'.score f = j}.card
+'Parsimony.atMost_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.exact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.exact_unique_sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.atMost_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.exact_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.PhyloTree.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.PhyloTree.lowering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.PhyloTree.card_score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.PhyloTree.Drawing.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.Examples.quartet_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.Examples.quartet_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parsimony.Examples.caterpillar10' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Defs ok (10 s, peak 159 MB)
+leanchecker: Counting ok (12 s, peak 341 MB)
+leanchecker: Lemma1 ok (13 s, peak 353 MB)
+leanchecker: Few ok (12 s, peak 336 MB)
+leanchecker: Steel ok (12 s, peak 372 MB)
+leanchecker: Clusters ok (11 s, peak 289 MB)
+leanchecker: Statement ok (11 s, peak 342 MB)
+leanchecker: Bridge ok (12 s, peak 347 MB)
+leanchecker: Main ok (12 s, peak 183 MB)
+leanchecker: Examples ok (11 s, peak 387 MB)
+All good.
