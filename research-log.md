@@ -24,6 +24,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Kuramoto oscillators with rank-one coupling, arXiv:1705.06568, Conjecture 4.14 | False: 14 equilibria for 4 oscillators instead of 10. **Already known** (a 2026 Zenodo record, seen only as a search summary) |
 | Removing a dividing edge (arXiv:2102.04417, Conjecture 2.20); edge multiplicities (arXiv:1709.10013, Conjectures 5.5 and 5.9) | Open. Held in tests beyond the authors' range |
 | Circulant networks without competing attractors (arXiv:1906.10627) | Open. Held in simulations with 16 to 1,024 oscillators |
+| Weighted fair sequences, Conjecture 1 (Pessoa, Aloise, Cabral, Comput. Oper. Res. 91, 2018) | Open, being worked on by two agents. Held in exact searches with 3 to 7 symbols; the obvious exchange argument fails at length 15 |
+| Local-global conjecture for weighted completion times to a power below 1 (arXiv:1304.6188) | Open. Held in 232,463 random cases (floating point) |
+| Smallest variance first for appointments with exponential service times | Open for 3 or more patients. Held in small tests |
 | Feldman bandit with three or more arms (Nouiehed and Ross, J. Appl. Probab. 55, 2018) | Open. Held for 3 to 5 arms and short horizons |
 | Consensus is fastest on the complete graph (arXiv:1511.05435) | Open. Held on all graphs with up to 6 vertices |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
