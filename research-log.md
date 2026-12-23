@@ -37,6 +37,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false, and settled completely: one number decides when bold play is optimal, proved in Lean, [bold-play](bold-play) |
 | Shepp's urn with a forced stop at fortune 0, Chen, Grigorescu, Kang 2014, Remark 2 and Section 4 | Critical fortune is unbounded (conjecture false); k₂ = m true: [shepps-urn](shepps-urn) |
 | A priori repairman on a line, van Ee, Sitters 2018 | True: [repairman-on-a-line](repairman-on-a-line). One of two agents proved it, the other had a special case |
+| Difference index at most sum index, Haslegrave 2023, Conj. 5.3 | False: [sums-and-differences](sums-and-differences) |
+| Fewest matchings with one crossing, Aichholzer and co-authors 2024, Open Problem 2 | Open; no better point set found for 10 to 14 points: [notes](small-remarks/open-attempts.md) |
+| Normal networks from rooted triples, Francis, Semple 2025, Conj. 1.4 | Open; true for up to 10 leaves by computer: [notes](small-remarks/open-attempts.md) |
 | Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
 | Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
 | Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |
