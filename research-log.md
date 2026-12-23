@@ -13,6 +13,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Interpolation, arXiv:2508.13554v2, Section 6 | Conjecture 6.1 is false for odd derivatives: [interpolation-errors](interpolation-errors). **Disproved first by others** (trureturing, 1 October 2026, n = 2). Even derivatives open. An AI agent also has a computer-assisted proof of Conjecture 6.3 for k = n-1, not rechecked here |
 | Maximum parsimony, arXiv:2403.01282, Conjecture 1 | Proved for n >= 6k-3 (k >= 3), also in Lean, and settled for k = 3: [maximum-parsimony](maximum-parsimony). Open for k >= 4 and 4k+1 <= n <= 6k-4 |
 | Persistence time with Erlang infectious periods, Clancy 2018 | False: [persistence-times](persistence-times) |
+| Order-up-to level with advance capacity information, Jaksic 2016, Conj. 2.1 | False (small): [supply-planning](supply-planning). Conj. 2.2 survived 22,731 exact comparisons |
+| Lattice-dependent policies with Rule of Thumb 1, Nadar, Akan, Scheller-Wolf 2016 | False (small): [supply-planning](supply-planning) |
+| Repair expediting, Arts 2013, Theorem 4.1 and property (4.19) | False as printed in the thesis: [supply-planning](supply-planning). Journal version not read |
 | Leximin allocates at least half of the units, Kurokawa, Procaccia, Shah 2015/2018, Conjecture 13 | Proved: [leximin-allocations](leximin-allocations) |
 | Equalising vaccination strategy, Ball, Mollison, Scalia-Tomba 1997 | Proved for households of up to 11, open beyond: [equalising-strategy](equalising-strategy) |
 | Growth-rate number against vaccination number, arXiv:1410.4469, Appendix F | Proved: [reproduction-numbers](reproduction-numbers) |

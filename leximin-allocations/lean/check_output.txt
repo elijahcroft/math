@@ -1,0 +1,152 @@
+﻿lean: Statement (2 s, peak 676 MB)
+lean: Sorting (2 s, peak 737 MB)
+lean: Exchange (2 s, peak 760 MB)
+lean: Half (3 s, peak 794 MB)
+lean: Existence (3 s, peak 834 MB)
+lean: Sharp (3 s, peak 841 MB)
+lean: Main (2 s, peak 812 MB)
+lean: Examples (4 s, peak 883 MB)
+lean: Audit (2 s, peak 753 MB)
+structure Leximin.Setting (N M : Type) : Type
+number of parameters: 2
+fields:
+  Leximin.Setting.demand : N → ℕ
+  Leximin.Setting.demand_pos : ∀ (i : N), 0 < self.demand i
+  Leximin.Setting.capacity : M → ℕ
+  Leximin.Setting.acceptable : N → Finset M
+constructor:
+  Leximin.Setting.mk {N M : Type} (demand : N → ℕ) (demand_pos : ∀ (i : N), 0 < demand i) (capacity : M → ℕ)
+    (acceptable : N → Finset M) : Setting N M
+def Leximin.Setting.load : {N M : Type} → [Fintype N] → [DecidableEq M] → Setting N M → (N → Option M) → M → ℕ :=
+fun {N M} [Fintype N] [DecidableEq M] S A f => ∑ i with A i = some f, S.demand i
+structure Leximin.Setting.IsAllocation {N M : Type} [Fintype N] [DecidableEq M] (S : Setting N M) (A : N → Option M) :
+  Prop
+number of parameters: 6
+fields:
+  Leximin.Setting.IsAllocation.accepted : ∀ (i : N) (f : M), A i = some f → f ∈ S.acceptable i
+  Leximin.Setting.IsAllocation.fits : ∀ (f : M), S.load A f ≤ S.capacity f
+constructor:
+  Leximin.Setting.IsAllocation.mk {N M : Type} [Fintype N] [DecidableEq M] {S : Setting N M} {A : N → Option M}
+    (accepted : ∀ (i : N) (f : M), A i = some f → f ∈ S.acceptable i) (fits : ∀ (f : M), S.load A f ≤ S.capacity f) :
+    S.IsAllocation A
+def Leximin.Setting.units : {N M : Type} → [Fintype N] → Setting N M → (N → Option M) → ℕ :=
+fun {N M} [Fintype N] S A => ∑ i with (A i).isSome = true, S.demand i
+def Leximin.Setting.maxUnits : {N M : Type} →
+  [inst : Fintype N] →
+    [DecidableEq N] → [Fintype M] → [inst_3 : DecidableEq M] → (S : Setting N M) → [DecidablePred S.IsAllocation] → ℕ :=
+fun {N M} [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M] S [DecidablePred S.IsAllocation] =>
+  (Finset.filter S.IsAllocation Finset.univ).sup S.units
+structure Leximin.Setting.IsLottery {N M : Type} [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M]
+  (S : Setting N M) (p : (N → Option M) → ℝ) : Prop
+number of parameters: 8
+fields:
+  Leximin.Setting.IsLottery.nonneg : ∀ (A : N → Option M), 0 ≤ p A
+  Leximin.Setting.IsLottery.sum_one : ∑ A, p A = 1
+  Leximin.Setting.IsLottery.feasible : ∀ (A : N → Option M), p A ≠ 0 → S.IsAllocation A
+constructor:
+  Leximin.Setting.IsLottery.mk {N M : Type} [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M] {S : Setting N M}
+    {p : (N → Option M) → ℝ} (nonneg : ∀ (A : N → Option M), 0 ≤ p A) (sum_one : ∑ A, p A = 1)
+    (feasible : ∀ (A : N → Option M), p A ≠ 0 → S.IsAllocation A) : S.IsLottery p
+def Leximin.served : {N M : Type} → [Fintype N] → [DecidableEq N] → [Fintype M] → ((N → Option M) → ℝ) → N → ℝ :=
+fun {N M} [Fintype N] [DecidableEq N] [Fintype M] p i => ∑ A with (A i).isSome = true, p A
+def Leximin.Setting.expectedUnits : {N M : Type} →
+  [Fintype N] → [DecidableEq N] → [Fintype M] → Setting N M → ((N → Option M) → ℝ) → ℝ :=
+fun {N M} [Fintype N] [DecidableEq N] [Fintype M] S p => ∑ A, p A * ↑(S.units A)
+def Leximin.sortedValues : {N : Type} → [Fintype N] → (N → ℝ) → List ℝ :=
+fun {N} [Fintype N] u => (Multiset.map u Finset.univ.val).sort fun x1 x2 => x1 ≤ x2
+def Leximin.LexLess : List ℝ → List ℝ → Prop :=
+fun v w => ∃ k < v.length, (∀ j < k, v.getD j 0 = w.getD j 0) ∧ v.getD k 0 < w.getD k 0
+def Leximin.Setting.IsLeximin : {N M : Type} →
+  [Fintype N] → [DecidableEq N] → [Fintype M] → [DecidableEq M] → Setting N M → ((N → Option M) → ℝ) → Prop :=
+fun {N M} [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M] S p =>
+  S.IsLottery p ∧
+    ∀ (q : (N → Option M) → ℝ), S.IsLottery q → ¬LexLess (sortedValues (served p)) (sortedValues (served q))
+def Leximin.Conjecture13 : Prop :=
+∀ (N M : Type) [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M] [inst_3 : DecidableEq M]
+  (S : Setting N M) [inst_4 : DecidablePred S.IsAllocation] (p : (N → Option M) → ℝ),
+  S.IsLeximin p → ↑S.maxUnits / 2 ≤ S.expectedUnits p
+def Leximin.HalfPlus : Prop :=
+∀ (N M : Type) [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M] [inst_3 : DecidableEq M]
+  (S : Setting N M) (p : (N → Option M) → ℝ),
+  S.IsLeximin p → ∀ (A : N → Option M), S.IsAllocation A → 1 ≤ S.units A → (↑(S.units A) + 1) / 2 ≤ S.expectedUnits p
+def Leximin.LeximinExists : Prop :=
+∀ (N M : Type) [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M] [inst_3 : DecidableEq M]
+  (S : Setting N M), ∃ p, S.IsLeximin p
+def Leximin.LeximinUnique : Prop :=
+∀ (N M : Type) [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M] [inst_3 : DecidableEq M]
+  (S : Setting N M) (p q : (N → Option M) → ℝ),
+  S.IsLeximin p → S.IsLeximin q → (∀ (i : N), served p i = served q i) ∧ S.expectedUnits p = S.expectedUnits q
+def Leximin.HalfPlusSharp : Prop :=
+∀ (h : ℕ) (ε : ℝ),
+  1 ≤ h →
+    0 < ε →
+      ∃ K S x,
+        S.maxUnits = 2 * h - 1 ∧
+          ∀ (p : (Option (Fin K) → Option Unit) → ℝ), S.IsLeximin p → S.expectedUnits p < (↑S.maxUnits + 1) / 2 + ε
+def Leximin.FactorSharp : Prop :=
+∀ (r : ℝ),
+  1 / 2 < r → ∃ K S x, ∀ (p : (Option (Fin K) → Option Unit) → ℝ), S.IsLeximin p → S.expectedUnits p < r * ↑S.maxUnits
+conjecture_13 : Conjecture13
+half_plus_bound : HalfPlus
+leximin_exists : LeximinExists
+leximin_unique : LeximinUnique
+half_plus_sharp : HalfPlusSharp
+factor_sharp : FactorSharp
+@exchange : ∀ {N M : Type} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M] [inst_3 : DecidableEq M]
+  {S : Setting N M} {p : (N → Option M) → ℝ},
+  S.IsLeximin p →
+    ∀ {B C : N → Option M} {i : N},
+      p B ≠ 0 →
+        ¬(B i).isSome = true →
+          S.IsAllocation C →
+            (C i).isSome = true → ∃ j, served p j ≤ served p i ∧ (B j).isSome = true ∧ ¬(C j).isSome = true
+@served_of_conflict : ∀ {N M : Type} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : Fintype M]
+  [inst_3 : DecidableEq M] {S : Setting N M} {p : (N → Option M) → ℝ},
+  S.IsLeximin p →
+    (∀ (A : N → Option M), S.IsAllocation A → ∀ (i j : N), (A i).isSome = true → (A j).isSome = true → i = j) →
+      (∀ (i : N), ∃ A, S.IsAllocation A ∧ (A i).isSome = true) → ∀ (i : N), served p i = 1 / ↑(Fintype.card N)
+@oneRoom_expectedUnits : ∀ {h K : ℕ} (hh : 1 ≤ h) {p : (Option (Fin K) → Option Unit) → ℝ},
+  (oneRoom h K hh).IsLeximin p → (oneRoom h K hh).expectedUnits p = ↑h + (↑h - 1) / (↑K + 1)
+@sortedValues_eq : ∀ {N : Type} [inst : Fintype N] (u : N → ℝ) (l : List ℝ),
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) l → ↑l = Multiset.map u Finset.univ.val → sortedValues u = l
+@lexLess_iff_lt : ∀ {v w : List ℝ}, v.length = w.length → (LexLess v w ↔ v < w)
+Examples.best_isLeximin : Examples.ex2.IsLeximin Examples.best
+@Examples.ex2_served : ∀ {p : (Fin 4 → Option (Fin 2)) → ℝ},
+  Examples.ex2.IsLeximin p → served p = ![3 / 4, 3 / 4, 1 / 2, 1 / 2]
+@Examples.ex2_expectedUnits : ∀ {p : (Fin 4 → Option (Fin 2)) → ℝ},
+  Examples.ex2.IsLeximin p → Examples.ex2.expectedUnits p = 3
+Examples.ex2_maxUnits : Examples.ex2.maxUnits = 3
+@Examples.ex1_served : ∀ {p : (Fin 2 → Option Unit) → ℝ}, Examples.ex1.IsLeximin p → ∀ (i : Fin 2), served p i = 1 / 2
+@Examples.ex1_expectedUnits : ∀ {p : (Fin 2 → Option Unit) → ℝ},
+  Examples.ex1.IsLeximin p → Examples.ex1.expectedUnits p = 5 / 2
+Examples.ex1_maxUnits : Examples.ex1.maxUnits = 3
+'Leximin.conjecture_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.half_plus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.leximin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.leximin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.half_plus_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.factor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.served_of_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.oneRoom_expectedUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.sortedValues_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.lexLess_iff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.best_isLeximin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex2_served' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex2_expectedUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex2_maxUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex1_served' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex1_expectedUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leximin.Examples.ex1_maxUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (8 s, peak 153 MB)
+leanchecker: Sorting ok (8 s, peak 221 MB)
+leanchecker: Exchange ok (7 s, peak 332 MB)
+leanchecker: Half ok (8 s, peak 345 MB)
+leanchecker: Existence ok (8 s, peak 381 MB)
+leanchecker: Sharp ok (8 s, peak 242 MB)
+leanchecker: Main ok (8 s, peak 261 MB)
+leanchecker: Examples ok (9 s, peak 424 MB)
+leanchecker: Audit ok (7 s, peak 152 MB)
+All good.

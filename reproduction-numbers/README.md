@@ -45,4 +45,6 @@ With at most three members there is equality, as the paper says.
 **How much it matters:** modest, easy to explain.
 
 ## Newness
-No proof found by 23 December 2026 in a few web searches. Zhang's thesis (Stockholm 2024) proves the analogue for digital tracing and leaves the combined model open; a systematic list of citing papers is still to be checked.
+Checked on 23 December 2026 (web, Crossref, OpenCitations; citing papers mostly by title). Part of both results was known:
+- **First result.** For a *constant* latent period E. Goldstein et al. (Math. Biosci. 221 (2009), 11-25, [Lemma B.3.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2731010/)) proved R_V >= R_r for all household sizes. Ball, Pellis and Trapman note that this proof does not work for exponential latent periods. New here, as far as found: latent periods of any law, workplaces, and the strict inequality. The journal version of the 2016 paper could not be opened; the wording above is from the arXiv version.
+- **Second result.** D. Zhang, T. Britton (Adv. Appl. Probab. 2025, [arXiv:2211.12869](https://arxiv.org/abs/2211.12869)) proved the decrease for *digital* tracing. For manual tracing, the case treated here, they give the number of new components in closed form. With gamma + delta = 1 this leads to 1/R = p/2 + 1/(2 beta) + sqrt((beta p - 1)^2 + 4 beta delta p)/(2 beta), which equals the formula in step 1 and increases in p. So the result is a short step from their paper.

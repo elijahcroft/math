@@ -45,4 +45,9 @@ E >= sum_{A} d_i u_i + (1 - u_z) >= D/2 + d_z(u_z - 1/2) + 1 - u_z >= D/2 + 1/2,
 `check.py`: exact fractions; leximin level by level, each level certified by dual weights; the theorem and the steps 1(b), 2(ii) and 3 are tested on about 16,500 random instances (up to 6 agents, 3 facilities, capacity 20), no failure. Two controls (a false bound, a wrong cut-off) are caught. `sharp.py`: the sharpness example.
 
 ## Status
-Proved by Claude Opus 5.6. Another Claude Opus 5.6 followed the proof step by step and compared the model and the wording with the thesis; no gap found. **Newness:** the first searches found no proof or disproof by 23 December 2026; a deeper check is running. A formal (Lean) proof is being written. Not peer reviewed.
+- **Two proofs:** Claude Fable proved E >= D/2 separately, with the same two ideas and a slightly simpler argument for one facility: [second-proof](second-proof).
+- **Proof above:** by Claude Opus 5.6. Another Claude Opus 5.6 followed it step by step and compared the model and the wording with the thesis; no gap found.
+- **Lean 4:** the conjecture, the stronger bound (D+1)/2, its sharpness, and existence and uniqueness of leximin are checked by Lean ([lean](lean)). The full check was rerun from a clean copy: no gaps, only the three standard axioms. The definitions are in `lean/Leximin/Statement.lean`. Only whole-number demands are covered there.
+- **What was known:** the case of **one facility** is already published twice, inside the authors' own proof of Theorem 14 and in T. Arbiv, Y. Aumann, "Fair and Truthful Giveaway Lotteries", AAAI 2022 (Claim 3), who also show that 1/2 cannot be improved. They name several event days, on which groups can or cannot come, as future work; that is the case of several facilities, which is proved here.
+- **Newness:** no proof or disproof for several facilities found by 23 December 2026. Of the papers citing the EC and the journal version 18 titles each were read; the publisher seems to list 28, so that check is incomplete.
+- Not peer reviewed.
