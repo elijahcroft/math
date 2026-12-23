@@ -106,5 +106,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Best policies in abandonment, repair and staffing models: Chong, Henderson, Lewis 2018; Kaufman, Lewis 2007; Kaufman, Ahn, Lewis 2005; Zayas-Cabán, Xie, Green, Lewis 2016; Ouyang, Argon, Ziya 2020 | Survived random tests, from about 3,600 to 360,000 cases each |
 | Priority rule for three classes with abandonment, Down, Koole, Lewis 2011 | Survived 14,482 random systems |
 | Upstream convexity with constant arrival rate, open since 1985 | No counterexample; true for strongly convex costs in light traffic; one more attempt running |
+| Mean-field Ising model settles more slowly with stronger pull, Kargin 2011, Theorem 1 | False with an outside field: [ising-field](ising-field) |
+| k walks hit a target at most k times faster, Efremenko, Reingold 2009, Open Problem 3.4 | True: [many-walks](many-walks) |
+| Slowest start for covering is one common place, same paper, Open Problem 6.1 | False with weighted edges, open for ordinary graphs: [many-walks](many-walks) |
+| Two walks on a cycle, Ivašković, Kosowski, Pająk, Sauerwald 2017 | The speed-up tends to 2: [many-walks](many-walks) |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.
