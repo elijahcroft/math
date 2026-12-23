@@ -9,7 +9,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Sun, Conjecture 4.30(iii) | Fails at m = 1, n = 2: [sun-conjecture-4-30-iii](sun-conjecture-4-30-iii) |
 | Simplices, "exactly one exists" (Integers 24 (2024), #A60) | "At most one" settled by others; "at least one" fails too: [simplex-no-solution](simplex-no-solution) |
 | Laplacian energy, arXiv:2611.03879v2, row 40 | Settled by others on 11 December; smaller example here: [laplacian-energy](laplacian-energy) |
-| Gupta-Osogami moment conjecture for queues | False for 2 servers and 4 moments at very low arrival rates: [queue-moments](queue-moments) |
+| Gupta-Osogami moment conjecture for queues | False: [queue-moments](queue-moments) |
 | Interpolation, arXiv:2508.13554v2, Conjecture 6.1 | Simple counterexample candidate (n = 2, k = 1, g = z^3/6), numbers checked once more; no write-up yet |
 | Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
 | Lee-Yang zeros of covers, arXiv:2612.02542 | Open. No counterexample found; one possible new formula for three-layer cyclic covers |
