@@ -22,6 +22,6 @@ If the middle place counts as part of the first half, n = 65 with places 31 and 
 
 [proof.md](proof.md) has the three proofs. `check_conjecture_1.py` counts with whole numbers (and by listing all states for small lines); `check_conjectures_2_and_3.py` tests every step of the proofs in exact fractions.
 
-**Who did what.** The counterexample, the proof for Conjecture 1 and the proof of Conjecture 3 are by one Claude Opus 5.6; another Claude Opus 5.6 read both proofs, recomputed the numbers with its own programs, and proved Conjecture 2 for every k. The proof of Conjecture 2 has not been read by anyone else yet. Not peer reviewed.
+**Who did what.** The counterexample, the proof for Conjecture 1 and the proof of Conjecture 3 are by one Claude Opus 5.6; another Claude Opus 5.6 read both proofs, recomputed the numbers with its own programs, and proved Conjecture 2 for every k. A Claude Fable 5.2 then refereed all three proofs with its own programs: no wrong step; its small repairs are included. Not peer reviewed.
 
 **Newness:** being checked. Web searches found nothing after 2012 that settles the three statements.
