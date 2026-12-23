@@ -1,0 +1,110 @@
+lean: Statement (3 s, peak 919 MB)
+lean: Shape (4 s, peak 1,039 MB)
+lean: Wait (3 s, peak 980 MB)
+lean: FirstOrder (3 s, peak 964 MB)
+lean: Unique (5 s, peak 1,001 MB)
+lean: Shooting (5 s, peak 998 MB)
+lean: Main (3 s, peak 924 MB)
+lean: OneClass (3 s, peak 985 MB)
+lean: Examples (3 s, peak 919 MB)
+lean: Audit (3 s, peak 918 MB)
+structure Priority.Queue (N : ℕ) : Type
+number of parameters: 1
+fields:
+  Priority.Queue.load : Fin N → ℝ
+  Priority.Queue.cost : Fin N → ℝ
+  Priority.Queue.W0 : ℝ
+  Priority.Queue.load_pos : ∀ (i : Fin N), 0 < self.load i
+  Priority.Queue.load_lt_one : ∑ i, self.load i < 1
+  Priority.Queue.cost_pos : ∀ (i : Fin N), 0 < self.cost i
+  Priority.Queue.W0_pos : 0 < self.W0
+constructor:
+  Priority.Queue.mk {N : ℕ} (load cost : Fin N → ℝ) (W0 : ℝ) (load_pos : ∀ (i : Fin N), 0 < load i)
+    (load_lt_one : ∑ i, load i < 1) (cost_pos : ∀ (i : Fin N), 0 < cost i) (W0_pos : 0 < W0) : Queue N
+def Priority.L : {N : ℕ} → Queue N → (Fin N → ℝ) → ℝ → ℝ :=
+fun {N} Q b t => 1 - ∑ k with t < b k, Q.load k * (1 - t / b k)
+def Priority.IsWait : {N : ℕ} → Queue N → (Fin N → ℝ) → (ℝ → ℝ) → Prop :=
+fun {N} Q b W =>
+  ∀ (a : ℝ),
+    0 < a →
+      W a =
+        (Q.W0 / (1 - ∑ k, Q.load k) - ∑ k with b k < a, Q.load k * W (b k) * (1 - b k / a)) /
+          (1 - ∑ k with a < b k, Q.load k * (1 - a / b k))
+def Priority.IsEquilibrium : {N : ℕ} → Queue N → (Fin N → ℝ) → Prop :=
+fun {N} Q b =>
+  (∀ (i : Fin N), 0 < b i) ∧
+    ∃ W, IsWait Q b W ∧ ∀ (i : Fin N) (a : ℝ), 0 < a → Q.cost i * W (b i) + b i ≤ Q.cost i * W a + a
+def Priority.WaitExistsUnique : Prop :=
+∀ (N : ℕ) (Q : Queue N) (b : Fin N → ℝ),
+  (∀ (i : Fin N), 0 < b i) →
+    (∃ W, IsWait Q b W) ∧ ∀ (W W' : ℝ → ℝ), IsWait Q b W → IsWait Q b W' → ∀ (a : ℝ), 0 < a → W a = W' a
+def Priority.ClosedForm : Prop :=
+∀ (N : ℕ) (Q : Queue N) (b : Fin N → ℝ),
+  (∀ (i : Fin N), 0 < b i) →
+    ∀ (W : ℝ → ℝ),
+      IsWait Q b W →
+        Filter.Tendsto (fun a => a * W a) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+          (∀ (a : ℝ), 0 < a → HasDerivAt (fun t => t * W t) (Q.W0 / L Q b a ^ 2) a) ∧
+            (∀ (u t : ℝ),
+                0 < u →
+                  u < t →
+                    (∀ (k : Fin N), ¬(u < b k ∧ b k < t)) → t * W t - u * W u = Q.W0 * (t - u) / (L Q b u * L Q b t)) ∧
+              ∀ (t : ℝ), 0 < t → (∀ (k : Fin N), ¬b k < t) → t * W t = Q.W0 * t / ((1 - ∑ k, Q.load k) * L Q b t)
+def Priority.ExactlyOneEquilibrium : Prop :=
+∀ (N : ℕ) (Q : Queue N), StrictMono Q.cost → ∃! b, IsEquilibrium Q b
+def Priority.ExactlyOneEquilibriumAnyCosts : Prop :=
+∀ (N : ℕ) (Q : Queue N), ∃! b, IsEquilibrium Q b
+def Priority.EquilibriumOrdered : Prop :=
+∀ (N : ℕ) (Q : Queue N) (b : Fin N → ℝ), IsEquilibrium Q b → ∀ (i j : Fin N), b i < b j ↔ Q.cost i < Q.cost j
+def Priority.NothingIsNotBetter : Prop :=
+∀ (N : ℕ) (Q : Queue N) (b : Fin N → ℝ),
+  IsEquilibrium Q b →
+    ∀ (W : ℝ → ℝ),
+      IsWait Q b W →
+        Filter.Tendsto W (nhdsWithin 0 (Set.Ioi 0)) (nhds (Q.W0 / (1 - ∑ k, Q.load k) ^ 2)) ∧
+          ∀ (i : Fin N), Q.cost i * W (b i) + b i ≤ Q.cost i * (Q.W0 / (1 - ∑ k, Q.load k) ^ 2)
+def Priority.V : ℝ → ℝ → ℝ :=
+fun ρ t => (t * (1 - ρ) + 1) / ((1 - ρ) * (1 - ρ + t))
+def Priority.IsSymmetricEquilibrium : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun ρ c P α w => 0 < w ∧ ∀ (x : ℝ), 0 < x → c * V ρ (w / w) + P * w ^ α ≤ c * V ρ (x / w) + P * x ^ α
+def Priority.OneClassTheorem : Prop :=
+∀ (ρ c P α : ℝ), 0 < ρ → ρ < 1 → 0 < c → 0 < P → ((∃ w, IsSymmetricEquilibrium ρ c P α w) ↔ (1 - ρ) / (2 - ρ) ≤ α)
+def Priority.Examples.pair : Queue 2 :=
+{ load := ![1 / 4, 1 / 4], cost := ![49 / 48, 14 / 5], W0 := 1, load_pos := Examples.pair._proof_6,
+  load_lt_one := Examples.pair._proof_7, cost_pos := Examples.pair._proof_8, W0_pos := Examples.pair._proof_9 }
+wait_exists_unique : WaitExistsUnique
+closed_form : ClosedForm
+exactly_one_equilibrium : ExactlyOneEquilibrium
+exactly_one_equilibrium_any_costs : ExactlyOneEquilibriumAnyCosts
+equilibrium_ordered : EquilibriumOrdered
+nothing_is_not_better : NothingIsNotBetter
+one_class : OneClassTheorem
+Examples.single : ∀ (Q : Queue 1) (b : Fin 1 → ℝ),
+  IsEquilibrium Q b ↔ b = fun x => Q.load 0 * Q.cost 0 * Q.W0 / (1 - Q.load 0)
+Examples.pair_equilibrium : ∀ (b : Fin 2 → ℝ), IsEquilibrium Examples.pair b ↔ b = ![1, 2]
+@Examples.V_balance : ∀ {ρ t : ℝ}, ρ < 1 → 0 < t → V ρ t = 1 + ρ * (V ρ t + V ρ 1) / (1 + t)
+Examples.no_equilibrium : ¬∃ w, IsSymmetricEquilibrium (1 / 2) 1 1 (1 / 4) w
+'Priority.wait_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.exactly_one_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.exactly_one_equilibrium_any_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.equilibrium_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.nothing_is_not_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.one_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.Examples.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.Examples.pair_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.Examples.V_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.Examples.no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (9 s, peak 471 MB)
+leanchecker: Shape ok (9 s, peak 469 MB)
+leanchecker: Wait ok (10 s, peak 346 MB)
+leanchecker: FirstOrder ok (9 s, peak 463 MB)
+leanchecker: Unique ok (9 s, peak 466 MB)
+leanchecker: Shooting ok (10 s, peak 456 MB)
+leanchecker: Main ok (9 s, peak 210 MB)
+leanchecker: OneClass ok (9 s, peak 358 MB)
+leanchecker: Examples ok (8 s, peak 406 MB)
+leanchecker: Audit ok (7 s, peak 189 MB)
+All good.

@@ -15,6 +15,7 @@ Two questions about customers who can pay for a better place in a queue.
 **Result.** With one type of job and load ρ it exists exactly when **α ≥ (1-ρ)/(2-ρ)**. For example there is none for ρ = 1/2, α = 1/4: everybody would rather pay almost nothing. With two types it can fail for larger α too: an exact example for α = 1/2 (loads 3/10 and 3/100, waiting costs 2 and 1). Whether it can fail for *every* α < 1 is only suggested by numbers.
 
 ## Checks
+- **Checked by computer in full** ([lean](lean), Lean 4 with Mathlib): for any number of classes there is exactly one stable outcome (existence included, equal waiting costs allowed); and with one type of job in part 2 a stable outcome exists exactly when α ≥ (1-ρ)/(2-ρ). The standard formulas for the mean waiting times are taken from queueing theory and are assumptions there. A second AI model read the statements and repeated the whole check from a clean copy. Not in Lean: the example with two types of jobs.
 - A second reader went through the proof of 1 and of the one-type criterion in 2 line by line and found no error.
 - The reader's own programs: the closed form agrees with the usual recursion in 1,500 random systems (exact); a scan over all possible first slopes finds exactly one stable outcome in each of 1,500 random games with up to 6 types (`check_uniqueness.py`, floating point); the criterion of 2 agrees with a direct search in 3,000 cases (`../queue-limits/check.py`). The two-type example was *not* repeated by the second reader; it rests on two programs of the finder.
 - `programs`: the finder's.
