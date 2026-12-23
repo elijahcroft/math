@@ -18,5 +18,5 @@ The best strategy of the conjectured form guarantees 9/13 (all ten pairs), accor
 Five boxes is the smallest case for 2 traps when every set may be opened: the authors prove the conjecture for 4 boxes and 2 traps.
 
 ## Status
-- **Newness:** check running. No report found in a first search. A small result: the conjecture is about the form of the solution.
+- **Newness:** no proof, disproof or correction found by 23 December 2026 (web, arXiv, five citing papers, two of them searched in full text and three seen only as titles). The authors' 2024 follow-up "A Booby Trap Game" (arXiv:2412.01688) does not return to it. A small result: the conjecture is about the form of the solution.
 - **Checked:** by hand and with `python check.py` (exact fractions). Found by an AI agent (Claude Fable), checked by a second model (Claude Opus). Not peer reviewed.
