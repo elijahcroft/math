@@ -26,4 +26,6 @@
 - `eq_check.py` (also separate): repeats the second method for n <= 8, and a variant of it confirmed n = 9.
 - The two agents worked without seeing each other's results and agree wherever they overlap.
 
+**One series for all household sizes (constant infectious period).** The conjecture for a fixed infectious period and every household size follows if all coefficients of one explicit power series are nonnegative. They are for all terms up to z^40 and for all terms with few extra edges; a proof for all terms is missing. See [agent-3](agent-3).
+
 **Newness:** no proof or counterexample for general sizes found by 23 December 2026. L. Critcher's thesis (Nottingham, June 2025) still calls the statement a conjecture with "proof of optimality given in certain special cases". Which cases are known is not fully clear: the closing section of F. Ball, O. Lyne, Math. Biosci. 177-178 (2002), 333-354 seems to mention further ones and should be read. Not peer reviewed.
