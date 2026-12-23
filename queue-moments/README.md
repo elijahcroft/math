@@ -37,5 +37,6 @@ Write t = LB.
 ## Status
 - **Checked:** the moments, J and both bounds in exact fractions (`python check.py`; it also has a second example, with values 0, 1, 3). The proof was read step by step by a second AI model.
   Not peer reviewed.
-- **Newness:** no earlier disproof found by 23 December 2026; the search is still going on.
+- **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the thesis, the tech report, and the papers listed as citing the journal version (21 on Semantic Scholar, 16 on OpenAlex), mostly by title.
+  The journal version itself has not been read. For a single server, a related two-moment conjecture was disproved by van Leeuwaarden (arXiv:2612.14595, 9 December 2026).
 - **Known before:** the thesis proves the light-traffic case for n = 2 and 3.

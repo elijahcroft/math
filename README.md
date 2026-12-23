@@ -7,8 +7,8 @@ Every folder has a program or a proof you can check yourself.
 
 | Result | Status | How it was checked |
 |---|---|---|
-| [auction-payments](auction-payments): a 2012 conjecture that a winner's payment rises no faster than their bid (arXiv:1209.2131) is true for up to 5 winners and false from 6 on. The rate has no ceiling | No earlier report found, search still going on | Written proofs, exact arithmetic, found separately by two AI agents |
-| [queue-moments](queue-moments): a 2011 conjecture on the longest average wait with several servers (Gupta and Osogami) is false when arrivals are very rare | No earlier report found, search still going on | Written proof, exact arithmetic |
+| [auction-payments](auction-payments): a 2012 conjecture that a winner's payment rises no faster than their bid (arXiv:1209.2131) is true for up to 5 winners and false from 6 on. The rate has no ceiling | No earlier report found | Written proofs, exact arithmetic, found separately by two AI agents |
+| [queue-moments](queue-moments): a 2011 conjecture on the longest average wait with several servers (Gupta and Osogami) is false when arrivals are very rare | No earlier report found | Written proof, exact arithmetic |
 | [sandwich-n159](sandwich-n159): Sun's conjecture on sandwiches of the second kind (OEIS A210479 comment) fails at n = 159 | No earlier report found | Exact arithmetic, two separate programs |
 | [sun-conjecture-4-30-iii](sun-conjecture-4-30-iii): Sun's Conjecture 4.30(iii) (arXiv:1211.1588) fails at m = 1, n = 2 | No earlier report found; a small edge case | Exact arithmetic |
 | [simplex-no-solution](simplex-no-solution): the "at least one exists" half of a conjecture on simplices (Integers 24 (2024), #A60, Conjecture 1) is false | No earlier report found for this half. The "at most one" half was disproved earlier by others | Written proof; Lean 4 proof for every y >= 2 |

@@ -6,7 +6,8 @@ price paid by a winning buyer increases no faster than the bid. They proved it f
 **Results**
 1. The conjecture is **true with at most 5 winners and false for every number of winners from 6 up**.
 2. The rate has no ceiling: with w winners it is at most max(1, sqrt(w-1)/2), and this is reached whenever w-1 is a square of 3 or more.
-3. The "minimum revenue" version of the rule, closer to the one used in practice, holds up to 9 winners and **fails from 10 winners on**.
+3. For the "minimum revenue" version of the rule, closer to the one used in practice, the same statement holds up to 9 winners and **fails from 10 winners on**. The paper does not conjecture this version;
+   it proves it for star networks only. So this is an extra result, not part of the disproof.
 
 **The rule.** Buyers each bid on one bundle of items. The compatible group with the largest total wins. Winner j has a Vickrey price v_j: the best total without j, minus what the other winners bid.
 The *core* is the set of prices p <= bids that no other compatible group can beat. The winners pay the core point closest to v. In the minimum revenue version, only the core points with the
@@ -56,5 +57,8 @@ bid 19. Every winner is in exactly three of the last six groups, so the revenue 
 - **Checked:** `python check_all.py` recomputes every example from the bundles and bids in exact fractions (Python 3 only). `check_first_example.py` checks an earlier example with rate 36/35.
 - **Two AI agents** worked on this separately and both disproved the conjecture, with different examples. The theorems come from one of them; the proofs were then followed line by line by a second AI model.
   Lean proof in progress. Not peer reviewed.
-- **Newness:** no earlier disproof found by 23 December 2026. The search is still going on, and a 2015 thesis by Yu Su (University of Illinois) on this rule has not been read yet.
+- **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the paper itself, the two works listed as citing it, related papers on core-selecting rules, and the front pages of several public
+  collections of settled conjectures. Not read: Yu Su's 2015 thesis (University of Illinois), whose abstract states the same claim as a conjecture from numerical tests, and the journal version of Fritsch et al.
+  (Theoretical Computer Science, 2024; arXiv:2204.11708).
+- **A different question:** Bosshard, Wang and Seuken (arXiv:2206.03857) show that under this kind of rule a payment can *fall* when the winner bids more.
 - **Not known here:** the exact worst rate when w-1 is not a square, and full details of an unbounded family for the minimum revenue version.
