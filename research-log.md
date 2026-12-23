@@ -49,6 +49,12 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Weights at price t^a, a < 1, Wu, Bui, Johari 2012 | No equilibrium for some loads: [buying-priority](buying-priority) |
 | Reneging in a feedback queue, Taylor, Wang 2025 | In part: [queues-with-choices](queues-with-choices/reneging.md) |
 | First come first served against random order, Hassin 2009 | Open; no failure at 14 loads (numbers only) |
+| When to finish one side first, Alpern, Lidbetter 2020 (Theorem 7); van Ee 2017 (6.10) | Theorem false in one direction; conjecture half true: [search-without-turning](search-without-turning) |
+| Repairman and walking customers, Golak and co-authors 2025 | True without service times, false with them: [walking-clients](walking-clients) |
+| Five questions from Japanese journals (Miyake 2003, Baston and Kikuta 2002, Sato 1996 and 1997, Sakaguchi 2004) | Settled, one part open: [small-remarks](small-remarks), item 13 |
+| Uniformed patroller, Alpern, Katsikas 2019 | False with a limit on the delay, open without: [small-remarks](small-remarks), item 14 |
+| Shortest jobs first with one resource per job, Janssen and co-authors 2018 | Open; no failure in 40,395 exact cases |
+| Cyclic patrols are best, Afshani and co-authors 2022 | Open; no failure on all networks with up to 8 places and 3 to 5 robots (whole-number times) |
 | Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
 | Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
 | Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |
