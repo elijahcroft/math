@@ -1,5 +1,8 @@
 # A small gap in a conjecture on compartment models
 
+> **Not new.** The same counterexample was posted first by others: a [pull request in AI-Biology-Lab](https://github.com/ArtificialZeng/AI-Biology-Lab/pull/1), merged on 30 October 2026, and two Zenodo records (25053826, 25068397), which according to search summaries also settle all other cases.
+> We found that out after writing this page.
+
 **Setting.** In a directed-cycle compartment model a substance flows 1 -> 2 -> ... -> n -> 1 with rates k21, k32, ..., k1n. We add it in compartment 1 and measure compartment p. Some compartments also leak, with rate k0i. The measurements determine the coefficients of an input-output equation. The *singular
 locus* is the set of rates where the Jacobian matrix of these coefficients has less than full rank, so where the rates are harder to recover.
 
@@ -20,5 +23,5 @@ The same happens whenever the only leak is in the measured compartment: `python 
 **How much it matters:** little. It is an overlooked boundary case, and the index ranges printed in the paper may contain a slip: the paper's own Example 4.2 uses a = p, which the ranges exclude.
 
 ## Status
-- **Newness:** no earlier report found by 23 December 2026 (web and arXiv listings; two 2026 papers on related models were not opened).
+- **Newness:** already published, see the top. The journal version of the paper (SIAM J. Appl. Dyn. Syst. 25(1), 2026) could not be opened, so its wording may differ.
 - Found by an AI agent (Claude Fable), checked by hand and with a separate program by a second model (Claude Opus). Not peer reviewed.

@@ -20,7 +20,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | Open. Held in 924 exact cases, sizes up to 32. Being worked on by two agents |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
 | Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | Open, being worked on by two agents. Held for 4,800 patterns with 11 to 14 neurons |
-| Compartment models, arXiv:2412.05283v3, Conjecture 4.6 | False in a boundary case: [compartment-models](compartment-models) |
+| Compartment models, arXiv:2412.05283v3, Conjecture 4.6 | False in a boundary case: [compartment-models](compartment-models). **Found first by others** (October 2026) |
 | Kuramoto oscillators with rank-one coupling, arXiv:1705.06568, Conjecture 4.14 | False: 14 equilibria for 4 oscillators instead of 10. **Already known** (a 2026 Zenodo record, seen only as a search summary) |
 | Removing a dividing edge (arXiv:2102.04417, Conjecture 2.20); edge multiplicities (arXiv:1709.10013, Conjectures 5.5 and 5.9) | Open. Held in tests beyond the authors' range |
 | Circulant networks without competing attractors (arXiv:1906.10627) | Open. Held in simulations with 16 to 1,024 oscillators |
