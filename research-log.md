@@ -1,0 +1,23 @@
+# Research log
+
+What was tried and how it turned out, 22 to 23 December 2026. The work was done by AI models (Claude) working at Elijah Croft's request.
+"Settled by others" means a proof or disproof was already public when we checked; those outside proofs were mostly read only as abstracts or descriptions.
+
+| Problem | Outcome |
+|---|---|
+| Sun, sandwiches of the second kind | Counterexample at n = 159: [sandwich-n159](sandwich-n159) |
+| Sun, Conjecture 4.30(iii) | Fails at m = 1, n = 2: [sun-conjecture-4-30-iii](sun-conjecture-4-30-iii) |
+| Simplices, "exactly one exists" (Integers 24 (2024), #A60) | "At most one" settled by others; "at least one" fails too: [simplex-no-solution](simplex-no-solution) |
+| Laplacian energy, arXiv:2611.03879v2, row 40 | Settled by others on 11 December; smaller example here: [laplacian-energy](laplacian-energy) |
+| Gupta-Osogami moment conjecture for queues | Strong candidate, proof unfinished: [in-progress](in-progress/multiserver-queue) |
+| Interpolation, arXiv:2508.13554v2, Conjecture 6.1 | Simple counterexample candidate (n = 2, k = 1, g = z^3/6), numbers checked once more; no write-up yet |
+| Auction payments rise no faster than bids, arXiv:1209.2131 | About 850,000 test evaluations with mutually conflicting losers reach a rate of 1 and never exceed it. Looks true, open |
+| Lee-Yang zeros of covers, arXiv:2612.02542 | Open. No counterexample found; one possible new formula for three-layer cyclic covers |
+| Three voters, arXiv:2612.15764 | Being worked on |
+| Dyck path involution, arXiv:2612.37690 | Open. Second half reduced to the first half, using three quoted theorems; no failure in the classes tested. The author has announced a proof |
+| Spectral gap of the Dyck path chain, arXiv:2612.13484 | Settled by others: arXiv:2612.20487 |
+| Weighted graph burning, arXiv:2612.02839 | Settled by others: 20-vertex counterexample, Zenodo, December |
+| Girth-8 well-ve-covered graphs, arXiv:2612.08962, Conjecture 5.5 | Settled by others: Zenodo 24965549 |
+| Min-entropy, arXiv:2612.24304, Conjecture 22 | Proof claimed by others: Zenodo 25547838, not checked here |
+
+**Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.

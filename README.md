@@ -12,6 +12,8 @@ Every folder has a program or a proof you can check yourself.
 | [simplex-no-solution](simplex-no-solution): the "at least one exists" half of a conjecture on simplices (Integers 24 (2024), #A60, Conjecture 1) is false | No earlier report found for this half. The "at most one" half was disproved earlier by others | Written proof, steps tested by computer; Lean proof in progress |
 | [laplacian-energy](laplacian-energy): LE(G) >= 2(n - alpha(G)) (arXiv:2611.03879v2, Table 1, row 40) is false | **Disproof not new.** The 24-vertex example may be the smallest known | Exact arithmetic, Lean 4 |
 
+Unfinished work is in [in-progress](in-progress), and everything tried so far is in the [research log](research-log.md).
+
 ## Found independently, but published first by others
 
 | Result | Earlier source |
