@@ -33,6 +33,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gene noise without self-regulation, Wang, He 2023, Conj. 1 | True as intended, but in substance already in Dattani, Barahona 2017; false as literally worded |
 | Gene noise in networks with cycles, Wang, He 2023, Conj. 2 | Already settled by others (arXiv:2512.20887, arXiv:2605.15401) |
 | Two sign changes in a cost of incentives, Duong, Durbac, Han 2023 | Survived exact tests: up to 40 players, and eight sizes up to 200 |
+| Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Open. Three cases proved, no counterexample: [vote-splitting](vote-splitting) |
 | Clumsy packing of the 3x6 rectangle, Miller, O'Connor, Shank 2022, Question 4.1 | 6, not 8: [clumsy-packing](clumsy-packing) |
 | Influence number of the minimum spanning tree at most 8, Biniaz, Maheshwari, Smid | Survived about 10 minutes of annealing with 10 to 18 points |
 | Spanning trees of degree at most 3 or 4 in the plane, Fekete and co-authors 1997, Conj. 7 | Survived for 5 to 8 points; the conjectured ratios are reached |
