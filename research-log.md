@@ -56,6 +56,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Shortest jobs first with one resource per job, Janssen and co-authors 2018 | Open; no failure in 40,395 exact cases |
 | Cyclic patrols are best, Afshani and co-authors 2022 | Open; no failure on all networks with up to 8 places and 3 to 5 robots (whole-number times) |
 | Random start against temperature start for mutants with r < 1 (our question, after Correia 2026) | False for every r < 1 in some network, true for 3 places: [weaker-mutants](weaker-mutants) |
+| Order of tests, Rostami and co-authors 2019 (Theorem 2) | Not correct as stated, repaired: [test-orders](test-orders) |
+| Cold spare parts, Kuiti, Hazra, Finkelstein 2020 (Theorem 2.2) | Not correct for k < n: [small-remarks](small-remarks), item 15 |
+| Best-or-worst with a random number of candidates, Bayón and co-authors 2019 | Small values corrected: [small-remarks](small-remarks), item 16 |
+| About 35 more printed theorems from 11 papers on search, scheduling, reliability and stopping, tested on small random cases | No failure found |
 | Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
 | Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
 | Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |
