@@ -1,0 +1,54 @@
+# When does "fewest changes" find the right evolutionary tree?
+
+**Conjecture.** Fischer (2019), stated as Conjecture 1 in arXiv:2403.01282. Let T be a binary tree with n labelled leaves (species). A *character* gives each leaf one of two states. Its score on a tree is the least number of
+changes along the edges that explains it. Let A_k(T) be all characters with score exactly k on T. If 1 <= k < n/4, then T is the only tree with the smallest total score on A_k(T).
+
+**Status: still open in general.** Found in the literature: k = 1; k = 2 with n >= 9; and, for n >= 12k, against trees that differ by one local swap (NNI). What is proved here:
+
+1. **Theorem 2.** The conjecture holds against **every** other tree when **n >= 6k-2**.
+2. **Theorem 3.** Against trees one local swap away it holds for every n >= 3k+3, and that bound cannot be improved for any n >= 6.
+3. **Theorem 1.** With "at most k changes" in place of "exactly k", it holds against every other tree when n >= 4k+1.
+
+Open: exactly k changes, trees further than one swap away, 4k+1 <= n <= 6k-3. The first case is k = 3 and n = 13, 14, 15.
+
+## Notation
+T' is another binary tree; X and Y are the scores on T and T'. f^v is f with leaf v flipped, D_vX(f) = X(f^v)-X(f), one of -1, 0, 1: v is *lowering*, *neutral* or *raising*.
+**Fact (Steel).** The number of characters with score j depends only on n. So X and Y have the same distribution.
+
+## Lemma 1
+Let S(f) = sum over v of (1-D_vX(f)), which is #neutral + 2 #lowering. (a) S <= 4X. (b) If X >= 1 and S = 4X, no leaf is raising. (c) If X >= 1 and n >= 4X+1, then S <= 4X-1, so at most 2X-1 leaves are lowering.
+
+*Proof.* (a), (b) by induction; n = 2, 3 are direct. Let x, y be a cherry (two leaves with a common neighbour p), T'' the tree without them, X'' its score, A the set of best states at p. Write [..] for 1 if true, else 0.
+- *f(x) = s, f(y) = t, different.* Then X = X''+1, D_x = [t not in A]-1, D_y = [s not in A]-1, and other leaves behave as in T''. So S = S''+4-[|A| = 1] <= 4X. If equal, |A| = 2, so f is not constant on T'', equality holds there, and no leaf is raising.
+- *f(x) = f(y) = s.* Compare with T1 = T without y; X is the same. Other leaves have the same D. In T each of x, y has 1-D = [s not in A], together 0, 0, 2 for A = {s}, {s,t}, {t}. In T1, x gives 0, 1, 2. So S <= S(T1) <= 4X.
+  If equal, then equality holds in T1 and A is {s} or {t}. For A = {s}, x would be raising in T1, against (b). For A = {t}, x and y are neutral in T.
+
+(c) If S = 4X, then by (b) n = #neutral + #lowering <= 4X. So S <= 4X-1. QED
+
+## Theorem 1 (at most k changes, n >= 4k+1)
+{X <= k} and {Y <= k} have equal size, and {Y <= k} has the smallest sum of Y among sets of that size. That sum equals the sum of X over {X <= k}. So T is at least as good as T'. It is strictly better if some f has X <= k < Y. Start with a
+split of T that is not in T': X = 1, Y >= 2. If X <= j and Y = j+1 <= k, then by Lemma 1(a) for T' the sum of D_vY is at least n-4Y > 0, so some flip raises Y by 1 and X by at most 1. Repeat. QED
+
+## Theorem 2 (exactly k changes, n >= 6k-2)
+k = 1 is clear, and k = 2 with n = 10 is known. Let k >= 2 and R = {f : X < Y, X <= k-1}. On R put y = min(Y,k)-X >= 1, z = max(Y-k,0), and q(f,v) = y D_vY + z D_vX.
+
+1. *For f in R, the sum over v of q(f,v) is at least (2k-1)y.* By Lemma 1 the sum of D_vX is at least n-4X+1 (X >= 1, since a constant f has Y = 0), and the sum of D_vY is at least n-4Y, and n-4Y+1 if Y <= k. If Y <= k we get
+   y(n-4Y+1) >= (2k-1)y. If Y = k+u, X = k-e, then y = e, z = u, and the sum is at least (e+u)(n-4k)+u >= (2k-1)(e+u)-e >= (2k-1)e.
+2. *The sum of q over R and all v is at most (2k-1)U, with U = sum over X = k of max(Y-k,0).* Let f' = f^v, with scores X+a and Y+b.
+   - f and f' in R: the two terms add up to (y(f)-y(f'))b + (z(f)-z(f'))a. This is 0 if b = 0. Take b = 1. It is a-a = 0 if Y >= k, and a-1 <= 0 if Y < k.
+   - f' not in R, X+a <= k-1: then Y+b <= X+a, so b <= 0 and Y <= k, z = 0, and q <= 0.
+   - X+a = k: then X = k-1, y = 1, and q = (Y+b)-k <= max(Y+b-k,0). Each f' with score k arises only from its lowering leaves, at most 2k-1 by Lemma 1(c).
+3. So U is at least the sum of y over R. On the other side, let B = sum over X = k of max(k-Y,0). Then B = sum over t < k of #{X = k, Y <= t} <= sum over t < k of #{Y <= t < X} = sum over t < k of #{X <= t < Y} = sum of y over R.
+   The middle step uses the equal distributions. The total of Y-k over A_k(T) is U-B >= 0.
+4. *Strict.* R contains a split of T not in T'. Step 1 is strict if n >= 6k-1, or if some f in R has Y different from k. Let n = 6k-2, k >= 3. If the split has Y = k, some flip gives Y = k+1 and X <= 2 < k, still in R. QED
+
+## Theorem 3 (one local swap, n >= 3k+3)
+From the proof in arXiv:2403.01282: if the four subtrees around the swapped edge have n1, ..., n4 leaves, the difference of the totals is 2(a_(k-1)-a_(k-2)), where a_s is the coefficient of x^s in the product of P_(n1), ..., P_(n4), and
+P_m(x) = sum over j of C(m-1-j,j)(2x)^j. Let p_j be the coefficients of P_m. Then (j+1)p_(j+1) = g p_j with g = 2(m-1-2j)(m-2-2j)/(m-1-j) >= 1.5m-3.5j-3 (complete the square; for m = 1, g = 0). Let s = k-1 >= 1, so n >= 3s+6.
+Adding over the four factors, s a_s >= (1.5n-3.5(s-1)-12) a_(s-1) >= (s+1/2) a_(s-1), and a_(s-1) > 0. So a_s > a_(s-1). For k = 1 the difference is 2a_0 = 2. *Sharp:* for k = floor(n/3) the sizes (2,2,2,n-6) for n >= 7,
+and (1,1,2,2) for n = 6, give a_(k-1) < a_(k-2). QED
+
+## Status
+- **Checked:** found by an AI agent (Claude Opus) and followed line by line by a second instance of the same model, with a separate program. `check.py` tests Lemma 1 on random trees with up to 12 leaves and all characters, and compares
+  totals for up to 17 leaves; no violation. Theorem 3 uses a formula taken from the cited paper. Not peer reviewed.
+- **Newness:** a check is running. The agent found nothing like these theorems in the two main papers or by web search.
