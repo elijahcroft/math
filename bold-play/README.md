@@ -20,18 +20,26 @@ R. Chen, L. Shepp, Y.-C. Yao and C.-H. Zhang (Journal of Applied Probability 42 
 **Why.** Without rising prices these plans tie. Bold play can leave a small remainder that needs many more bets, and rising prices punish the lost time. The first, more careful stake aims at amounts from which bold play finishes exactly.
 
 ## Proof for whole families
-Put p = (1+a)/(1+r), and let V be the winning chance of bold play. Bold play stakes everything below p, so V(g) = w V(g/p) there; for p ≤ g < 1 it wins at once or falls to (g/p - 1)/r, so V(g) = w + (1-w) V((g/p - 1)/r).
+Put p = (1+a)/(1+r) and q = 1-w, and let V be the winning chance of bold play. Bold play stakes everything below p, so V(g) = w V(g/p) there; for p ≤ g < 1 it wins at once or falls to (g/p - 1)/r, so V(g) = w + q V((g/p - 1)/r). In particular V(p^j) = w^j. In a fair or unfavourable casino the money times (1+a)^(number of bets) never grows on average, so V(g) ≤ g/(1+a) for 0 < g < 1.
 
-**Conjecture 1.** Assume p(1 + rp + rp²) < 1. For every r between (√5-1)/2 = 0.618... and 1 this holds for all small a > 0. Take the money f = p²(1 + rp + rp²) and the first stake s = p²(1 + rp - p²).
-- A win leads to p(1+rp), and a further loss there to p; so this branch wins with chance w + (1-w)w. A loss leads to p³, with chance w³. Together D = w²(2 - w²).
-- Bold play from f stakes everything. After a win it passes through p(1+rp+rp²), p + p², p/r and h = (1-r)/r² with each loss. So V(f) = w[1 - (1-w)³(1 - V(h))].
-- In a fair or unfavourable casino the money times (1+a)^(number of bets) never grows on average. At least one bet is needed from h, so V(h) ≤ h/(1+a).
-- For w = 1/(1+r) one has w(2-w²) = 1 - (1-w)³(1-h), and therefore D - V(f) ≥ w²(1-w)(2w-1) · a/(1+a) > 0. Since the plan and the bound depend continuously on w, it also holds for w slightly below 1/(1+r). QED
+To land on t1 after a win and on t2 after a loss, start with f = p(t1 + r t2) and stake p(t1 - t2).
 
-**Conjecture 2.** For every r > 1 and all small a > 0: f = p²(1+2rp), s = p²(1 + rp - p) and w = 1/(1+r) give D = w²(1 + 2(1-w)) and V(f) = w[1 - (1-w)²(1 - V(1/r))] with V(1/r) ≤ (1/r)/(1+a), hence D - V(f) ≥ w²(1-w) · a/(1+a) > 0. In a fair casino ā > 0 for every r > 1, because (1+1/r)^K > r. QED
+**Theorem 1 (against conjecture 1).** Let r < 1 and 1 + a < r(1+r), that is **a < r² + r - 1**. In the fair casino, w = 1/(1+r), bold play is not optimal. In an unfavourable one with w > 1/2 it is not optimal whenever (1-r)q² < (1+a) r² w(2w-1).
 
-**Not settled:** r ≤ 0.618, where a limited search found nothing.
+*Proof.* Pick d ≥ 1 with p(1 + p^d) < 1 and then m ≥ 1 with p(1 + r p^m + r p^(m+d)) < 1. Take t1 = p(1 + r p^m) and t2 = p^(m+d+1), and play boldly after the first bet. This wins with chance D = w² + q w^(m+1) + q w^(m+d+1). Bold play from f passes through p(1 + r p^m + r p^(m+d)), then after a loss p^m(1 + p^d), after m-1 wins p(1 + p^d), after a loss p^d/r, after d-1 wins p/r (here p < r is used), and after a loss h = (1-r)/r². So V(f) = w² + q w^(m+1) + q² w^(m+d-1)(w + q V(h)) and
+D - V(f) = q w^(m+d-1) [w² - qw - q² V(h)], with V(h) ≤ h/(1+a).
+In the fair case w² - qw = q² h, so the bracket is at least q² h a/(1+a) > 0. The other case is the stated inequality. QED
 
-**Checks.** `check.py` plays the game straight from the rules in exact fractions and encloses the chance of bold play from both sides; it confirms the table and the formulas on 60 random pairs (r, a). `bold_verify2.py`, `bold_family.py`, `family2.py` are separate programs of the finder. The formula for K was read from a scan of page 590.
+**Theorem 2 (against conjecture 2).** Let r > 1, a < (r-1)/2 and 1/(1 + r(1+a)) < w ≤ 1/(1+r). Then bold play is not optimal.
 
-Found and proved by one Claude Opus 5.6, checked by another. A referee and a newness check are at work. Not peer reviewed. This is about probability, not advice for gamblers: in all these casinos every plan loses on average or breaks even at best, before the price rise.
+*Proof.* Pick m ≥ 1 with p(1 + 2r p^m) < 1, t1 = p(1 + r p^m), t2 = p^(m+1). Then D = w² + 2q w^(m+1), V(f) = w² + q w^(m+1) + q² w^m V(1/r), and D - V(f) = q w^m [w - q V(1/r)] ≥ q w^m [w - q/(r(1+a))] > 0. QED
+
+Since the bound ā is positive for every r > 1 in the fair casino, conjecture 2 fails for every r > 1. Together with Theorem 3 of the 2004 paper, bold play is never optimal in the fair casino with rising prices if r ≥ √2.
+
+**Open: is 1 + a ≥ r(1+r) enough?** For r < 1 in the fair casino everything computed so far says that bold play is optimal exactly then. For r ≤ 0.618 this would make conjecture 1 true there.
+
+**Checks.** `check.py` plays the game straight from the rules in exact fractions and encloses the chance of bold play from both sides; it confirms the table. `check_families.py` does the same for 150 random cases of each theorem. A referee (another model) re-derived the first proof, found no gap and gave the two theorems above, which are wider than the first version; programs in `referee/`. `bold_verify2.py`, `bold_family.py`, `family2.py` are the finder's. The formula for K was read from a scan of page 590.
+
+**Newness: nothing found for rising prices, but the effect itself is known from 1977 for a close relative.** If the goal stays fixed and late success counts less (a discount factor), R. Chen, "Subfair primitive casino with a discount factor" (Zeitschrift für Wahrscheinlichkeitstheorie 39 (1977), 167-174), found that bold play fails in the corresponding range, again with the number 0.618, and R. Chen and A. Zame (same journal 49 (1979), 257-266) that it is optimal in the rest; both are known here only from a later paper that describes them (Yao 2007). So this is the counterpart for rising prices, not a new phenomenon. The papers of 2004 and 2005 conjecture the opposite for rising prices although Chen is an author of both; the papers of 1977, 1979 and 2007 must be read before anything is said in public.
+
+Found and proved by one Claude Opus 5.6, checked by another, refereed and widened by Claude Fable. Not peer reviewed. This is about probability, not advice for gamblers: in all these casinos every plan loses on average or breaks even at best, before the price rise.

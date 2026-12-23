@@ -110,5 +110,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | k walks hit a target at most k times faster, Efremenko, Reingold 2009, Open Problem 3.4 | True: [many-walks](many-walks) |
 | Slowest start for covering is one common place, same paper, Open Problem 6.1 | False with weighted edges, open for ordinary graphs: [many-walks](many-walks) |
 | Two walks on a cycle, Ivašković, Kosowski, Pająk, Sauerwald 2017 | The speed-up tends to 2: [many-walks](many-walks) |
+| One critical breeding delay, Schreiber 2025 | False in general, true for equal death rates: [breeding-delay](breeding-delay) |
+| Caterpillar trees and transfer support, Dávila Felipe and co-authors 2019, conj. 2 | True for even n: [caterpillar-trees](caterpillar-trees); odd n open, no failure up to 13 |
+| Fixing taxon traceability, Fischer, Pott 2025, conj. 1 | True, but settled first by M. Nowicki (22 December 2026) |
+| Bailey, Claridge 2026; Reis, Kromer, Klipp 2018; Ganesh, Hauert, Valla 2025 | Answers of a few lines: [small-remarks](small-remarks) |
+| Effective deficiency of reaction networks, Langary, Küken, Nikoloski 2023, conj. 6.4 | An agent's proof under one reading; it adds nothing to the classical theorems |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.
