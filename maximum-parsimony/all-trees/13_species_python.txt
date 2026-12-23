@@ -1,0 +1,4 @@
+n 13 k 3 shapes 66
+shape 0 (((((((((((xx)x)x)x)x)x)x)x)x)x)x)x m 816 base 2448 nodes 3971844 found 1 T found True others 0 minother None sec 194.0
+n 13 k 3 shapes 66
+shape 5 (((((((((xx)(xx))(xx))x)x)x)x)x)x)x m 816 base 2448 nodes 4235220 found 1 T found True others 0 minother None sec 220.1

@@ -1,0 +1,3 @@
+Nmax 48 profiles 4527086 violations with n>=3k+3: 0 []
+largest n-3k with a failing profile: NNI (r=1): (2, 8, 2, 2, (2, 2, 2), -2) ; SPR r>=2: (2, 11, 3, 2, (3, 2, 2, 2), 0)
+sec 291.2

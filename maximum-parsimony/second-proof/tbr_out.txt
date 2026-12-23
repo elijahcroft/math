@@ -1,0 +1,5 @@
+n 12 k 3 shapes 37 distinct TBR neighbours scored 19526 min excess (half alignment) (4, 5, 554) sec 2
+n 13 k 3 shapes 66 distinct TBR neighbours scored 45872 min excess (half alignment) (14, 5, 756) sec 4
+n 15 k 4 shapes 265 distinct TBR neighbours scored 294528 min excess (half alignment) (20, 6, 1296) sec 37
+n 17 k 4 shapes 1132 distinct TBR neighbours scored 1873648 min excess (half alignment) (168, 7, 2044) sec 319
+n 18 k 5 shapes 2410 distinct TBR neighbours scored 4766800 min excess (half alignment) (112, 8, 2506) sec 1062
