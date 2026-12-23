@@ -12,6 +12,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gupta-Osogami moment conjecture for queues | False: [queue-moments](queue-moments) |
 | Interpolation, arXiv:2508.13554v2, Section 6 | Conjecture 6.1 is false for odd derivatives: [interpolation-errors](interpolation-errors). **Disproved first by others** (trureturing, 1 October 2026, n = 2). Even derivatives open. An AI agent also has a computer-assisted proof of Conjecture 6.3 for k = n-1, not rechecked here |
 | Maximum parsimony, arXiv:2403.01282, Conjecture 1 | Proved for n >= 6k-3 (k >= 3), also in Lean, and settled for k = 3: [maximum-parsimony](maximum-parsimony). Open for k >= 4 and 4k+1 <= n <= 6k-4 |
+| Persistence time with Erlang infectious periods, Clancy 2018 | False: [persistence-times](persistence-times) |
 | Leximin allocates at least half of the units, Kurokawa, Procaccia, Shah 2015/2018, Conjecture 13 | Proved: [leximin-allocations](leximin-allocations) |
 | Equalising vaccination strategy, Ball, Mollison, Scalia-Tomba 1997 | Proved for households of up to 11, open beyond: [equalising-strategy](equalising-strategy) |
 | Growth-rate number against vaccination number, arXiv:1410.4469, Appendix F | Proved: [reproduction-numbers](reproduction-numbers) |
@@ -64,7 +65,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Weighted graph burning, arXiv:2612.02839 | Settled by others: 20-vertex counterexample, Zenodo, December |
 | Girth-8 well-ve-covered graphs, arXiv:2612.08962, Conjecture 5.5 | Settled by others: Zenodo 24965549 |
 | Min-entropy, arXiv:2612.24304, Conjecture 22 | Proof claimed by others: Zenodo 25547838, not checked here |
-| Weighted fair sequences (Pessoa, Aloise, Cabral 2018) | False with a length cap: [fair-sequences](fair-sequences). Without a cap: open, being worked on |
+| Weighted fair sequences (Pessoa, Aloise, Cabral 2018) | False, with and without a length cap: [fair-sequences](fair-sequences) |
 | Service times for impatient tasks (Glazebrook, Punton 2008) | False in the queue length and in the arrival rate: [service-times](service-times). The parts on loss rate and work stay open |
 | Honest forecasts for more than 6 users (Zonderland, thesis, Prop. 6.3.4) | True: [truth-telling](truth-telling) |
 | Triage with hidden job types (Z. Sun, thesis, UNC 2014, Section 5.2) | An AI agent has a short argument that the best policy does not depend on the number of class-2 jobs, not checked. The threshold form held in 33 floating point cases |
