@@ -1,0 +1,14 @@
+m 5 deg 15 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.6695405996654227
+m 10 deg 55 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.44757240641308177
+m 15 deg 120 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.3618777231158728
+m 20 deg 210 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.32194307214966783
+m 25 deg 325 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.2948160003460367
+m 30 deg 465 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.27843124537104863
+m 35 deg 630 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.2680777606794008
+m 40 deg 820 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.261121557777099
+m 45 deg 1035 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.25623344421406163
+m 50 deg 1275 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.2518602439923204
+m 55 deg 1540 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.24797210888330914
+m 60 deg 1830 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.24494335518536814
+m 64 deg 2080 all coefficients of POS-NEG >= 0: True negatives 0 min coefficient ratio (POS-NEG)/POS 0.2429796250557094
+M 64 B 2090 ALL OK True time 429.0

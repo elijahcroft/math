@@ -16,6 +16,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Order-up-to level with advance capacity information, Jaksic 2016, Conj. 2.1 | False, but **already known** (Wang, Dong, arXiv:2611.38771, November 2026, who also prove Conj. 2.2) |
 | Lattice-dependent policies with Rule of Thumb 1, Nadar, Akan, Scheller-Wolf 2016 | False (small): [supply-planning](supply-planning) |
 | Repair expediting, Arts, Basten, van Houtum 2016, Theorems 2 and 3 | False for two stages and a changing failure rate: [supply-planning](supply-planning) |
+| Importance of places in a consecutive-k line, Chang, Chen, Hwang 2002, Conj. 1, 2, 3 | 1 false, 2 and 3 true: [reliable-lines](reliable-lines) |
+| Pipeline orders with uncertain capacity, Jaksic 2016, Theorems 3.1, 3.2(3), Conj. 3.1(1) | False: [pipeline-orders](pipeline-orders). Conj. 3.1(2) survived 531,488 exact comparisons |
+| Two qualities of stock, Hekimoglu 2015, Conj. 1 | True: [two-quality-stock](two-quality-stock) |
+| Never switch off a server while jobs wait, for every cost function, Maccio 2017 | Not settled. It seems to follow from his theorem if policies may be mixed at random |
 | Leximin allocates at least half of the units, Kurokawa, Procaccia, Shah 2015/2018, Conjecture 13 | Proved: [leximin-allocations](leximin-allocations) |
 | Equalising vaccination strategy, Ball, Mollison, Scalia-Tomba 1997 | Proved for households of up to 11, open beyond: [equalising-strategy](equalising-strategy) |
 | Growth-rate number against vaccination number, arXiv:1410.4469, Appendix F | Proved: [reproduction-numbers](reproduction-numbers) |
