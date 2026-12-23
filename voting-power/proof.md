@@ -122,6 +122,14 @@ So a prime r|d divides a_i for all i in B, all voters with r not dividing a_i li
    Lemma 1 (k=0) for the walk of the voters outside o: |V_i^eta[f](x)| <= C(1+v)^2e^{-cv}/W, so sum_o <= C/W, for all x and ||eta||_*<=1.
    For d | a_i: f = e^{i th0 y}g, th0=2 pi u/d, spectrum of g in [-1/(Lambda L),1/(Lambda L)], and shifts by a_i do not change e^{i th0 y}. So Lemma 3 applies with g for f, with Y = |int eta' E f| + sum_o|V_i| <= C/W.
  There are at most L^2 arcs, so sum_i|V_i^beta[f_2]| <= C/W <= C D. QED
+ *Three points that the referee asked to spell out.* (a) f is not band-limited near 0, so Lemma 3 is used in the class of functions e^{i th0 y} * (function with spectrum in [-O,O]). This class is invariant under all integer shifts,
+ so W_eta[f] stays in it although the voters in o change the phase; for d | a_i the operator 1-z_i acts only on the second factor. With X defined through the derivative of e^{-i th0 x}W_eta[f](x) the proof of Lemma 3 goes through unchanged for complex f.
+ (b) For d = 2 the arc lies around th = pi: integrate over [pi-r, pi+r], which is allowed because the integrand has period 2 pi at half-integers. (c) f is defined for all real y by the same integral.
+
+## Remarks from the referee's reading
+* K_l has its spectrum in [-1/l,1/l] only in the sense of distributions (it is the restriction of an entire function of exponential type 1/l that is bounded on the real line). Bernstein's inequality holds for such functions. One can also avoid the point: (1-z_i)K_l = phi_l * 1_[0,w_i].
+* At the last level k = k* only Lemma 2 is used, because H_{k*} contains everybody.
+* In Theorem 2, first let the number of light voters grow, then let their share shrink. "By duality" needs the same construction for the rule "> q"; it works without change.
 
 ## 7. What is numerical only
 lemmas.py: identities (0.2),(0.3),(3.1) to 1e-15 on random games; N_k ||T_I||_2 <= 0.89 in 40 random set-ups (Monte Carlo). levels.py: (3.2), constant at most 3.2 in 6 games.
