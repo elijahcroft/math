@@ -20,6 +20,12 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Pipeline orders with uncertain capacity, Jaksic 2016, Theorems 3.1, 3.2(3), Conj. 3.1(1) | False: [pipeline-orders](pipeline-orders). Conj. 3.1(2) survived 531,488 exact comparisons |
 | Two qualities of stock, Hekimoglu 2015, Conj. 1 | True: [two-quality-stock](two-quality-stock) |
 | Never switch off a server while jobs wait, for every cost function, Maccio 2017 | Not settled. It seems to follow from his theorem if policies may be mixed at random |
+| Two facilities, optional wishes, Li, Lu, Yao, Zhang 2020 | Exact factor found: [two-facilities](two-facilities). The conjecture on the line was already proved by the authors |
+| Affiliate matching, Knittel, Dooley, Dickerson 2022, remark in Section 4 | False: [affiliate-matching](affiliate-matching) |
+| Bin packing games need only a constant subsidy, Woeginger (in Faigle, Kern 1998) | Seems false as a consequence of I. Doron-Arad, arXiv:2611.09447 (November 2026), not checked; the credit is theirs |
+| 3/4 of the maximin share on a cycle, Lonc, Truszczynski 2020 | Survived short searches with 4 to 7 agents |
+| Tax rate 1/7 for bin packing games, Kern, Qiu 2012 | Survived; largest ratio found 1.159, below 7/6 |
+| Complete and EF1 reviewer assignments, Payan, Zick 2022, Conj. 3.1 | No example in 1.95 million small random cases; open |
 | Leximin allocates at least half of the units, Kurokawa, Procaccia, Shah 2015/2018, Conjecture 13 | Proved: [leximin-allocations](leximin-allocations) |
 | Equalising vaccination strategy, Ball, Mollison, Scalia-Tomba 1997 | Proved for households of up to 11, open beyond: [equalising-strategy](equalising-strategy) |
 | Growth-rate number against vaccination number, arXiv:1410.4469, Appendix F | Proved: [reproduction-numbers](reproduction-numbers) |
