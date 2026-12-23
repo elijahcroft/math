@@ -132,20 +132,20 @@ C_0<=C_1: (1+lambda x)^kappa <= 1/p, and T_0 with u=1. So C_n increases to C, an
   If p<1/2: A_n(q-wt,2w) gives C_n(w-wt) <= C_n(q-wt)+C_n(2w)-1, and C_n(2w)=pC_n(2) <= pC(1+lambda/lambda) <= p(1+rC(1/lambda)) <= 2p. So left side <= (2p-1)(1+r)+rC_n(1-l) <= (2p-1)/p+rC_n(1-l), since 2p-1<0 and 1+r>=1/p.
   The map l->t moves away from its fixed point 1/lambda: 1/lambda-t = (1/lambda-l)/w. So for l<1/lambda it reaches [0,w] after finitely many steps; l=1/lambda follows by continuity.
 
-**(A_(n+1))** Let v<=u. If C_(n+1)(u)=1 it is clear by monotonicity, so let both values be <1. u>=1/2>=w; u=w+qu', l=1-u', C_(n+1)(u)=p+prC_n(u').
+**(A_(n+1))** (l is 1-u' at first and 1-y in the case y<1; a pair met in the recursion is put in order again before it is treated.) Let v<=u. If C_(n+1)(u)=1 it is clear by monotonicity, so let both values be <1. u>=1/2>=w; u=w+qu', l=1-u', C_(n+1)(u)=p+prC_n(u').
  *v>=w:* v=w+qv', y=u'+v', x=u+v-1=w+q(y-1). If y>=1: sum >= 2p+pr(1+C_n(y-1)) >= 1+p+prC_n(y-1) >= 1+C_(n+1)(x), as p(1+r)>=1. If y<1: x=w(1-lambda l), l=1-y; by S_n the sum is >= 2p+prC_n(1-l) >= 1+pC_(n+1)(1-lambda l) by (E).
  *v<w:* v=wv', x=w(v'-lambda l). Assume the claim for the pair (v',1-lambda l), whose x is x/w: C_(n+1)(v') >= 1+C_(n+1)(v'-lambda l)-C_(n+1)(1-lambda l). Then the sum is >= 2p+prC_n(1-l)-pC_(n+1)(1-lambda l)+C_(n+1)(x) >= 1+C_(n+1)(x) by (E). For x>0 the value x grows by 1/w each time and stays <=1, so this ends; x=0 by continuity.
 
 **(S_(n+1))** y<=x, 1<=x+y<=1/w. x>=1: as (i) in 3.4. x<1: by A_(n+1), then R_n: C_(n+1)(x)+C_(n+1)(y) >= 1+C_(n+1)(x+y-1) >= 1+rC_n((x+y-1)/lambda) >= C_(n+1)(x+y).
 
-**(T_(n+1))** 1<=u+lambda v<=1/w. u>=1: S_n. u<1, C_(n+1)(u)=1: as 3.5 (ii). Else u=1-qt>=w, u+lambda v = 1+lambda(v-wt), C_(n+1)(u)=p+prC_n(1-t). Needed: C_(n+1)(v)-C_n(v-wt) >= (1-p)/r-pC_n(1-t); as (1-p)/r<=p it suffices to have >= p(1-C_n(1-t)).
+**(T_(n+1))** (C_n <= C_(n+1) is used in the cases u>=1 and v<=w.) 1<=u+lambda v<=1/w. u>=1: S_n. u<1, C_(n+1)(u)=1: as 3.5 (ii). Else u=1-qt>=w, u+lambda v = 1+lambda(v-wt), C_(n+1)(u)=p+prC_n(1-t). Needed: C_(n+1)(v)-C_n(v-wt) >= (1-p)/r-pC_n(1-t); as (1-p)/r<=p it suffices to have >= p(1-C_n(1-t)).
  v=wz<=w: this is p times A_n(z,1-t). v=w+qz>w: z<=1-t, C_n(v-wt)=pC_n(1-t+lambda z) <= p[C_n(1-t)+rC_n(z)] by T_n, and C_(n+1)(v)=p+prC_n(z). QED
 
 n -> infinity gives (T), so bold play is optimal by 1.2. With Section 2 this proves the Main Theorem for w<=1/2.
 (By-product: a superfair casino with 1/(1+r) < w <= 1/2 and w < p has C(1/lambda) >= (1/lambda)^kappa > 1/r, so (B) fails and bold play is not optimal.)
 
 ## 5. Critical inflation rates
-C grows with a and depends continuously on it, so V_a(1/r) and V_a(h) do not increase with a. Hence
+On [0,1] C grows with a, and it depends continuously on a (stated without proof; it matters only for a = a* itself), so V_a(1/r) and V_a(h) do not increase with a. Hence
 - r>1, w<1/(1+r): the good rates are exactly 0<a<=a* for one number a*<1/r (the set could be empty; it was not in the cases computed).
 - r<1, 1/2<w<1/(1+r), r>0.618: the bad rates are exactly a*<a<r^2+r-1 (possibly none). From r^2+r-1 on bold play is optimal again.
 
