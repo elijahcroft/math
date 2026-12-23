@@ -30,6 +30,8 @@ integral of P(Poisson(L g(x)) >= k) dx  <=  W  <=  (L^k J_k / k!) / (1 - Lm - su
 **Proof.** Let V1 >= ... >= Vk be the remaining work at the k servers in steady state, and V0 = infinity. An arrival sees this steady state, waits Vk, and replaces Vk by Z = Vk + S. So W = E(Vk).
 The new j-th largest value is max(Vj, min(Z, V(j-1))).
 
+The balance equations below use that these averages are finite, which holds since S is bounded and Lm < 1.
+
 1. *Tails.* Let a_j(x) = P(Vj > x), a_0 = 1. In steady state the average decrease and increase of (Vj - x)^+ balance: a_j(x) = L * integral over u >= x of P(Vj <= u < min(Z, V(j-1))) du. If Z > u, then S > u or
    u lies in an interval of length Vk. So a_j(x) <= L * (integral over u >= x of P(S>u) a_(j-1)(u) du) + LW. By induction a_j(x) <= (Lg(x))^j/j! + LW * (sum for i = 0..j-1 of (Lg(x))^i/i!).
 2. *Upper bound.* The same balance for Vk^2/2 gives W = L * E[(min(Z, V(k-1))^2 - Vk^2)/2]. For all values with V(k-1) >= Vk, (min(Vk+S, V(k-1))^2 - Vk^2)/2 <= min(S, V(k-1))^2/2 + S*Vk. (If V(k-1) >= Vk+S, both
@@ -44,10 +46,12 @@ The new j-th largest value is max(Vj, min(Z, V(j-1))).
 **Consequence.** If two bounded service times share their first n >= 2 moments and J_k is larger for one, that one has the longer average wait at all low enough arrival rates.
 
 ## How far it fails at low load
+Here "true" and "false" refer to the leading term, J_k.
+
 | moments n | result |
 |---|---|
 | 2, 3 | true (proved in the thesis) |
-| 4 | false for 2 servers. For 3 or more: D* cannot be beaten by small changes (proved), and no failure was found |
+| 4 | false for 2 servers, **true for 3 or more** ([proof](four-moments.md)) |
 | 5 | false for 2 to 5 servers, **true for 6 or more** ([proof](five-moments.md)) |
 | 6 or more | **false for every number of servers** |
 

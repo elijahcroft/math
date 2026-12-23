@@ -15,6 +15,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
 | Bursty arrivals (MMPP), arXiv:1905.01736, Conjectures 4.1 and 4.2 | The first is true and the second is false, but **both were settled by others first** (He 2021; Shmalo, November 2026): [bursty-arrivals](bursty-arrivals) |
 | Sensor placement, arXiv:1109.5466, Conjecture 5.1 | False for 9 sensors and 9 places: [sensor-placement](sensor-placement) |
+| Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | An AI agent has a five-line proof, followed here; newness check running |
+| Household epidemics: herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) and R_0 >= R_2 (arXiv:1410.4469, Remark 1) | Open. Both held in tests beyond the authors' range |
+| Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
+| Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | Open. Held for 4,800 patterns with 11 to 14 neurons |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
 | Strongest column with point masses, arXiv:2008.09551 | Open. Numerical runs for 2 to 4 masses agree with the conjecture |
 | Processor sharing, convex order (Cheung, PhD thesis, Twente 2007) | The bound in Section 4.6 is true. We found a short proof, but **M. and A. Brandt proved more in 2011** (ZIB-Report 11-28, Theorem 4.3). Remark 4.16 and a convex-order version of Theorem 4.19 look open; being worked on |

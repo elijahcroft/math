@@ -13,7 +13,7 @@ J_k(F) - J_k(D) >= E f(F) - E f(D) = E h(F), where h = f-p, because F and D agre
 
 N(v) = sum over j = 3..k+1 of C(k+1,j) (sv)^(j-2)  -  (k-1)^2 v  -  (k-1)(k-2) v^2/2,   and   R(v) = N(v)/(1+v)^2.
 
-The two subtracted terms make a double zero at v = -1, that is at x3. The remaining freedom in p is v^2(1+v)^2 times a linear function, fixed by the double zero at v1. Hence, with a = R(v1), b = R'(v1):
+The two subtracted terms are chosen so that f/c minus v^2 N(v) is a polynomial that touches f/c at v = 0 and at v = -1, that is at x2 and x3 (put v = -1 in (1+v)^(k+1) and its slope). The remaining freedom in p is v^2(1+v)^2 times a linear function, fixed by the double zero at v1. Hence, with a = R(v1), b = R'(v1):
 - on [x1,x2]: h = c v^2 (1+v)^2 [R(v) - a - b(v-v1)];
 - on [0,x1]: the same expression plus something >= 0, since g_D is larger there than the continued line;
 - on [x2,x3]: h = c u^2 [u^(k-1) - T(u) + q t^2 + b t^3], with t = 1-u, q = b v1 - a, and T the second-order Taylor polynomial of u^(k-1) at u = 1;
@@ -29,7 +29,6 @@ theorem gives u^(k-1) - T(u) >= -C(k-1,3)t^3, so the bracket is >= 0. Beyond x3 
 
 **Why six.** For k = 5 the order 0 coefficient is negative for s between about 1.12 and 1.54, and there the claim does fail when x1 and x2 are close together.
 
-**Four moments, three or more servers.** The same formulas show that D* (values 0, x1, x2) cannot be beaten by mixing in a *little* of another service time: there h = p-f equals c v^2(1+v)^2[R(v1)-R(v)] on [0,x1], and R is increasing for
-k >= 3. That does not rule out a very different service time, so this case stays open. None was found.
+The case of four moments is in [four-moments.md](four-moments.md).
 
 Found by an AI agent (Claude Fable), followed step by step by a second model (Claude Opus). `check_five_moments.py` compares the formulas for h with a direct calculation in exact fractions. Not peer reviewed.
