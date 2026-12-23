@@ -118,5 +118,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Bailey, Claridge 2026; Reis, Kromer, Klipp 2018; Ganesh, Hauert, Valla 2025 | Answers of a few lines: [small-remarks](small-remarks) |
 | Effective deficiency of reaction networks, Langary, Küken, Nikoloski 2023, conj. 6.4 | An agent's proof under one reading; it adds nothing to the classical theorems |
 | k walks cover at most O(k) times faster, Alon and co-authors 2008, Conjecture 10 | True, posted first by L. Eriksson (19 December 2026); our second proof: [cover-time](cover-time) |
+| Guards in polycubes, Pinciu 2015, Conjecture 1 | No counterexample up to 55 cubes (d = 3) and up to 12d + 6 cubes (d ≥ 3); open beyond: [polycube-guards](polycube-guards) |
+| Share of heads, Nagaraja, Sanders 2020, "Theorem 3 (Conjecture)" | True; two lines from a theorem of Jogdeo and Samuels (1968): [small-remarks](small-remarks) |
+| Left-loaded binomial variables, Fokkink and co-authors 2022, Conjecture 4.1 | True, settled first by Y. Zhang and V. Jandhyala (November 2026): [small-remarks](small-remarks) |
+| Remoteness and distance eigenvalue, Jia, Song 2018, Conjecture 3.8 | Not attempted: counterexamples were posted by J. J. Gebendorfer (22 August 2026) and D. Martin Venti (8 September 2026) |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.

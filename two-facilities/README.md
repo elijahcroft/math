@@ -14,7 +14,7 @@ M. Li, P. Lu, Y. Yao and J. Zhang (IJCAI 2020, [arXiv:1907.08918](https://arxiv.
 | 1.5 | 3 | 4 |
 | 5 | 6.742 | 11 |
 
-**Already known:** on a line with α = 1 the authors conjectured 1+√2, and a later version of the paper, with X. Sha (Games and Economic Behavior 2026), is reported to prove it. **That article could not be opened and must be read before anything here is called new.** Its abstract still gives 1+2α for general distances.
+**Already known:** on a line with α = 1 the authors conjectured 1+√2, and a later version of the paper, with X. Sha (Games and Economic Behavior 2026), is reported to prove it. **That article could not be opened and must be read before anything here is called new.** Its abstract still gives 1+2α for general distances. A near relative with a different cost: P. Kanellopoulos and A. Voudouris, [arXiv:2607.21046](https://arxiv.org/abs/2607.21046).
 
 **Why R(α) cannot be lowered.** Let R = R(α), o = (R-1)/(2R). On a line, very many people at 0 need the clinic; a group of weight 1 at o and a group of weight 1-2o at 1 need the school. The best plan (clinic at 0, school at o) costs (1-2o)(1-o). The places 0 and 1 cost o for the addresses alone, which is exactly α times the best. With them the school costs 1-o in either place. The ratio is 1/(1-2o) = R. For α = 3/2: three people at 1/3, one at 1, fifty at 0; best plan 2/3, the rule 2.
 

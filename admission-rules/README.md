@@ -2,7 +2,7 @@
 
 A service with a few places (hospital beds, phone lines, rental cars) sees several kinds of customers. Some pay more, some stay longer. When should a customer be turned away although a place is free, in order to keep it for a better one? For two kinds of customers the best rule is a simple threshold. The examples here show where that simple picture ends.
 
-**Newness: not established.** Web searches and two public lists of solved conjectures showed nothing earlier; the register of deposited papers has not been searched properly, and the likeliest older papers (Altman, Jiménez, Koole 2001; Örmeci, Burnetas, van der Wal 2001; Ross, Tsang 1989; Wu, Ayhan 2025) have not been read. Not peer reviewed.
+**Newness: not established.** Web searches, two public lists of solved conjectures and the register of deposited papers (23 December 2026) showed nothing earlier, but the likeliest older papers (Altman, Jiménez, Koole 2001; Örmeci, Burnetas, van der Wal 2001; Ross, Tsang 1989; Wu, Ayhan 2025) have not been read. Not peer reviewed.
 
 ## 1. Three kinds of customers: no threshold rule
 *Source.* G. Zayas-Cabán, M. E. Lewis, "Admission control in a two-class loss system with periodically varying parameters and abandonments", Queueing Systems 94 (2020) 175-210. Theorem 1 proves a threshold rule for two classes. The authors then write: "One might conjecture that Theorem 1 extends to any finite (or even an infinite) number of customer classes", and that they could not complete this.
