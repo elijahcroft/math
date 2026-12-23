@@ -39,6 +39,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Choosing the k-th best candidate, Lin, Hsiau, Yao 2019, Remark 3.1 (three inequalities are strict) | The first two are not always strict (p(1,2) = p(1,3) = 1/2); the third is, by a short proof of one agent, not checked |
 | Stopping a random walk near its top, Allaart 2010, Conj. 2.1 | Settled by Islas, arXiv:2610.26670 (October 2026) |
 | Shops on a street with crowds, Feldotto and co-authors 2019, Conj. 1 and 2 | True, except Conj. 2 for odd n = 11, 15, 19, ...: [shops-on-a-street](shops-on-a-street) |
+| Equilibrium exactly for an even number of firms, Peters, Schröder and Vermeulen 2018 (Kohlberg's model) | True for large congestion weight, false for even n at small weight: [even-number-of-firms](even-number-of-firms); exact limit computed, not proved |
 | Clumsy packing of the 3x6 rectangle, Miller, O'Connor, Shank 2022, Question 4.1 | 6, not 8: [clumsy-packing](clumsy-packing) |
 | Influence number of the minimum spanning tree at most 8, Biniaz, Maheshwari, Smid | Survived about 10 minutes of annealing with 10 to 18 points |
 | Spanning trees of degree at most 3 or 4 in the plane, Fekete and co-authors 1997, Conj. 7 | Survived for 5 to 8 points; the conjectured ratios are reached |
