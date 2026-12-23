@@ -1,40 +1,60 @@
-# In some auctions a winner's payment can rise faster than their bid
+# In some auctions, bidding $1 more can cost you more than $1 more
 
-**Conjecture.** V. Abhishek and B. Hajek, "On the Incentive to Deviate in Core Selecting Combinatorial Auctions", arXiv:1209.2131 (2012). Under the quadratic
-core-selecting payment rule, the price paid by a winning buyer increases no faster than the bid. They proved it for "star networks" and wrote that it "would be rather
-disturbing if the conjecture is false".
+**Conjecture.** V. Abhishek and B. Hajek, "On the Incentive to Deviate in Core Selecting Combinatorial Auctions", arXiv:1209.2131 (2012). Under the quadratic core-selecting payment rule, the
+price paid by a winning buyer increases no faster than the bid. They proved it for "star networks" and wrote that it "would be rather disturbing if the conjecture is false".
 
-**It is false.** In the example below, raising a winning bid by 1 raises that winner's payment by 36/35.
+**Results**
+1. The conjecture is **true with at most 5 winners and false for every number of winners from 6 up**.
+2. The rate has no ceiling: with w winners it is at most max(1, sqrt(w-1)/2), and this is reached whenever w-1 is a square of 3 or more.
+3. The "minimum revenue" version of the rule, closer to the one used in practice, holds up to 9 winners and **fails from 10 winners on**.
 
-**The rule.** Buyers each bid on one bundle of items. The bids with the largest total that fit together win. Each winner j has a Vickrey price v_j (the best total without j, minus
-what the other winners bid). The *core* is the set of prices p <= bids that no other compatible group of buyers can beat. The winners pay the core point closest to v.
+**The rule.** Buyers each bid on one bundle of items. The compatible group with the largest total wins. Winner j has a Vickrey price v_j: the best total without j, minus what the other winners bid.
+The *core* is the set of prices p <= bids that no other compatible group can beat. The winners pay the core point closest to v. In the minimum revenue version, only the core points with the
+smallest total are allowed.
 
-**Example.** Seven items 0 to 6 and ten buyers, with 0 <= d <= 1:
-
-| Buyer | Bundle | Bid |
+## The example
+| Buyers | Bundle | Bid |
 |---|---|---|
-| w0 | {0} | 10 + d |
-| w1, ..., w6 | {1}, ..., {6} | 10 each |
-| L1 | {0,1,3,5} | 37 |
-| L2 | {0,2,3,4,6} | 48 |
-| L3 | {0,1,2,4,5,6} | 58 |
+| Winner 0 | {0} | b, between 3 and 4 |
+| Winners 1 to 6 | {j} | 4 each |
+| Six losers | {0,j} for j = 1 to 6 | 4 each |
+| Two losers | {0,1,2,3} and {0,4,5,6} | 8 each |
 
-## Proof
-1. **Winners.** L1, L2, L3 all contain item 0, so at most one of them can win. The best totals using one of them are 67, 68 and 68. The seven small buyers bid 70 + d, so they win.
-2. **Vickrey prices.** v0 = 68 - 60 = 8, and v1 = ... = v6 = 68 - (60 + d) = 8 - d (each of w1, ..., w6 is missing from one of the two groups worth 68).
-3. **Core.** The three groups require p0+p1+p3+p5 >= 37, p0+p2+p3+p4+p6 >= 48 and p0+p1+p2+p4+p5+p6 >= 58. All other groups are covered by these or by p >= 0.
-4. **Payment.** Let l1 = d/5, l2 = 4/7 + 2d/7, l3 = 9/7 + 19d/35, all >= 0. Adding l1, l2, l3 to the Vickrey prices of the buyers in the first, second and third sum gives
-   - p0 = 69/7 + (36/35)d
-   - p1 = p5 = 65/7 - (9/35)d
-   - p2 = p4 = p6 = 69/7 - (6/35)d
-   - p3 = 60/7 - (18/35)d
+**Winner 0 pays $2 when bidding $3, and $3.20 when bidding $4.**
 
-   With these prices all three sums hold with equality, and every price is below its bid. By the Karush-Kuhn-Tucker conditions this is the core point closest to v, and it is the only one.
-5. So w0 pays 69/7 when bidding 10 and 381/35 when bidding 11. The payment rises at rate **36/35 > 1** the whole way.
+Proof. Every loser wants item 0, so at most one loser can be in a compatible group. Since 4 < b+4 and 8 < b+12, the seven winners are the only best group. The Vickrey prices are v_0 = 0 and
+v_j = 4-b. The core is p_0+p_j >= 4, p_0+p_1+p_2+p_3 >= 8, p_0+p_4+p_5+p_6 >= 8, 0 <= p <= bids. Put t = (3b-4)/5, p_0 = 2t = (6b-8)/5 and p_j = 4-b+t = (16-2b)/5. Then p_0+3p_j = 8,
+p_0+p_j-4 = (4b-12)/5 >= 0, and all prices are between 0 and the bids. Also p-v is t times the sum of the two large constraints, with t > 0 and both tight. By the Karush-Kuhn-Tucker conditions
+p is the core point closest to v. Its first entry rises by 6/5 per unit of bid. QED
+
+**Why it happens.** A higher bid by winner 0 lowers the Vickrey prices of the other six. The two big losers must still be outbid, and winner 0 is in both groups, so winner 0 makes up the shortfall twice.
+
+## Theorem 1: the rate is at most max(1, sqrt(w-1)/2)
+Let W be the winners. For S inside W let c(S) be the largest total bid of compatible losers that fit once S is removed; it does not depend on the winners' bids. The core is p(S) >= c(S) for all S,
+with p <= b. Put x = b-p, d = b-v and s(S) = b(S)-c(S) >= 0. Then d_j is the smallest s(S) with j in S, and x is the closest point to d in {x >= 0, x(S) <= s(S) for all S}.
+
+Raise b_0 at rate 1. Then s(S) rises at rate 1 if 0 is in S, else 0. So d_0 rises at rate 1, and every other d_j at a rate e_j that is 0 or 1 (put e_0 = 0), except at finitely many points. The solution x is
+piecewise linear. Between breakpoints, let T be the tight sets S, Z the j with x_j = 0, and U the vectors u with u(S) = 0 on T and u_j = 0 on Z.
+If 0 is in Z, then p_0 = b_0 and the rate is 1. Otherwise d-x is orthogonal to U, so d'-x' is too, and x' - (1,0,...,0) lies in U. Hence x' = (1,0,...,0) + (projection of e onto U).
+Let q be the projection of (1,0,...,0) onto U. The rate of p_0 is 1-x_0' = -(e.q). Since q_0 = |q|^2, the other entries have squares adding to q_0-q_0^2 <= 1/4. By Cauchy-Schwarz the rate is at most
+sqrt(w-1)/2. For w <= 5 this is at most 1. QED
+
+## Theorem 2: it fails for every w >= 6, and the bound is reached
+Let n = w-1 and 2 <= k < n with nk > n+k^2. Winner 0 bids b, winners 1 to n bid B. Losers {0,j} bid B. Losers {0} with k cyclically consecutive winners bid K = h(n+k^2)B, where 1/(n+k) < h < 1/n. For b
+slightly below B, put t = (K-kB+kb)/(n+k^2). The payments are p_0 = nt and p_j = B-b+kt, by the same argument as in the example. So the rate is **nk/(n+k^2)**. With k = 2 it is 2n/(n+4) > 1 for every n >= 5.
+With n = k^2 it is sqrt(w-1)/2. For six winners: others bid 4, losers {0,j} bid 4, five losers {0,j,j+1} (cyclic) bid 6; then a bid of 3 pays 20/9 and a bid of 4 pays 10/3, a rate of 10/9.
+
+## Theorem 3: the minimum revenue version holds up to 9 winners and fails from 10
+*Up to 9.* The argument of Theorem 1 still works, and now the entries of q also add up to 0 (by linear programming duality the all-ones vector is orthogonal to U). Let the rate be r > 1, a the number of j with e_j = 1, m the
+number of other winners apart from 0, and h = 1-q_0. The first group of entries of q sums to -r, so the second sums to r-q_0 > h >= 0. Cauchy-Schwarz gives 1/a + h^2/m < h(1-h), so a > 4+4/m. The smallest possible
+a+m is 9, so w >= 10.
+
+*Failure at 10.* Winner 0 bids b between 5 and 8, winners 1 to 6 bid 8, winners 7 to 9 bid 4. With the pairs P = {1,2}, {3,4}, {5,6}: losers {0,j} for j <= 6 bid 8, losers {0} plus {1,...,6} minus P bid 26, losers P plus {7,8,9}
+bid 19. Every winner is in exactly three of the last six groups, so the revenue is at least 45, and it is 45 only if all six are tight. Then p_0 = (36b-78)/35, a rate of **36/35**. For more winners, add buyers nobody competes with.
 
 ## Status
-- **Checked:** exact fractions, from the definitions, over all 142 compatible groups (`python check.py`, needs numpy for the extra numerical test). Found by one AI agent and confirmed with two
-  separately written programs. Lean proof in progress. Not peer reviewed.
-- **Not covered:** the "minimum revenue core" version of the rule. In this example its rate is exactly 1, so that version is not refuted.
-- **Size:** the excess is small here, 1/35.
-- **Newness:** no earlier disproof found by 23 December 2026; the search is still going on.
+- **Checked:** `python check_all.py` recomputes every example from the bundles and bids in exact fractions (Python 3 only). `check_first_example.py` checks an earlier example with rate 36/35.
+- **Two AI agents** worked on this separately and both disproved the conjecture, with different examples. The theorems come from one of them; the proofs were then followed line by line by a second AI model.
+  Lean proof in progress. Not peer reviewed.
+- **Newness:** no earlier disproof found by 23 December 2026. The search is still going on, and a 2015 thesis by Yu Su (University of Illinois) on this rule has not been read yet.
+- **Not known here:** the exact worst rate when w-1 is not a square, and full details of an unbounded family for the minimum revenue version.
