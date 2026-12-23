@@ -115,5 +115,6 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Fixing taxon traceability, Fischer, Pott 2025, conj. 1 | True, but settled first by M. Nowicki (22 December 2026) |
 | Bailey, Claridge 2026; Reis, Kromer, Klipp 2018; Ganesh, Hauert, Valla 2025 | Answers of a few lines: [small-remarks](small-remarks) |
 | Effective deficiency of reaction networks, Langary, Küken, Nikoloski 2023, conj. 6.4 | An agent's proof under one reading; it adds nothing to the classical theorems |
+| k walks cover at most O(k) times faster, Alon and co-authors 2008, Conjecture 10 | True, posted first by L. Eriksson (19 December 2026); our second proof: [cover-time](cover-time) |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.
