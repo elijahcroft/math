@@ -22,6 +22,29 @@ So the best policy pays for the fast repair when the workshop is empty, but not 
 
 **How much it matters.** A theorem in a leading journal needs an extra condition. For practice the effect is tiny: in the example the best threshold policy tried loses about 2e-8 per unit of time, and the failure rates are extreme.
 
+## 1b. The part that just came in does not always weigh more
+
+**In plain words.** Two parts are in the workshop, one just started and one halfway through. Which of them makes the next slow repair less attractive? Surely the one that just started, since it stays longer. J. Arts calls this "upstream convexity" (property (4.19) of the thesis) and writes that he was unable to prove it, and that Ghoneim and Stidham (1985) and Moretta and Ziedins (1998) had reported the same for very similar systems and had found no counterexample either.
+
+**It is false in his model, even with a constant rate and two stages**, if the running cost may be any convex rising function c of the number of parts in repair. All stage rates are 1, parts come in at rate 24, and V(x1, x2) is the smallest expected cost with x1 parts in stage 1 and x2 in stage 2. Let D(x1, x2) = V(x1+1, x2) - V(x1, x2); the slow repair is right if and only if D is at most the fee ce for the fast one. The property says D(x1+1, x2) ≥ D(x1, x2+1).
+
+| cost | running cost c(n) | fee | D minus fee, one more part in stage 1 | D minus fee, one more part in stage 2 |
+|---|---|---|---|---|
+| discounted, rate 1/5 | 4(n-39)⁺ + (n-47)⁺ | 6.1602 | D(46,0): **-4.894e-6** | D(45,1): **+1.184e-5** |
+| long-run average | 2(n-39)⁺ + (n-50)⁺ | 4.0402 | D(49,0): **-6.498e-6** | D(48,1): **+1.256e-5** |
+
+So with 45 parts in stage 1 one takes the slow repair if one more part is in stage 1, and the fast one if that part is in stage 2. The best threshold for stage 1 falls by 2 when one part is added to stage 2 (47 to 45, and 50 to 48), which also breaks the threshold rule (4.18). The property fails for any larger number of stages too: add very fast ones.
+
+**Also false over a finite horizon:** that D rises with x2, and, in the recursion (4.4) of the thesis, that V is convex in x1. So Lemmas 4.2 and 4.3 do not follow from "c convex and rising" alone, even with a constant rate. **Not refuted:** Theorem 4.1 for a constant rate in the long run; no violation was seen there.
+
+**Not covered.** The thesis uses a special running cost, a penalty for missing parts with Poisson demand. For that one no counterexample was found. The two older papers study different models (queues with buffers, loss systems), so their questions are not answered here.
+
+**What is true** (a second agent, working separately). If the second difference of c is at least λ·ce everywhere, D rises in both x1 and x2; if it is at least λ·ce·max(1, μ1/μ2), the property holds.
+
+**Checks.** Each example was proved by the finder with exact arithmetic and error bounds in two programs (`upstream/`). `check_upstream.js` is a third program, written separately; it gives the same digits. Of the two agents, one found the counterexamples; the other found none and guessed the opposite. **Size of the effect:** about one part in a million of the fee. This is a matter of principle, not of money.
+
+**Newness.** Web search only, nothing found; the register of deposited papers has not been searched, and the 2016 paper's companion is unread.
+
 ## 2. When stock is higher, it can be right to refuse an order
 
 **In plain words.** Several products use the same part, and orders that are refused are lost. A published rule of thumb fills an order when the stock is above some level, separately on each "lattice" of stock values (for instance even and odd stock). The step of the lattice is read off from what the products need. Here is a case in which no such step works.

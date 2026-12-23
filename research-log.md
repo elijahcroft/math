@@ -105,7 +105,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Order of thresholds in a two-stage loss system, Ku, Jordan 2002 | False: [admission-rules](admission-rules) |
 | Best policies in abandonment, repair and staffing models: Chong, Henderson, Lewis 2018; Kaufman, Lewis 2007; Kaufman, Ahn, Lewis 2005; Zayas-Cabán, Xie, Green, Lewis 2016; Ouyang, Argon, Ziya 2020 | Survived random tests, from about 3,600 to 360,000 cases each |
 | Priority rule for three classes with abandonment, Down, Koole, Lewis 2011 | Survived 14,482 random systems |
-| Upstream convexity with constant arrival rate, open since 1985 | No counterexample; true for strongly convex costs in light traffic; one more attempt running |
+| Upstream convexity with constant arrival rate, Arts 2013, property (4.19) | False for general convex costs, a tiny effect: [supply-planning](supply-planning); open for the cost used in the thesis |
 | Mean-field Ising model settles more slowly with stronger pull, Kargin 2011, Theorem 1 | False with an outside field: [ising-field](ising-field) |
 | k walks hit a target at most k times faster, Efremenko, Reingold 2009, Open Problem 3.4 | True: [many-walks](many-walks) |
 | Slowest start for covering is one common place, same paper, Open Problem 6.1 | False with weighted edges, open for ordinary graphs: [many-walks](many-walks) |
