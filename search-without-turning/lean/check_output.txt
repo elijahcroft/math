@@ -1,0 +1,124 @@
+lean: Statement (2 s, peak 761 MB)
+lean: Walk (2 s, peak 741 MB)
+lean: Cost (2 s, peak 756 MB)
+lean: Criterion (3 s, peak 810 MB)
+lean: Example (2 s, peak 790 MB)
+lean: Audit (2 s, peak 711 MB)
+inductive Search.Ray : Type
+number of parameters: 0
+constructors:
+Search.Ray.right : Ray
+Search.Ray.left : Ray
+def Search.Ray.other : Ray → Ray :=
+fun x =>
+  match x with
+  | Ray.right => Ray.left
+  | Ray.left => Ray.right
+structure Search.Hiding (n : ℕ) : Type
+number of parameters: 1
+fields:
+  Search.Hiding.ray : Fin n → Ray
+  Search.Hiding.dist : Fin n → ℝ
+  Search.Hiding.prob : Fin n → ℝ
+  Search.Hiding.len : Ray → ℝ
+  Search.Hiding.len_pos : ∀ (j : Ray), 0 < self.len j
+  Search.Hiding.dist_pos : ∀ (i : Fin n), 0 < self.dist i
+  Search.Hiding.dist_le : ∀ (i : Fin n), self.dist i ≤ self.len (self.ray i)
+  Search.Hiding.prob_nonneg : ∀ (i : Fin n), 0 ≤ self.prob i
+  Search.Hiding.prob_sum : ∑ i, self.prob i = 1
+constructor:
+  Search.Hiding.mk {n : ℕ} (ray : Fin n → Ray) (dist prob : Fin n → ℝ) (len : Ray → ℝ)
+    (len_pos : ∀ (j : Ray), 0 < len j) (dist_pos : ∀ (i : Fin n), 0 < dist i)
+    (dist_le : ∀ (i : Fin n), dist i ≤ len (ray i)) (prob_nonneg : ∀ (i : Fin n), 0 ≤ prob i)
+    (prob_sum : ∑ i, prob i = 1) : Hiding n
+def Search.Hiding.F : {n : ℕ} → Hiding n → Ray → ℝ → ℝ :=
+fun {n} h j x => ∑ i, if h.ray i = j ∧ h.dist i ≤ x then h.prob i else 0
+def Search.Hiding.p : {n : ℕ} → Hiding n → Ray → ℝ :=
+fun {n} h j => ∑ i, if h.ray i = j then h.prob i else 0
+@[reducible] def Search.Leg : Type :=
+Ray × ℝ
+def Search.position : List Leg → ℝ → Ray × ℝ :=
+fun x x_1 => List.brecOn (motive := fun x => ℝ → Ray × ℝ) x position._f x_1
+def Search.firstTime : Ray → ℝ → List Leg → ℝ :=
+fun j d x => List.brecOn x (firstTime._f j d)
+structure Search.IsSearch {n : ℕ} (h : Hiding n) (legs : List Leg) : Prop
+number of parameters: 3
+fields:
+  Search.IsSearch.nonneg : ∀ l ∈ legs, 0 ≤ l.2
+  Search.IsSearch.visits : ∀ (i : Fin n), 0 < h.prob i → ∃ l ∈ legs, l.1 = h.ray i ∧ h.dist i ≤ l.2
+constructor:
+  Search.IsSearch.mk {n : ℕ} {h : Hiding n} {legs : List Leg} (nonneg : ∀ l ∈ legs, 0 ≤ l.2)
+    (visits : ∀ (i : Fin n), 0 < h.prob i → ∃ l ∈ legs, l.1 = h.ray i ∧ h.dist i ≤ l.2) : IsSearch h legs
+def Search.meanTime : {n : ℕ} → Hiding n → List Leg → ℝ :=
+fun {n} h legs => ∑ i, h.prob i * firstTime (h.ray i) (h.dist i) legs
+def Search.Optimal : {n : ℕ} → Hiding n → List Leg → Prop :=
+fun {n} h legs => IsSearch h legs ∧ ∀ (legs' : List Leg), IsSearch h legs' → meanTime h legs ≤ meanTime h legs'
+def Search.finishFirst : {n : ℕ} → Hiding n → Ray → List Leg :=
+fun {n} h j => [(j, h.len j), (j.other, h.len j.other)]
+def Search.SimplySearchable : {n : ℕ} → Hiding n → Prop :=
+fun {n} h => ∃ j, Optimal h (finishFirst h j)
+def Search.bound : {n : ℕ} → Hiding n → Ray → ℝ → ℝ :=
+fun {n} h j x =>
+  (x + max (h.p j * (h.len Ray.right + h.len Ray.left) - h.len j) 0) /
+    (x + (h.len Ray.right + h.len Ray.left) - h.len j)
+def Search.ForwardBiased : {n : ℕ} → Hiding n → Prop :=
+fun {n} h => ∀ (j : Ray) (x : ℝ), 0 ≤ x → x ≤ h.len j → h.F j x ≤ bound h j x
+def Search.Criterion : {n : ℕ} → Hiding n → Ray → Prop :=
+fun {n} h j =>
+  ∀ (x y : ℝ), 0 ≤ x → x < h.len j → 0 < y → y ≤ h.len j.other → (h.len j + y) * h.F j.other y ≤ (x + y) * (1 - h.F j x)
+def Search.exampleHiding : Hiding 4 :=
+{ ray := ![Ray.right, Ray.right, Ray.left, Ray.left], dist := ![1 / 2, 1, 9 / 20, 1],
+  prob := ![11 / 20, 7 / 60, 3 / 10, 1 / 30], len := fun x => 1, len_pos := exampleHiding._proof_9,
+  dist_pos := exampleHiding._proof_10, dist_le := exampleHiding._proof_11, prob_nonneg := exampleHiding._proof_12,
+  prob_sum := exampleHiding._proof_13 }
+def Search.exampleSearch : List Leg :=
+[(Ray.right, 1 / 2), (Ray.left, 9 / 20), (Ray.right, 1), (Ray.left, 1)]
+def Search.TheoremE : Prop :=
+ForwardBiased exampleHiding ∧
+  (∀ (j : Ray) (x : ℝ), 0 < x → x < exampleHiding.len j → exampleHiding.F j x < bound exampleHiding j x) ∧
+    IsSearch exampleHiding exampleSearch ∧
+      (∀ (j : Ray), meanTime exampleHiding exampleSearch < meanTime exampleHiding (finishFirst exampleHiding j)) ∧
+        ¬SimplySearchable exampleHiding
+def Search.TheoremF : Prop :=
+∀ (n : ℕ) (h : Hiding n) (j : Ray),
+  (Optimal h (finishFirst h j) ↔ Criterion h j) ∧
+    (h.p j.other / h.len j.other ≤ h.p j / h.len j → (SimplySearchable h ↔ Criterion h j))
+def Search.TheoremG : Prop :=
+∀ (n : ℕ) (h : Hiding n),
+  (∀ (j : Ray),
+      h.p j.other / h.len j.other ≤ h.p j / h.len j →
+        (ForwardBiased h ↔
+          (∀ (y : ℝ), 0 < y → y ≤ h.len j.other → (h.len j + y) * h.F j.other y ≤ y) ∧
+            ∀ (x : ℝ),
+              0 ≤ x → x < h.len j → (h.len j + h.len j.other) * h.p j.other ≤ (x + h.len j.other) * (1 - h.F j x))) ∧
+    (SimplySearchable h → ForwardBiased h)
+theorem_E : TheoremE
+theorem_F : TheoremF
+theorem_G : TheoremG
+@firstTime_isLeast : ∀ {j : Ray} {d : ℝ},
+  0 < d →
+    ∀ (legs : List Leg),
+      (∀ l ∈ legs, 0 ≤ l.2) →
+        (∃ l ∈ legs, l.1 = j ∧ d ≤ l.2) → IsLeast {t | 0 ≤ t ∧ position legs t = (j, d)} (firstTime j d legs)
+@meanTime_eq : ∀ {n : ℕ} {h : Hiding n} {legs : List Leg},
+  IsSearch h legs → meanTime h legs = ∑ i, h.prob i * h.dist i + 2 * cost h (fun x => 0) legs
+Search.example_time : meanTime exampleHiding exampleSearch = 727 / 600
+Search.example_time_right : meanTime exampleHiding (finishFirst exampleHiding Ray.right) = 92 / 75
+Search.example_time_left : meanTime exampleHiding (finishFirst exampleHiding Ray.left) = 142 / 75
+'Search.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.theorem_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.theorem_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.firstTime_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.meanTime_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.example_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.example_time_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Search.example_time_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (10 s, peak 238 MB)
+leanchecker: Walk ok (9 s, peak 256 MB)
+leanchecker: Cost ok (9 s, peak 146 MB)
+leanchecker: Criterion ok (9 s, peak 290 MB)
+leanchecker: Example ok (9 s, peak 310 MB)
+leanchecker: Audit ok (9 s, peak 210 MB)
+All good.

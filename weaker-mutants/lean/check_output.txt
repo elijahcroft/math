@@ -1,0 +1,137 @@
+lean: Statement (2 s, peak 742 MB)
+lean: Solution (3 s, peak 806 MB)
+lean: Four (7 s, peak 940 MB)
+lean: Clusters (3 s, peak 951 MB)
+lean: Neutral (3 s, peak 922 MB)
+lean: Audit (2 s, peak 697 MB)
+structure Mutant.IsNetwork {V : Type} [Fintype V] (w : V → V → ℝ) : Prop
+number of parameters: 3
+fields:
+  Mutant.IsNetwork.nonneg : ∀ (x y : V), 0 ≤ w x y
+  Mutant.IsNetwork.row_sum : ∀ (x : V), ∑ y, w x y = 1
+  Mutant.IsNetwork.connected : ∀ (x y : V), Relation.ReflTransGen (fun a b => 0 < w a b) x y
+constructor:
+  Mutant.IsNetwork.mk {V : Type} [Fintype V] {w : V → V → ℝ} (nonneg : ∀ (x y : V), 0 ≤ w x y)
+    (row_sum : ∀ (x : V), ∑ y, w x y = 1) (connected : ∀ (x y : V), Relation.ReflTransGen (fun a b => 0 < w a b) x y) :
+    IsNetwork w
+def Mutant.fitness : {V : Type} → [DecidableEq V] → ℝ → Finset V → V → ℝ :=
+fun {V} [DecidableEq V] r A x => if x ∈ A then r else 1
+def Mutant.stepChance : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → Finset V → V → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r A x y => (fitness r A x / ∑ z, fitness r A z) * w x y
+def Mutant.after : {V : Type} → [DecidableEq V] → Finset V → V → V → Finset V :=
+fun {V} [DecidableEq V] A x y => if x ∈ A then insert y A else A.erase y
+def Mutant.allMutants : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → ℕ → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r x x_1 => Nat.brecOn (motive := fun x => Finset V → ℝ) x (allMutants._f w r) x_1
+def Mutant.fixation : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r A => ⨆ n, allMutants w r n A
+def Mutant.fixationFrom : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r v => fixation w r {v}
+structure Mutant.IsSolution {V : Type} [Fintype V] [DecidableEq V] (w : V → V → ℝ) (r : ℝ) (f : Finset V → ℝ) : Prop
+number of parameters: 6
+fields:
+  Mutant.IsSolution.empty : f ∅ = 0
+  Mutant.IsSolution.full : f Finset.univ = 1
+  Mutant.IsSolution.step : ∀ (A : Finset V),
+      A.Nonempty →
+        A ≠ Finset.univ →
+          ∑ x ∈ A, ∑ y ∈ Aᶜ, r * w x y * (f (insert y A) - f A) + ∑ x ∈ Aᶜ, ∑ y ∈ A, w x y * (f (A.erase y) - f A) = 0
+constructor:
+  Mutant.IsSolution.mk {V : Type} [Fintype V] [DecidableEq V] {w : V → V → ℝ} {r : ℝ} {f : Finset V → ℝ}
+    (empty : f ∅ = 0) (full : f Finset.univ = 1)
+    (step :
+      ∀ (A : Finset V),
+        A.Nonempty →
+          A ≠ Finset.univ →
+            ∑ x ∈ A, ∑ y ∈ Aᶜ, r * w x y * (f (insert y A) - f A) + ∑ x ∈ Aᶜ, ∑ y ∈ A, w x y * (f (A.erase y) - f A) =
+              0) :
+    IsSolution w r f
+def Mutant.temperature : {V : Type} → [Fintype V] → (V → V → ℝ) → V → ℝ :=
+fun {V} [Fintype V] w v => ∑ u, w u v
+def Mutant.randomStart : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r => ∑ v, 1 / ↑(Fintype.card V) * fixationFrom w r v
+def Mutant.temperatureStart : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r => ∑ v, (temperature w v / ∑ u, temperature w u) * fixationFrom w r v
+def Mutant.gap : {V : Type} → [Fintype V] → [DecidableEq V] → (V → V → ℝ) → ℝ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] w r => ∑ v, (1 - temperature w v) * fixationFrom w r v
+def Mutant.fourPlaces : Fin 4 → Fin 4 → ℝ :=
+![![0, 0, 1, 0], ![0, 0, 1, 0], ![0, 0, 99 / 100, 1 / 100], ![1 / 300, 1 / 300, 0, 149 / 150]]
+def Mutant.clusters : {V : Type} → [DecidableEq V] → (V → V → ℝ) → (k : ℕ) → ℝ → V × Fin k → V × Fin k → ℝ :=
+fun {V} [DecidableEq V] w k e p q => (e * w p.1 q.1 + (1 - e) * if p.1 = q.1 then 1 else 0) / ↑k
+def Mutant.SolutionTheorem : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (w : V → V → ℝ) (r : ℝ),
+  IsNetwork w → 0 < r → ∀ (f : Finset V → ℝ), IsSolution w r f ↔ f = fixation w r
+def Mutant.TheoremA : Prop :=
+IsNetwork fourPlaces ∧ randomStart fourPlaces (1 / 10000) < temperatureStart fourPlaces (1 / 10000)
+def Mutant.TheoremB : Prop :=
+(∀ (r : ℝ), 0 < r → r ≤ 3 / 10000 → randomStart fourPlaces r < temperatureStart fourPlaces r) ∧
+  ∀ (r : ℝ), 33 / 100000 ≤ r → temperatureStart fourPlaces r < randomStart fourPlaces r
+def Mutant.TheoremC : Prop :=
+∀ (r : ℝ), 0 < r → r < 1 → ∃ n w, IsNetwork w ∧ randomStart w r < temperatureStart w r
+def Mutant.TheoremD : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (w : V → V → ℝ),
+  IsNetwork w →
+    temperatureStart w 1 ≤ randomStart w 1 ∧ (temperatureStart w 1 = randomStart w 1 ↔ ∀ (v : V), temperature w v = 1)
+solution_theorem : SolutionTheorem
+theorem_A : TheoremA
+theorem_B : TheoremB
+theorem_C : TheoremC
+theorem_D : TheoremD
+@stepChance_nonneg : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → V → ℝ} {r : ℝ},
+  IsNetwork w → 0 < r → ∀ (A : Finset V) (x y : V), 0 ≤ stepChance w r A x y
+@stepChance_sum : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → V → ℝ} {r : ℝ} [Nonempty V],
+  IsNetwork w → 0 < r → ∀ (A : Finset V), ∑ x, ∑ y, stepChance w r A x y = 1
+@allMutants_tendsto : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → V → ℝ} {r : ℝ} [Nonempty V],
+  IsNetwork w →
+    0 < r → ∀ (A : Finset V), Filter.Tendsto (fun n => allMutants w r n A) Filter.atTop (nhds (fixation w r A))
+@fixation_mean : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → V → ℝ} {r : ℝ} [Nonempty V],
+  IsNetwork w → 0 < r → ∀ (A : Finset V), fixation w r A = ∑ x, ∑ y, stepChance w r A x y * fixation w r (after A x y)
+@gap_eq : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] {w : V → V → ℝ},
+  IsNetwork w → ∀ (r : ℝ), gap w r = ↑(Fintype.card V) * (randomStart w r - temperatureStart w r)
+@four_solution : ∀ {r : ℝ}, 0 < r → ∀ (A : Finset (Fin 4)), fixation fourPlaces r A = num r A / den r
+Mutant.four_gap_exact :
+  gap fourPlaces (1 / 10000) = -16753181283328598040734173172 / 192514589201471590957971284161387866957501
+Mutant.four_values :
+  fixationFrom fourPlaces (1 / 10000) 0 = 633368102023589885181770089 / 21390509911274621217552364906820874106389 ∧
+    fixationFrom fourPlaces (1 / 10000) 1 = 633368102023589885181770089 / 21390509911274621217552364906820874106389 ∧
+      fixationFrom fourPlaces (1 / 10000) 2 = 1415958795865309288319167 / 64171529733823863652657094720462622319167 ∧
+        fixationFrom fourPlaces (1 / 10000) 3 =
+          2810735175962048468444386314167 / 64171529733823863652657094720462622319167
+@clusters_of_four : ∀ {r : ℝ},
+  0 < r →
+    r < 1 →
+      ∀ {k : ℕ},
+        0 < k →
+          r ^ k ≤ 3 / 10000 →
+            ∃ e,
+              0 < e ∧
+                e < 1 ∧
+                  IsNetwork (clusters fourPlaces k e) ∧
+                    randomStart (clusters fourPlaces k e) r < temperatureStart (clusters fourPlaces k e) r
+@clusters_gap : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → V → ℝ} {k : ℕ} [Nonempty V],
+  IsNetwork w → 0 < k → ∀ {r : ℝ}, 0 < r → r < 1 → gap w (r ^ k) < 0 → ∃ e, 0 < e ∧ e < 1 ∧ gap (clusters w k e) r < 0
+@well_mixed : ∀ {k : ℕ},
+  0 < k →
+    ∀ {r : ℝ},
+      0 < r → r ≠ 1 → ∀ (A : Finset (Fin k)), fixation (mixing k) r A = (1 - (1 / r) ^ A.card) / (1 - (1 / r) ^ k)
+'Mutant.solution_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.theorem_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.allMutants_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.fixation_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.four_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.four_gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.four_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.clusters_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.well_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (7 s, peak 149 MB)
+leanchecker: Solution ok (8 s, peak 350 MB)
+leanchecker: Four ok (8 s, peak 349 MB)
+leanchecker: Clusters ok (9 s, peak 418 MB)
+leanchecker: Neutral ok (9 s, peak 256 MB)
+leanchecker: Audit ok (9 s, peak 184 MB)
+All good.

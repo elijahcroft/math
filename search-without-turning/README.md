@@ -31,6 +31,7 @@ M. van Ee (PhD thesis, VU Amsterdam 2017, Conjecture 6.10) studies k paths that 
 - An exact condition for three or more paths is open.
 
 ## Checks
+- **Part 1 checked by computer in full** ([lean](lean), Lean 4 with Mathlib), for finitely many possible places and searches with finitely many legs: the counterexample, the corrected condition, and the "only if" half of the printed theorem. A second AI model read the statements, compared the condition with Definition 7 of the paper and repeated the whole check from a clean copy. Not in Lean: densities, and part 2 (more than two sides).
 - A second reader went through the proofs line by line and found no error, and compared the wording with the latest arXiv version (January 2020).
 - `check.py`, the reader's own program (exact fractions): the counterexamples; the corrected condition agrees with the true optimum in 100,331 random cases; 150 of 76,153 random forward-biased cases are counterexamples to the theorem; the condition of part 2 never fails in 47,210 random cases with 2 to 4 paths.
 - `programs`: the finder's.
