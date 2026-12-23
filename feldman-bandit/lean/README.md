@@ -42,14 +42,14 @@ occur put no condition on the greedy strategy.
 with alpha < beta, a tie, and the remark that a rule which also looks at the arms played so far is nothing more general.
 
 ## What is not covered
-- Games that pay other amounts than "win" or "loss" (a remark in `PROOF.md`, not checked in Lean).
+- Games that pay other amounts than "win" or "loss" (a remark in `../proof.md`, not checked in Lean).
 - Strategies that toss a coin before every single game. They are covered through `greedy_beats_random` only by the usual argument that all coins can be tossed in advance; that argument is not in Lean.
 - Infinitely many arms, and more than one special arm.
 - Whether greedy is the *only* best rule. It is not; the paper has examples.
 - Whether the result is new. That is a matter of searching the literature, not of Lean.
 
 ## The idea of the proof
-The full proof is in `PROOF.md`, less than a page. It is simpler than the first written proof, which used derivatives and limits.
+The full proof is in `../proof.md`, less than a page. It is simpler than the first written proof, which used derivatives and limits.
 
 1. Give every arm a *weight*: its prior chance times the chance of the results so far if it is the special one. Greedy means: play the heaviest arm (if alpha > beta).
 2. Compare "play j first" with "play M first", where M is the heaviest arm other than j. Make j a little heavier. Then "play j first" gains at least as much from this as "play M first".
