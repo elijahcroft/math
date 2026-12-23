@@ -1,0 +1,106 @@
+lean: Statement (2 s, peak 748 MB)
+lean: Mean (3 s, peak 907 MB)
+lean: Game (2 s, peak 870 MB)
+lean: Unique (2 s, peak 847 MB)
+lean: Symmetric (2 s, peak 871 MB)
+lean: Main (2 s, peak 802 MB)
+lean: Examples (2 s, peak 798 MB)
+lean: Integral (3 s, peak 917 MB)
+lean: Audit (2 s, peak 710 MB)
+def Keep.average : (ℝ → ℝ) → ℕ → ℝ :=
+fun f N => (∑ k ∈ Finset.range N, f ((↑k + 1) / ↑N)) / ↑N
+def Keep.mean : (ℝ → ℝ) → ℝ :=
+fun f => Filter.atTop.limUnder (average f)
+def Keep.below : ℝ → ℝ → ℝ :=
+fun t x => mean fun u => if t ≤ u then if u ≤ x then 1 else 0 else mean fun v => if v ≤ x then 1 else 0
+def Keep.othersBelow : {n : ℕ} → (Fin n → ℝ) → Fin n → ℝ → ℝ :=
+fun {n} t i x => ∏ j ∈ Finset.univ.erase i, below (t j) x
+def Keep.winChance : {n : ℕ} → (Fin n → ℝ) → Fin n → ℝ → ℝ :=
+fun {n} t i s => mean fun u => if s ≤ u then othersBelow t i u else mean fun v => othersBelow t i v
+def Keep.IsEquilibrium : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} t => ∀ (i : Fin n), (0 ≤ t i ∧ t i ≤ 1) ∧ ∀ (s : ℝ), 0 ≤ s → s ≤ 1 → winChance t i s ≤ winChance t i (t i)
+def Keep.MainTheorem : Prop :=
+∀ (n : ℕ),
+  2 ≤ n →
+    ∃ a,
+      0 < a ∧
+        a < 1 ∧
+          (∀ (x : ℝ), 0 ≤ x → x ≤ 1 → (↑n * x ^ (2 * n - 2) + (↑n - 1) * x ^ (2 * n - 1) = 1 ↔ x = a)) ∧
+            (∀ (t : Fin n → ℝ), IsEquilibrium t ↔ ∀ (i : Fin n), t i = a) ∧
+              ∀ (i : Fin n), winChance (fun x => a) i a = 1 / ↑n
+def Keep.BelowFormula : Prop :=
+∀ (t x : ℝ), 0 ≤ t → t ≤ 1 → 0 ≤ x → x ≤ 1 → below t x = t * x + max (x - t) 0
+def Keep.LimitsExist : Prop :=
+(∀ (x : ℝ),
+    0 ≤ x →
+      x ≤ 1 →
+        Filter.Tendsto (average fun v => if v ≤ x then 1 else 0) Filter.atTop (nhds x) ∧
+          ∀ (t : ℝ),
+            0 ≤ t →
+              t ≤ 1 →
+                Filter.Tendsto
+                  (average fun u => if t ≤ u then if u ≤ x then 1 else 0 else mean fun v => if v ≤ x then 1 else 0)
+                  Filter.atTop (nhds (below t x))) ∧
+  ∀ (n : ℕ) (t : Fin n → ℝ),
+    (∀ (j : Fin n), 0 ≤ t j ∧ t j ≤ 1) →
+      ∀ (i : Fin n),
+        Filter.Tendsto (average (othersBelow t i)) Filter.atTop (nhds (mean (othersBelow t i))) ∧
+          ∀ (s : ℝ),
+            0 ≤ s →
+              s ≤ 1 →
+                Filter.Tendsto (average fun u => if s ≤ u then othersBelow t i u else mean fun v => othersBelow t i v)
+                  Filter.atTop (nhds (winChance t i s))
+def Keep.BestReply : Prop :=
+∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (t : Fin n → ℝ),
+      (∀ (j : Fin n), 0 ≤ t j ∧ t j ≤ 1) →
+        ∀ (i : Fin n) (s : ℝ),
+          0 ≤ s →
+            s ≤ 1 →
+              ((∀ (r : ℝ), 0 ≤ r → r ≤ 1 → winChance t i r ≤ winChance t i s) ↔
+                othersBelow t i s = mean (othersBelow t i))
+def Keep.NoRuleIsBetter : Prop :=
+∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (t : Fin n → ℝ),
+      IsEquilibrium t →
+        ∀ (i : Fin n) (κ : ℝ → ℝ),
+          (∀ (u : ℝ), 0 ≤ κ u ∧ κ u ≤ 1) →
+            ∀ (w : ℝ),
+              Filter.Tendsto (average fun u => κ u * othersBelow t i u + (1 - κ u) * mean (othersBelow t i))
+                  Filter.atTop (nhds w) →
+                w ≤ winChance t i (t i)
+main_theorem : MainTheorem
+below_formula : BelowFormula
+limits_exist : LimitsExist
+best_reply : BestReply
+no_rule_is_better : NoRuleIsBetter
+mean_is_integral : ∀ (f Φ : ℝ → ℝ),
+  ContinuousOn f (Set.Icc 0 1) →
+    (∀ x ∈ Set.Icc 0 1, HasDerivWithinAt Φ (f x) (Set.Icc 0 1) x) →
+      Filter.Tendsto (average f) Filter.atTop (nhds (Φ 1 - Φ 0)) ∧ mean f = Φ 1 - Φ 0
+Keep.Examples.two_players (t : Fin 2 → ℝ) : IsEquilibrium t ↔ ∀ (i : Fin 2), 0 ≤ t i ∧ t i ^ 2 + t i = 1
+Keep.Examples.three_players (t : Fin 3 → ℝ) (ht : IsEquilibrium t) (i : Fin 3) : 691 / 1000 < t i ∧ t i < 692 / 1000
+Keep.Examples.four_players (t : Fin 4 → ℝ) (ht : IsEquilibrium t) (i : Fin 4) : 737 / 1000 < t i ∧ t i < 738 / 1000
+'Keep.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.below_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.limits_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.best_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.no_rule_is_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.mean_is_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.Examples.two_players' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.Examples.three_players' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Keep.Examples.four_players' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (7 s, peak 204 MB)
+leanchecker: Mean ok (8 s, peak 404 MB)
+leanchecker: Game ok (8 s, peak 174 MB)
+leanchecker: Unique ok (7 s, peak 171 MB)
+leanchecker: Symmetric ok (7 s, peak 283 MB)
+leanchecker: Main ok (7 s, peak 177 MB)
+leanchecker: Examples ok (7 s, peak 178 MB)
+leanchecker: Integral ok (7 s, peak 270 MB)
+leanchecker: Audit ok (8 s, peak 412 MB)
+All good.

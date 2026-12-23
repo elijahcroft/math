@@ -1,0 +1,94 @@
+lean: Statement (2 s, peak 649 MB)
+lean: Operators (2 s, peak 767 MB)
+lean: Optimal (2 s, peak 761 MB)
+lean: Orders (2 s, peak 795 MB)
+lean: Main (2 s, peak 765 MB)
+lean: Model (2 s, peak 751 MB)
+lean: Examples (4 s, peak 869 MB)
+lean: Audit (2 s, peak 597 MB)
+@[reducible] def Hiring.Order : ℕ → Type :=
+fun n => Equiv.Perm (Fin n)
+def Hiring.relRank : {n : ℕ} → Order n → Fin n → ℕ :=
+fun {n} σ t => {s | s < t ∧ σ s < σ t}.card
+@[reducible] def Hiring.Notes : Type :=
+List (ℕ × Bool)
+@[reducible] def Hiring.Policy : Type :=
+Notes → ℕ → Bool
+def Hiring.chance : {n : ℕ} → (Fin n → ℝ) → Policy → Order n → List (Fin n) → Notes → ℝ :=
+fun {n} q π σ x x_1 => List.brecOn (motive := fun x => Notes → ℝ) x (chance._f q π σ) x_1
+def Hiring.success : {n : ℕ} → (Fin n → ℝ) → Policy → ℝ :=
+fun {n} q π => (∑ σ, chance q π σ (List.finRange n) []) / ↑n.factorial
+def Hiring.threshold : ℕ → Policy :=
+fun r notes j => decide (r ≤ List.length notes + 1 ∧ j = 0)
+def Hiring.MainTheorem : Prop :=
+∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (q : Fin n → ℝ),
+      (∀ (i : Fin n), 0 ≤ q i ∧ q i ≤ 1) →
+        (∀ (i j : Fin n), 1 ≤ ↑i → i ≤ j → q j ≤ q i) →
+          ∃ r, 1 ≤ r ∧ r ≤ n ∧ ∀ (π : Policy), success q π ≤ success q (threshold r)
+@[reducible] def Hiring.CoinPolicy : Type :=
+Notes → ℕ → ℝ
+def Hiring.coinChance : {n : ℕ} → (Fin n → ℝ) → CoinPolicy → Order n → List (Fin n) → Notes → ℝ :=
+fun {n} q p σ x x_1 => List.brecOn (motive := fun x => Notes → ℝ) x (coinChance._f q p σ) x_1
+def Hiring.coinSuccess : {n : ℕ} → (Fin n → ℝ) → CoinPolicy → ℝ :=
+fun {n} q p => (∑ σ, coinChance q p σ (List.finRange n) []) / ↑n.factorial
+def Hiring.CoinTheorem : Prop :=
+∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (q : Fin n → ℝ),
+      (∀ (i : Fin n), 0 ≤ q i ∧ q i ≤ 1) →
+        (∀ (i j : Fin n), 1 ≤ ↑i → i ≤ j → q j ≤ q i) →
+          ∃ r,
+            1 ≤ r ∧
+              r ≤ n ∧
+                (∀ (π : Policy), success q π ≤ success q (threshold r)) ∧
+                  ∀ (p : CoinPolicy),
+                    (∀ (notes : Notes) (j : ℕ), 0 ≤ p notes j ∧ p notes j ≤ 1) →
+                      coinSuccess q p ≤ success q (threshold r)
+def Hiring.wins : {n : ℕ} → Policy → Order n → (Fin n → Bool) → List (Fin n) → Notes → Bool :=
+fun {n} π σ d x x_1 => List.brecOn (motive := fun x => Notes → Bool) x (wins._f π σ d) x_1
+def Hiring.weight : {n : ℕ} → (Fin n → ℝ) → (Fin n → Bool) → ℝ :=
+fun {n} q d => ∏ i, if d i = true then q i else 1 - q i
+def Hiring.SuccessIsProbability : Prop :=
+∀ (n : ℕ) (q : Fin n → ℝ) (π : Policy),
+  (success q π = ∑ σ, ∑ d, 1 / ↑n.factorial * weight q d * if wins π σ d (List.finRange n) [] = true then 1 else 0) ∧
+    ∑ d, weight q d = 1
+def Hiring.NotesAreEnough : Prop :=
+∀ (n m : ℕ) (σ τ : Order n),
+  (∀ (t : Fin n), ↑t < m → relRank σ t = relRank τ t) → ∀ (s t : Fin n), ↑s < m → ↑t < m → (σ s < σ t ↔ τ s < τ t)
+def Hiring.Examples.sure : {n : ℕ} → (Fin n → Bool) → Fin n → ℝ :=
+fun {n} d i => if d i = true then 1 else 0
+def Hiring.Examples.fourth : Fin 5 → Bool :=
+fun i => decide (i = 3)
+def Hiring.Examples.clever : Policy :=
+fun h j => decide (2 ≤ List.length h + 1 ∧ j = 0) && !decide (h = [(0, false), (0, true)])
+main_theorem : MainTheorem
+coin_theorem : CoinTheorem
+success_is_probability : SuccessIsProbability
+notes_are_enough : NotesAreEnough
+Examples.classical_three : success (Examples.sure fun x => false) (threshold 2) = 1 / 2 ∧
+  success (Examples.sure fun x => false) (threshold 1) = 1 / 3
+Examples.one_applicant : ∀ (x : ℝ), success (fun x_1 => x) (threshold 1) = 1 - x
+Hiring.Examples.condition_needed (r : ℕ) :
+  1 ≤ r →
+    r ≤ 5 →
+      success (Examples.sure Examples.fourth) (threshold r) < success (Examples.sure Examples.fourth) Examples.clever
+'Hiring.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.coin_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.success_is_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.notes_are_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.Examples.classical_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.Examples.one_applicant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hiring.Examples.condition_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (7 s, peak 143 MB)
+leanchecker: Operators ok (8 s, peak 354 MB)
+leanchecker: Optimal ok (8 s, peak 304 MB)
+leanchecker: Orders ok (7 s, peak 342 MB)
+leanchecker: Main ok (7 s, peak 342 MB)
+leanchecker: Model ok (7 s, peak 156 MB)
+leanchecker: Examples ok (9 s, peak 468 MB)
+leanchecker: Audit ok (7 s, peak 146 MB)
+All good.

@@ -28,6 +28,7 @@ F_b-F_a is negative before x0 = b/(1-d), which lies in [b,a], and at most d(1-x)
 *Symmetric case.* a^(2n-2) = int F_a^(n-1) = a^(2n-1)/n + (1-a^(2n))/(n(1+a)), which rearranges to the equation; its left side increases from 0 to 2n-1. The profile is an equilibrium by the best-reply rule, and the value is 1/n by symmetry. n = 4 is Sakaguchi's equation. QED
 
 ## Checks
+- **Checked by computer in full** ([lean](lean), Lean 4 with Mathlib): for every n >= 2 there is exactly one equilibrium in thresholds, all use the root of the equation, and everybody wins with chance 1/n. A second AI model read the statements and repeated the whole check from a clean copy. Uniqueness is proved in Lean among thresholds only; the step to all other strategies is on paper. The Lean proof is shorter than the one below; its idea is explained in [lean/README.md](lean/README.md).
 - `check.py`: a second reader's own program (floating point). The limits above are best replies to themselves, and 60 random starts of repeated best replies, for 2 to 6 players, all end there. (The second half of the file tests item 7 of [small-remarks](../small-remarks).)
 - `programs`: the finder's. Every inequality of the proof in exact fractions in 5,082 random cases; a second program from the definition.
 

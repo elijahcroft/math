@@ -29,6 +29,7 @@ Given X = x, the first r-1 form a uniform (r-1)-subset of {x+1..n}, and this is 
 **Conclusion.** Before r* the history is empty and passing is strictly better; from r* on, offers to all candidates are optimal for every history. QED
 
 ## Checks
+- **Checked by computer in full** ([lean](lean), Lean 4 with Mathlib): the theorem for every n and all refusal chances with q_2 >= ... >= q_n, against every plan, also plans that remember who refused, ask people who are not the best so far, or toss coins; and an example with n = 5 which shows that some condition is needed. A second AI model read the statements and repeated the whole check from a clean copy. The Lean proof replaces the third step by a shorter comparison.
 - `check.py`: a second reader's own program, straight from the rules, in exact fractions, with offers allowed to anybody at any time. 12,336 cases with n ≤ 5 that satisfy the condition: the threshold rule is best in all. 2,819 cases that do not: it is beaten in 61, so some condition is needed.
 - `programs`: the finder's programs. Every line of the proof in exact fractions for 38,789 cases with n ≤ 7; a second program from the definition (n ≤ 6); floating point up to n = 800; the numbers of the paper's Table 2 are reproduced.
 
