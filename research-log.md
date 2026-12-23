@@ -26,7 +26,6 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Kuramoto oscillators with rank-one coupling, arXiv:1705.06568, Conjecture 4.14 | False: 14 equilibria for 4 oscillators instead of 10. **Already known** (a 2026 Zenodo record, seen only as a search summary) |
 | Removing a dividing edge (arXiv:2102.04417, Conjecture 2.20); edge multiplicities (arXiv:1709.10013, Conjectures 5.5 and 5.9) | Open. Held in tests beyond the authors' range |
 | Circulant networks without competing attractors (arXiv:1906.10627) | Open. Held in simulations with 16 to 1,024 oscillators |
-| Weighted fair sequences, Conjecture 1 (Pessoa, Aloise, Cabral, Comput. Oper. Res. 91, 2018) | Open, being worked on by two agents. Held in exact searches with 3 to 7 symbols; the obvious exchange argument fails at length 15 |
 | Local-global conjecture for weighted completion times to a power below 1 (arXiv:1304.6188) | Open. Held in 232,463 random cases (floating point) |
 | Smallest variance first for appointments with exponential service times | Open for 3 or more patients. Held in small tests |
 | Search game with booby traps, arXiv:1903.12231, Conjecture 15 | **False:** [booby-traps](booby-traps) |
@@ -58,5 +57,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Weighted graph burning, arXiv:2612.02839 | Settled by others: 20-vertex counterexample, Zenodo, December |
 | Girth-8 well-ve-covered graphs, arXiv:2612.08962, Conjecture 5.5 | Settled by others: Zenodo 24965549 |
 | Min-entropy, arXiv:2612.24304, Conjecture 22 | Proof claimed by others: Zenodo 25547838, not checked here |
+| Weighted fair sequences (Pessoa, Aloise, Cabral 2018) | False with a length cap: [fair-sequences](fair-sequences). Without a cap: open, being worked on |
+| Service times for impatient tasks (Glazebrook, Punton 2008) | False in the queue length and in the arrival rate: [service-times](service-times). The parts on loss rate and work stay open |
+| Honest forecasts for more than 6 users (Zonderland, thesis, Prop. 6.3.4) | True: [truth-telling](truth-telling) |
+| Triage with hidden job types (Z. Sun, thesis, UNC 2014, Section 5.2) | An AI agent has a short argument that the best policy does not depend on the number of class-2 jobs, not checked. The threshold form held in 33 floating point cases |
+| Greedy assignment for weighted completion times (S. Jaeger, thesis, TU Berlin 2021, Section 3.5) | Open. Worst ratio found 1.197, conjectured bound 1.207 |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.

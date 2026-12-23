@@ -1,0 +1,224 @@
+﻿lean: Statement (4 s, peak 864 MB)
+lean: Analysis (10 s, peak 1,004 MB)
+lean: Moments (4 s, peak 950 MB)
+lean: Graph (4 s, peak 880 MB)
+lean: Relabel (5 s, peak 914 MB)
+lean: Core (5 s, peak 1,007 MB)
+lean: Levels (5 s, peak 987 MB)
+lean: Bridge (7 s, peak 1,027 MB)
+lean: General (6 s, peak 987 MB)
+lean: Main (4 s, peak 892 MB)
+lean: Checks (7 s, peak 1,009 MB)
+lean: Examples (5 s, peak 971 MB)
+lean: Audit (4 s, peak 896 MB)
+structure Herd.PeriodLaw : Type
+number of parameters: 0
+fields:
+  Herd.PeriodLaw.values : Finset ℝ
+  Herd.PeriodLaw.prob : ℝ → ℝ
+  Herd.PeriodLaw.value_nonneg : ∀ t ∈ self.values, 0 ≤ t
+  Herd.PeriodLaw.prob_nonneg : ∀ t ∈ self.values, 0 ≤ self.prob t
+  Herd.PeriodLaw.prob_sum : ∑ t ∈ self.values, self.prob t = 1
+  Herd.PeriodLaw.not_always_zero : ∃ t ∈ self.values, 0 < t ∧ 0 < self.prob t
+constructor:
+  Herd.PeriodLaw.mk (values : Finset ℝ) (prob : ℝ → ℝ) (value_nonneg : ∀ t ∈ values, 0 ≤ t)
+    (prob_nonneg : ∀ t ∈ values, 0 ≤ prob t) (prob_sum : ∑ t ∈ values, prob t = 1)
+    (not_always_zero : ∃ t ∈ values, 0 < t ∧ 0 < prob t) : PeriodLaw
+def Herd.contactProb : {V : Type} → [DecidableEq V] → ℝ → ℝ → V → V → ℝ :=
+fun {V} [DecidableEq V] lamL t i j => if i = j then 0 else 1 - Real.exp (-(lamL * t))
+def Herd.graphProb : {V : Type} → [Fintype V] → [DecidableEq V] → ((ℝ → ℝ) → ℝ) → ℝ → (V → Finset V) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] avg lamL G =>
+  ∏ i, avg fun t => ∏ j, if j ∈ G i then contactProb lamL t i j else 1 - contactProb lamL t i j
+def Herd.infected : {V : Type} → [Fintype V] → (V → Finset V) → Finset V → Finset V :=
+fun {V} [Fintype V] G A => {j | ∃ i ∈ A, Relation.ReflTransGen (fun a b => b ∈ G a) i j}
+def Herd.mu : ((ℝ → ℝ) → ℝ) → ℝ → ℕ → ℝ :=
+fun avg lamL k => ∑ G, graphProb avg lamL G * ((∑ i, ↑(infected G {i}).card) / ↑k)
+def Herd.PD : ((ℝ → ℝ) → ℝ) → ℝ → ℕ → ℝ → ℕ → ℝ :=
+fun avg lamL n esc v =>
+  ∑ G, ∑ A, if (infected G A).card = v then graphProb avg lamL G * ((1 - esc) ^ A.card * esc ^ (n - A.card)) else 0
+def Herd.fractionInfected : ((ℝ → ℝ) → ℝ) → ℝ → ℕ → ℝ → ℝ :=
+fun avg lamL n esc => ∑ v ∈ Finset.range (n + 1), ↑v / ↑n * PD avg lamL n esc v
+def Herd.PU : ℕ → ℝ → ℕ → ℝ :=
+fun n c v => ↑(n.choose v) * c ^ v * (1 - c) ^ (n - v)
+def Herd.Rstar : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ :=
+fun avg lamL Lam n => Lam * mu avg lamL n
+def Herd.RU : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun avg lamL Lam n c => Lam * ∑ v ∈ Finset.range (n + 1), (1 - ↑v / ↑n) * PU n c v * mu avg lamL (n - v)
+def Herd.RDI : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun avg lamL Lam n esc => Lam * ∑ v ∈ Finset.range (n + 1), (1 - ↑v / ↑n) * PD avg lamL n esc v * mu avg lamL (n - v)
+def Herd.IsVaccineLevel : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ → Prop :=
+fun avg lamL Lam n c => 0 ≤ c ∧ c ≤ 1 ∧ RU avg lamL Lam n c = 1
+def Herd.escape : ℝ → ℝ → ℝ → ℝ :=
+fun Lam κ z => Real.exp (-(κ * Lam * z))
+def Herd.IsEpidemicSize : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ → ℝ → Prop :=
+fun avg lamL Lam n κ z => 0 < z ∧ z < 1 ∧ z = fractionInfected avg lamL n (escape Lam κ z)
+def Herd.IsDiseaseLevel : ((ℝ → ℝ) → ℝ) → ℝ → ℝ → ℕ → ℝ → Prop :=
+fun avg lamL Lam n h =>
+  ∃ κ,
+    1 / Rstar avg lamL Lam n < κ ∧ κ < 1 ∧ IsEpidemicSize avg lamL Lam n κ h ∧ RDI avg lamL Lam n (escape Lam κ h) = 1
+def Herd.CoreStatement : Prop :=
+∀ (T : PeriodLaw) (lamL esc : ℝ) (n : ℕ),
+  0 < lamL →
+    0 < esc →
+      esc < 1 →
+        2 ≤ n →
+          0 <
+            ∑ v ∈ Finset.range (n + 1),
+              (1 - ↑v / ↑n) * (PD T.avg lamL n esc v - PU n (fractionInfected T.avg lamL n esc) v) *
+                mu T.avg lamL (n - v)
+def Herd.Conjecture_4_12 : Prop :=
+∀ (T : PeriodLaw) (lamL lamG : ℝ) (n : ℕ),
+  0 < lamL →
+    0 < lamG →
+      2 ≤ n →
+        1 < Rstar T.avg lamL (lamG * T.mean) n →
+          (∃! hC, IsVaccineLevel T.avg lamL (lamG * T.mean) n hC) ∧
+            (∃! hD, IsDiseaseLevel T.avg lamL (lamG * T.mean) n hD) ∧
+              ∀ (hC hD : ℝ),
+                IsVaccineLevel T.avg lamL (lamG * T.mean) n hC →
+                  IsDiseaseLevel T.avg lamL (lamG * T.mean) n hD → hD > hC
+def Herd.KappaStatement : Prop :=
+∀ (T : PeriodLaw) (lamL lamG : ℝ) (n : ℕ),
+  0 < lamL →
+    0 < lamG →
+      2 ≤ n →
+        1 < Rstar T.avg lamL (lamG * T.mean) n →
+          (∀ (κ : ℝ),
+              1 / Rstar T.avg lamL (lamG * T.mean) n < κ → ∃! z, IsEpidemicSize T.avg lamL (lamG * T.mean) n κ z) ∧
+            ∃ κ',
+              1 / Rstar T.avg lamL (lamG * T.mean) n < κ' ∧
+                κ' < 1 ∧
+                  ∀ (κ z : ℝ),
+                    1 / Rstar T.avg lamL (lamG * T.mean) n < κ →
+                      IsEpidemicSize T.avg lamL (lamG * T.mean) n κ z →
+                        (RDI T.avg lamL (lamG * T.mean) n (escape (lamG * T.mean) κ z) ≤ 1 ↔ κ' ≤ κ) ∧
+                          (RDI T.avg lamL (lamG * T.mean) n (escape (lamG * T.mean) κ z) = 1 ↔ κ = κ')
+structure Herd.GeneralLaw : Type
+number of parameters: 0
+fields:
+  Herd.GeneralLaw.avg : (ℝ → ℝ) → ℝ
+  Herd.GeneralLaw.avg_add : ∀ (f g : ℝ → ℝ), Nice f → Nice g → (self.avg fun t => f t + g t) = self.avg f + self.avg g
+  Herd.GeneralLaw.avg_mul : ∀ (c : ℝ) (f : ℝ → ℝ), Nice f → (self.avg fun t => c * f t) = c * self.avg f
+  Herd.GeneralLaw.avg_nonneg : ∀ (f : ℝ → ℝ), Nice f → (∀ (t : ℝ), 0 ≤ t → 0 ≤ f t) → 0 ≤ self.avg f
+  Herd.GeneralLaw.avg_one : (self.avg fun x => 1) = 1
+  Herd.GeneralLaw.mean : ℝ
+  Herd.GeneralLaw.mean_spec : IsLUB (Set.range fun M => self.avg fun t => min t ↑M) self.mean
+  Herd.GeneralLaw.mean_pos : 0 < self.mean
+constructor:
+  Herd.GeneralLaw.mk (avg : (ℝ → ℝ) → ℝ)
+    (avg_add : ∀ (f g : ℝ → ℝ), Nice f → Nice g → (avg fun t => f t + g t) = avg f + avg g)
+    (avg_mul : ∀ (c : ℝ) (f : ℝ → ℝ), Nice f → (avg fun t => c * f t) = c * avg f)
+    (avg_nonneg : ∀ (f : ℝ → ℝ), Nice f → (∀ (t : ℝ), 0 ≤ t → 0 ≤ f t) → 0 ≤ avg f) (avg_one : (avg fun x => 1) = 1)
+    (mean : ℝ) (mean_spec : IsLUB (Set.range fun M => avg fun t => min t ↑M) mean) (mean_pos : 0 < mean) : GeneralLaw
+core_theorem : CoreStatement
+conjecture_4_12 : Conjecture_4_12
+kappa_theorem : KappaStatement
+GeneralLaw.core : ∀ (T : GeneralLaw) {lamL esc : ℝ} {n : ℕ},
+  0 < lamL →
+    0 < esc →
+      esc < 1 →
+        2 ≤ n →
+          0 <
+            ∑ v ∈ Finset.range (n + 1),
+              (1 - ↑v / ↑n) * (PD T.avg lamL n esc v - PU n (fractionInfected T.avg lamL n esc) v) *
+                mu T.avg lamL (n - v)
+GeneralLaw.conjecture_4_12 : ∀ (T : GeneralLaw) {lamL lamG : ℝ} {n : ℕ},
+  0 < lamL →
+    0 < lamG →
+      2 ≤ n →
+        1 < Rstar T.avg lamL (lamG * T.mean) n →
+          (∃! hC, IsVaccineLevel T.avg lamL (lamG * T.mean) n hC) ∧
+            (∃! hD, IsDiseaseLevel T.avg lamL (lamG * T.mean) n hD) ∧
+              ∀ (hC hD : ℝ),
+                IsVaccineLevel T.avg lamL (lamG * T.mean) n hC →
+                  IsDiseaseLevel T.avg lamL (lamG * T.mean) n hD → hD > hC
+GeneralLaw.kappa : ∀ (T : GeneralLaw) {lamL lamG : ℝ} {n : ℕ},
+  0 < lamL →
+    0 < lamG →
+      2 ≤ n →
+        1 < Rstar T.avg lamL (lamG * T.mean) n →
+          (∀ (κ : ℝ),
+              1 / Rstar T.avg lamL (lamG * T.mean) n < κ → ∃! z, IsEpidemicSize T.avg lamL (lamG * T.mean) n κ z) ∧
+            ∃ κ',
+              1 / Rstar T.avg lamL (lamG * T.mean) n < κ' ∧
+                κ' < 1 ∧
+                  ∀ (κ z : ℝ),
+                    1 / Rstar T.avg lamL (lamG * T.mean) n < κ →
+                      IsEpidemicSize T.avg lamL (lamG * T.mean) n κ z →
+                        (RDI T.avg lamL (lamG * T.mean) n (escape (lamG * T.mean) κ z) ≤ 1 ↔ κ' ≤ κ) ∧
+                          (RDI T.avg lamL (lamG * T.mean) n (escape (lamG * T.mean) κ z) = 1 ↔ κ = κ')
+CountableLaw.toGeneral : CountableLaw → GeneralLaw
+graphProb_explicit : ∀ (T : PeriodLaw) (lamL : ℝ) {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : V → Finset V),
+  graphProb T.avg lamL G =
+    ∑ τ ∈ Fintype.piFinset fun x => T.values,
+      (∏ i, T.prob (τ i)) * ∏ i, ∏ j, if j ∈ G i then contactProb lamL (τ i) i j else 1 - contactProb lamL (τ i) i j
+graphProb_total : ∀ (T : PeriodLaw) {lamL : ℝ},
+  0 < lamL → ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V], ∑ G, graphProb T.avg lamL G = 1
+PD_total : ∀ (T : PeriodLaw) {lamL : ℝ},
+  0 < lamL → ∀ (n : ℕ) (esc : ℝ), ∑ v ∈ Finset.range (n + 1), PD T.avg lamL n esc v = 1
+mu_fixed : ∀ (T : PeriodLaw) {lamL : ℝ},
+  0 < lamL → ∀ {k : ℕ} (i : Fin k), mu T.avg lamL k = ∑ G, graphProb T.avg lamL G * ↑(infected G {i}).card
+paper_2_5 : ∀ (T : PeriodLaw) {lamL : ℝ},
+  0 < lamL →
+    ∀ {n v : ℕ},
+      v ≤ n →
+        ∀ {esc : ℝ},
+          0 < esc →
+            ∑ i ∈ Finset.range (v + 1),
+                ↑((n - i).choose (v - i)) *
+                  (PD T.avg lamL n esc i / ((T.avg fun t => Real.exp (-(↑(n - v) * lamL * t))) ^ i * esc ^ (n - v))) =
+              ↑(n.choose v)
+paper_2_2 : ∀ (T : PeriodLaw) {lamL : ℝ},
+  0 < lamL →
+    ∀ {β : ℕ → ℝ},
+      (∀ (k : ℕ),
+          1 ≤ k →
+            ∑ i ∈ Finset.Icc 1 k, ↑(k.choose i) * β i * (T.avg fun t => Real.exp (-(↑i * lamL * t))) ^ (k - i) = ↑k) →
+        ∀ {n : ℕ},
+          1 ≤ n →
+            mu T.avg lamL n =
+              ↑n -
+                ∑ k ∈ Finset.Icc 1 (n - 1),
+                  ↑((n - 1).choose k) * β k * (T.avg fun t => Real.exp (-(↑k * lamL * t))) ^ (n - k)
+Examples.core_value : ∑ v ∈ Finset.range (2 + 1),
+    (1 - ↑v / ↑2) *
+        (PD Examples.one.avg (Real.log 2) 2 (1 / 2) v -
+          PU 2 (fractionInfected Examples.one.avg (Real.log 2) 2 (1 / 2)) v) *
+      mu Examples.one.avg (Real.log 2) (2 - v) =
+  7 / 128
+Examples.vaccine_value : IsVaccineLevel Examples.one.avg (Real.log 2) (2 * Examples.one.mean) 2 (2 - √2)
+Examples.disease_value : IsDiseaseLevel Examples.one.avg (Real.log 2) (2 * Examples.one.mean) 2 (5 / 8)
+'Herd.core_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.conjecture_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.kappa_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.GeneralLaw.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.GeneralLaw.conjecture_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.GeneralLaw.kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.CountableLaw.toGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.graphProb_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.graphProb_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.PD_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.mu_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.paper_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.paper_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.Examples.core_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.Examples.vaccine_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Herd.Examples.disease_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (15 s, peak 273 MB)
+leanchecker: Analysis ok (15 s, peak 491 MB)
+leanchecker: Moments ok (14 s, peak 435 MB)
+leanchecker: Graph ok (18 s, peak 214 MB)
+leanchecker: Relabel ok (15 s, peak 421 MB)
+leanchecker: Core ok (14 s, peak 455 MB)
+leanchecker: Levels ok (14 s, peak 468 MB)
+leanchecker: Bridge ok (14 s, peak 472 MB)
+leanchecker: General ok (13 s, peak 438 MB)
+leanchecker: Main ok (12 s, peak 196 MB)
+leanchecker: Checks ok (11 s, peak 465 MB)
+leanchecker: Examples ok (11 s, peak 425 MB)
+leanchecker: Audit ok (11 s, peak 190 MB)
+All good.
+exit 0

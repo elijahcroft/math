@@ -23,7 +23,8 @@ The [full proof](proof.md) is about one page and uses only the standard contact 
 - **Newness:** no proof found by 23 December 2026 (web, arXiv, titles of citing works, about 20 public collections of AI results). lefttosolve.com lists it as open, without contributions. L. Critcher's PhD thesis ("Disease-induced herd immunity and household epidemic models", Nottingham, 2025) proves only n = 2 and 3 and repeats the statement as Conjecture 2.16. The 2026 paper by Ball and Critcher (J. Math. Biol. 92, 77, PMC13111495) does not treat the question (main text read by an agent, supplement not read); it announces a manuscript "in preparation" on herd immunity with households and activity levels. Of the citing works, two were seen only as titles.
 - **Checked:** `python check.py` lists all contact graphs for small households in exact fractions; `check_second.py` tests the main claim of the second proof in floating point; `check_formula.py` is the agent's test for households of up to 15 people with the paper's own formula.
 - **Two separate proofs.** Claude Opus and Claude Fable worked on this without seeing each other's work and proved it by different routes: [proof.md](proof.md) and [second-proof.md](second-proof.md). Both were followed line by line by a further Claude Opus.
-- Not peer reviewed, no Lean proof yet.
+- **Lean 4:** the whole conjecture, with existence and uniqueness of both immunity levels, is proved in [lean](lean) and was checked again from a clean copy. Continuous infectious periods need one more standard step that is not in Lean.
+- Not peer reviewed.
 
 ## Second result: Conjecture 6.2 of the thesis
 If the first epidemic runs under restrictions that move contacts from outside into the household, the immune share needed is even larger. Statement, proof and programs: [shifted-contacts](shifted-contacts).
