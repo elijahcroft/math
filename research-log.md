@@ -51,7 +51,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Strong least core inside extended core, Meir 2013, Conjecture 3.16 | False for four players: [cost-of-stability](cost-of-stability) |
 | Cost of stability of superadditive weighted voting games, Bachrach et al. 2018 | Conjectured maximum is exceeded: [cost-of-stability](cost-of-stability) |
 | Partition mechanisms for auctions, Guo, thesis 2010, Conjecture 2 | No exception for up to 80 bidders (exact); not proved |
-| Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
+| Auction payments rise no faster than bids, arXiv:1209.2131 | False, disproved first by K. Huang's project (13 December 2026); our exact limit goes further: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
 | Bursty arrivals (MMPP), arXiv:1905.01736, Conjectures 4.1 and 4.2 | The first is true and the second is false, but **both were settled by others first** (He 2021; Shmalo, November 2026): [bursty-arrivals](bursty-arrivals) |
 | Sensor placement, arXiv:1109.5466, Conjecture 5.1 | False for 9 sensors and 9 places: [sensor-placement](sensor-placement) |
 | Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | **Proved:** [patch-populations](patch-populations) |

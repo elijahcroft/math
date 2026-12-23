@@ -3,6 +3,8 @@
 **Conjecture.** V. Abhishek and B. Hajek, "On the Incentive to Deviate in Core Selecting Combinatorial Auctions", arXiv:1209.2131 (2012). Under the quadratic core-selecting payment rule, the
 price paid by a winning buyer increases no faster than the bid. They proved it for "star networks" and wrote that it "would be rather disturbing if the conjecture is false".
 
+> **The disproof itself is not new.** The public collection [open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/main/targets/ah-1209.2131-csa-mid-gt1) of K. Huang has a counterexample with 6 winners and 4 losing bidders, in which the price rises 16/15 as fast as the bid; its audit note is dated 13 December 2026. We read it and it is correct. Ours was found on 22 December 2026 without knowing it. Not in that project's two files, and so perhaps still new: the exact limit (true up to 5 winners), the upper bound sqrt(w-1)/2 and that it is reached, the minimum revenue version, which that note leaves aside, and the Lean proof of the exact limit.
+
 **Results**
 1. The conjecture is **true with at most 5 winners and false for every number of winners from 6 up**.
 2. The rate has no ceiling: with w winners it is at most max(1, sqrt(w-1)/2), and this is reached whenever w-1 is a square of 3 or more.
@@ -66,8 +68,8 @@ Full proofs are in [note/note.md](note/note.md), refereed by a second AI model.
   Not peer reviewed.
 - **Lean 4:** the folder [lean](lean) proves the exact threshold: the conjecture holds for auctions with w winners if and only if w <= 5, and the minimum revenue version if and only if w <= 9. It uses only Lean's three standard axioms. The whole check was rerun from a clean copy. The exact worst rates and the number of losing bidders needed are proved only on paper.
   The whole check was run twice, the second time by a second AI model. Theorem 2 beyond the example with 7 winners, and Theorem 3, are written proofs only.
-- **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the paper itself, the two works listed as citing it, related papers on core-selecting rules, and the front pages of several public
-  collections of settled conjectures. Not read: Yu Su's 2015 thesis (University of Illinois), whose abstract states the same claim as a conjecture from numerical tests, and the journal version of Fritsch et al.
-  (Theoretical Computer Science, 2024; arXiv:2204.11708).
+- **Newness:** the disproof was published first by K. Huang's project (see the top of this page). For the exact limit, the bound and the minimum revenue version nothing earlier was found by 23 December 2026. Checked: the paper itself, the
+  two works listed as citing it, related papers on core-selecting rules, the public register of deposited papers, and several public collections of settled conjectures. Not read: Yu Su's 2015 thesis (University of Illinois), whose
+  abstract states the same claim as a conjecture from numerical tests, and the journal version of Fritsch et al. (Theoretical Computer Science, 2024; arXiv:2204.11708).
 - **A different question:** Bosshard, Wang and Seuken (arXiv:2206.03857) show that under this kind of rule a payment can *fall* when the winner bids more.
 - **Not known here:** the exact worst rate for some numbers of winners, for example 13 and 14, and the exact worst rate of the minimum revenue version when the number of winners is above 9 and not a square.
