@@ -19,6 +19,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Household epidemics: herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) and R_0 >= R_2 (arXiv:1410.4469, Remark 1) | Open. Both held in tests beyond the authors' range |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
 | Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | Open, being worked on by two agents. Held for 4,800 patterns with 11 to 14 neurons |
+| Compartment models, arXiv:2412.05283v3, Conjecture 4.6 | False in a boundary case: [compartment-models](compartment-models) |
+| Kuramoto oscillators with rank-one coupling, arXiv:1705.06568, Conjecture 4.14 | False: 14 equilibria for 4 oscillators instead of 10. **Already known** (a 2026 Zenodo record, seen only as a search summary) |
+| Removing a dividing edge (arXiv:2102.04417, Conjecture 2.20); edge multiplicities (arXiv:1709.10013, Conjectures 5.5 and 5.9) | Open. Held in tests beyond the authors' range |
+| Circulant networks without competing attractors (arXiv:1906.10627) | Open. Held in simulations with 16 to 1,024 oscillators |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
 | Strongest column with point masses, arXiv:2008.09551 | Open. Numerical runs for 2 to 4 masses agree with the conjecture |
 | Processor sharing, convex order (Cheung, PhD thesis, Twente 2007) | The bound in Section 4.6 is true. We found a short proof, but **M. and A. Brandt proved more in 2011** (ZIB-Report 11-28, Theorem 4.3). Remark 4.16 and a convex-order version of Theorem 4.19 look open; being worked on |
