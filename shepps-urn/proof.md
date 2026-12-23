@@ -1,6 +1,6 @@
 # Full proofs
 
-Written by a Claude Opus 5.6 on 23 December 2026. Theorems 1, 2 and 7 have been read line by line by a second Claude Opus 5.6 without finding an error. Theorems 4 to 6 (the urn itself) have not been read by anybody else yet. Program names refer to the folder `programs`.
+Written by a Claude Opus 5.6 on 23 December 2026. Theorems 1, 2 and 7 have been read line by line by a second Claude Opus 5.6 without finding an error. Theorems 4 to 6 (the urn itself) were refereed by a Claude Fable that had worked on the question separately: no error, two places in Theorem 5 too brief (its repairs are at the end of this file). Everything about the urn rests on Shepp's limit (β(p)-p)/√(2p) → α, which is cited. Program names refer to the folder `programs`.
 
 Used without proof (cited): Shepp's limit (1.2), (beta(p)-p)/sqrt(2p) -> alpha (Shepp 1969, as quoted in the source), and standard facts on Brownian motion and optional stopping. No regularity of any free boundary is used, and no Hopf lemma.
 
@@ -238,3 +238,9 @@ Exact check: all p <= 12, all m <= β(p), all k <= m+2 (952 cases, no failure).
 - Proof of β(p) < p+alpha sqrt(2p) for all p.
 - The O(1/x) term in Theorem 3.
 - The journal version of the paper was not read, so the wording there may differ.
+
+## Referee's remarks on Theorem 5
+1. *Far bound in Case B.* The quadratic lower bound for V is reused "at a smaller j", where the condition j > J - 1/2 may fail. Repair: j0 depends on i only, so take l' = min(j - j0, κ_η √P) and use that V does not fall when M gets smaller.
+2. *b close to p/2.* There κp/b < 1; read the far bound with max(1, κp/b)². The inequality needed is then trivial.
+3. The lower bound for k*(p) for every large p does not use the open point about v(p_d): it needs only v ≤ (d+1)/(m+1) from (L5), Theorem 5 and (L9).
+4. The statement that Theorem 1 of the source fails for infinitely many p depends on its extra hypothesis m < p + α√(2p) at those p. This is checked for m = β(p) and all p ≤ 300,000, not proved.

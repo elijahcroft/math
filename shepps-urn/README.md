@@ -10,7 +10,7 @@
 |---|---|
 | **The conjecture is false.** x(u) tends to infinity as u rises to α, like √(½ ln(1/(α-u))); exact rate in [proof.md](proof.md), Theorem 3 | proved separately by two AI agents who did not see each other's work ([second proof](second-proof.md)); the first proof read by a third model |
 | **Their open question about k₂ (Section 4): yes, k₂(p) = m.** Whenever Shepp's game is worth playing, a purse k ≤ m makes it worth strictly less than an unlimited one, and k ≥ m+1 changes nothing | proved by both agents in the same way; short; read by a third model |
-| **The urn itself:** at the edge the purse needed, divided by √(2p), is at least about ½·√(ln p) for every large p, so it is unbounded; the order √(ln p) is exact for all p outside a thin set | proved by the first agent only; the second agent could not prove it, its numbers agree; it is refereeing the proof now |
+| **The urn itself:** at the edge the purse needed, divided by √(2p), is at least about ½·√(ln p) for every large p, so it is unbounded; the order √(ln p) is exact for all p outside a thin set | proved by the first agent; the second agent could not prove it, but refereed the proof and found no error. Uses Shepp's limit theorem of 1969; says nothing about how large p must be |
 | The purse needed at p = 826 (m = 860) is 134, that is 3.297·√(2p). The preprint reports values up to 3 for p from 2 to 1,000 | exact computation, three separate programs. The largest value seen is 3.80 at p = 209,855 |
 
 **Why.** At a distance ε from the edge an unlimited player gains only about ε², because the best plan meets the edge smoothly. A player with a limited purse loses about ε times a constant through the danger of going broke. For small ε the loss wins, whatever the purse.
