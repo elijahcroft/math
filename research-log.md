@@ -101,5 +101,10 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Honest forecasts for more than 6 users (Zonderland, thesis, Prop. 6.3.4) | True: [truth-telling](truth-telling) |
 | Triage with hidden job types (Z. Sun, thesis, UNC 2014, Section 5.2) | An AI agent has a short argument that the best policy does not depend on the number of class-2 jobs, not checked. The threshold form held in 33 floating point cases |
 | Greedy assignment for weighted completion times (S. Jaeger, thesis, TU Berlin 2021, Section 3.5) | Open. Worst ratio found 1.197, conjectured bound 1.207 |
+| Threshold rule for three kinds of customers, Zayas-Cabán, Lewis 2020 | False: [admission-rules](admission-rules) |
+| Order of thresholds in a two-stage loss system, Ku, Jordan 2002 | False: [admission-rules](admission-rules) |
+| Best policies in abandonment, repair and staffing models: Chong, Henderson, Lewis 2018; Kaufman, Lewis 2007; Kaufman, Ahn, Lewis 2005; Zayas-Cabán, Xie, Green, Lewis 2016; Ouyang, Argon, Ziya 2020 | Survived random tests, from about 3,600 to 360,000 cases each |
+| Priority rule for three classes with abandonment, Down, Koole, Lewis 2011 | Survived 14,482 random systems |
+| Upstream convexity with constant arrival rate, open since 1985 | No counterexample; true for strongly convex costs in light traffic; one more attempt running |
 
 **Lesson so far:** conjectures posted in the last few weeks are often settled within days. Older, practical ones in quiet fields have been the better place to look.
