@@ -46,4 +46,5 @@ Strict inequality between the functions gives strict inequality between the root
 ## Status
 - **Newness:** no proof or counterexample found by 23 December 2026 (arXiv, titles of 46 citing works, web, a 2026 paper by one of the authors). The journal version could not be opened.
 - **Checked:** `python check.py`, exact fractions: the lemma for households of up to 9 people with random infectious periods, against a second method that lists all contact graphs for 3 and 4 people. The agent's own exact checks go up to 40 people.
-- Found by an AI agent (Claude Fable), followed step by step by a second model (Claude Opus). Not peer reviewed. How much it matters: modest. It completes a chain of inequalities in a well-cited paper.
+- **Two separate proofs.** Two AI agents (Claude Fable and Claude Opus) worked on this without seeing each other's work, and both proved it by different routes. The proof above is Fable's, the other one is in [second-proof.md](second-proof.md). Both were followed step by step by a further Claude Opus. The proof above needs less: the contacts of one person may depend on each other.
+- Not peer reviewed. How much it matters: modest. It completes a chain of inequalities in a well-cited paper.
