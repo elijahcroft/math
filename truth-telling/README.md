@@ -2,7 +2,7 @@
 
 **In plain words.** Hospital departments share a fixed number of MRI scans. Each forecasts its need, and the scans are divided in proportion to the forecasts. Asking for more than you need brings a penalty. M. Zonderland showed that honest forecasts are an equilibrium for 4, 5 and 6 departments, could not compute 7, tested larger groups by simulation and conjectured it for all of them. Here is a short proof for all N >= 4.
 
-**Source.** M. E. Zonderland, "Curing the queue", PhD thesis, University of Twente, Proposition 6.3.4 (stated as a conjecture); the chapter corresponds to Zonderland and Timmer, European J. Operational Research 219 (2012), 630-637. **We have not read the journal version**; it may contain a proof.
+**Source.** M. E. Zonderland, "Curing the queue", PhD thesis, University of Twente, Proposition 6.3.4 (stated as a conjecture); the chapter corresponds to Zonderland and Timmer, European J. Operational Research 219 (2012), 630-637. The introduction of that chapter already presents the statement as a result for all groups above three, so only the proof can be new. **We have not read the journal version** (or the preprint, Twente Memorandum 1920, 2010); it may contain a proof.
 
 **Model.** N users, needs D_i independent and uniform on (0, C), forecasts F_i, payoff C F_i / (F_1 + ... + F_N) - max(F_i - D_i, 0).
 
