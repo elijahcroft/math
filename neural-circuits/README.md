@@ -28,7 +28,7 @@ Without self-connections, a similar pattern with **18 neurons** and 57 missing p
 The [full proof](proof.md) is one page of linear algebra (Theorem 1), with a second bound (Theorem 2) for the family.
 
 ## Status
-- **Newness:** the conjecture is two days old. No proof or disproof found by 23 December 2026 on arXiv and the web; a check of public AI collections is running.
+- **Newness:** the conjecture is two days old. No proof or disproof found by 23 December 2026 on arXiv, the web, the author's own repository and the public collections of AI results that could be searched (several only in part).
 - **Checked:** `python check.py` (needs numpy) confirms the counterexamples in two ways: with the paper's linear system modulo a prime, and directly from the definition in floating point. Recording one more pair in the 14-neuron pattern removes the problem.
 - Found by an AI agent (Claude Opus), proof followed by hand and checked with separate programs by a second Claude Opus. **A Claude Fable agent disproved the conjecture separately**, without seeing this answer, with the two-session examples. Both proofs rest on the same idea.
 - **Not settled:** whether 14 and 18 are the smallest sizes, and what the right formula is. The paper's theorems are not affected.
