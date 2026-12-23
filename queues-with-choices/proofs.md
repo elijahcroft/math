@@ -1,7 +1,7 @@
 # Proofs and exact examples
 
 Written by one Claude Opus 5.6 on 23 December 2026. [P] = proved here, [C] = computed exactly, [N] = numbers only, [S] = taken from a search summary.
-Read by a second Claude Opus 5.6 without finding an error: Section 1, Theorem A (i) and the example; Section 2, both proofs in full. Not read by anybody else: Theorem A (ii), Theorem B, the proofs of Section 3 (the statements were tested with a separate exact program) and Section 5.
+A second Claude Opus 5.6 read Section 1, Theorem A (i) and the example, and Section 2, both proofs in full. Claude Fable, as a hostile referee, checked all of Sections 1 and 3 with its own programs. No error was found; the small gaps the referee saw are closed in "Remarks of the referee" at the end. Section 5 was read by nobody else.
 
 ## 1. Loss system: how to split capacity among servers
 **Source.** R. Hassin, Y. Shaki, U. Yovel, "Optimal service-capacity allocation in a loss system", Naval Research Logistics 62 (2015) 81-97. Read: the authors' version of 14 January 2015, tau.ac.il/~hassin/yair.pdf, pp. 11-13. The printed version was not opened.
@@ -27,7 +27,7 @@ Flow balance of the states "server 1 idle, n busy" gives w_k = 0, w_n (a+n) = (a
 Step 3, (i). rho -> 0: F(n-1) -> 1, w_n -> 0, so D_k -> H_k - 1 (H_k = 1+1/2+...+1/k); r_k -> 1. And H_k > 2 iff k >= 4.
 Step 3, (ii). rho < 1 fixed, k -> infinity: F(n-1) -> 1 uniformly for n >= (rho+eps)k, F(n-1) -> 0 exponentially fast for n <= (rho-eps)k; the w-sum is O(1/k). So liminf D_k >= integral from rho to 1 of (1/z - 1) dz = rho - 1 - ln rho =: y > 0. As beta_k ~ (rho e^(1-rho))^k / sqrt(2 pi k), limsup r_k <= 1 - rho e^(1-rho) = 1 - e^(-y) < y. QED
 
-**Where exactly [N, 60 digits].** (1) holds iff rho < rho*(k): rho*(4) = 0.0332, (5) 0.1038, (6) 0.155, (8) 0.227, (10) 0.276, (20) 0.406, (50) 0.543, (100) 0.626, (800) 0.800. No case with rho >= 1 (k up to 3000, seven loads). For k = 3 a grid search found no failure, as the authors say; no proof. Moving capacity to server 1 is the best small change (the first-order gain is linear in the change and server 1 is the busiest).
+**Where exactly [N, 60 digits].** (1) holds iff rho < rho*(k): rho*(4) = 0.0332, (5) 0.1038, (6) 0.155, (8) 0.227, (10) 0.276, (20) 0.406, (50) 0.543, (100) 0.626, (800) 0.800. No case with rho >= 1 (k up to 3000, seven loads). For k = 3 there is no failure (proof at the end). Moving capacity to server 1 is the best small change (the first-order gain is linear in the change and server 1 is the busiest).
 
 **Theorem B [P] (the rule is never far off).** For every allocation d, Z(d) < max_K Zbar_K + 1, that is, less than C/mu per arriving customer is lost by using equal servers. If 1/dk is an integer, Z(d) <= max_K Zbar_K.
 *Proof.* K = ceil(1/dk) >= k. With j servers free, the capacity at work is at most 1 - j dk <= 1 - j/K, which is the capacity at work with j free servers among K equal ones. Couple the arrivals; the number of free servers stays at most that of the K equal servers. So beta(d) >= beta_K, and (if e > 1/dk) Z(d) <= (e-1/dk)(1-beta_K) = Zbar_K + (K-1/dk)(1-beta_K). QED
@@ -69,13 +69,13 @@ By the usual argument (Dynkin's formula, bounded H and A) (a)-(d) bound the aver
 
 **Proof of 8 [P].** Scale m = 1, h = b/M. Solving the 9-state chain, U(p,p) = (N0+N1 r+N2 r^2)/(D0+D1 r+D2 r^2), r = (1-p)/p, all coefficients positive, N0/D0 = U(1,1) = 1/g(a), N2/D2 = U(0,0) = 1/g(h), g(x) = (1+2x+2x^2)/(1+x) increasing, and N1/D1 = M w/(2z) with
  w = Ma+2Mb+2M+a^2+2ab+2a+b^2+b, z = M^2(1+a)(1+b)+... (full in `closed7.py`).
-A ratio of sums is at most the largest of the ratios, so N1/D1 <= max(U(1,1),U(0,0)) suffices, i.e. 2z/M >= w min(g(a),g(h)). Exchanging the two types exchanges a and h and M and 1/M, so let h = a+t, t >= 0 (M > 0 arbitrary). Then (1+a)(2z/M - g(a)w) = a^2(M-1)^2 + t*(polynomial in M,a,t with 12-13 positive coefficients) >= 0 (`closed8.py`, symbolic). Equality only for t = 0, M = 1. QED
+A ratio of sums is at most the largest of the ratios, so N1/D1 <= max(U(1,1),U(0,0)) suffices, i.e. 2z/M >= w min(g(a),g(h)). Exchanging the two types exchanges a and h and M and 1/M, so let h = a+t, t >= 0 (M > 0 arbitrary). Then (1+a)(2z/M - g(a)w) = a^2(M-1)^2 + t*(polynomial in M,a,t with 13 positive coefficients) >= 0 (`closed8.py`, symbolic). Equality only for t = 0, M = 1. QED
 **Proof of 16 [P].** m = 1, M = 1+s, s > 0. U(0,1) > U(1,1) iff P(b) > 0, U(1,0) > U(0,0) iff Q(b) < 0 (`closed1.py`), P = -c2 b^2 + c1 b + c0 with c2 = (a+1)(aM+a+M), c1 = (a+M)(a^2 s-2a-1), c0 = a(a+1)(2a+1)M(a+M) > 0; Q has degree 4 in b. By their Corollary 12 and Theorems 6, 9 it is enough that P > 0 implies Q > 0.
  1. P has one positive root b1 and P > 0 iff b < b1. P(aM) = -a^2 M[(a^2+a)(M^2-1)+M(M-1)] < 0, so b1 < aM.
  2. Q has exactly one positive root b2, Q > 0 iff b < b2: coefficients q0 = M^2 a(M+a) > 0, q4 = -2. If q1 < 0 then a < 1/(M+2), and then q2 < 0, q3 < 0. If q3 = a(M-1)-3M-2 > 0 then a > 3 and q2 > 0, q1 > 0. So there is one change of sign.
  3. Division by P: -c2^3 Q = q P - a s [T1 b + a(a+1)M(a+M) T0], T0 with positive coefficients only, T1 mixed (`closed5.py`). At b1: Q(b1) = (a s/c2^3)[T1 b1 + a(a+1)M(a+M)T0]. The bracket is linear in b1, positive at 0, and at b1 = aM equal to aM[T1+(a+1)(a+M)T0], a polynomial in a, s with 42 coefficients, all >= 1. As 0 < b1 < aM, Q(b1) > 0.
  4. So b1 < b2, and P > 0 (even P >= 0) implies Q > 0. QED
-**Checks.** `closed_check.py`: separate chain with 10 states, reproduces their Table 1 to 4 digits; 6000 random parameter sets, no violation of either statement; the formulas 300,000 and 400,000 random sets.
+**Checks.** `closed_check.py`: separate chain with 16 states, reproduces their Table 1 to 4 digits; 6000 random parameter sets, no violation of either statement; the formulas 300,000 and 400,000 random sets.
 
 ## 4. Feedback queue: a higher reward need not make people worse off
 **Source.** M. Fackrell, P. Taylor, J. Wang, "Strategic customer behavior in an M/M/1 feedback queue", Queueing Systems 2021, doi 10.1007/s11134-021-09693-z; read as arXiv:2102.07644v2, pp. 18-19, and Wang's thesis pp. 112-113.
@@ -89,3 +89,27 @@ Same sign at p = 0 for m = 3,...,7 (lambda = .1, q = .999), exact. Benchmark: th
 **Source.** R. Hassin, J. Wang, "Optimal and self selection of service type ...", arXiv:2208.09348v3 (POM 2025), p. 11: "Conjecture 1, that when the two services are equally efficient, choosing the low rate if and only if there is only one inactive customer is optimal for any N"; remark on p. 14 for N = 2, 3. The formal Conjecture 1 (p. 16) says "when N is large" and "approximate".
 **Test [C].** N = 3, low (1, 5), high (4, 20): their rule 1254957/6277214 = 0.199923, using "low" also with 2 inactive and the active one of high type 9461/47322 = 0.199928. N = 4, low (1,1), high (2,2): threshold 1 gives 10538/10645 = 0.98995, threshold 2 gives 45800/46243 = 0.99042. Policy iteration [N]: for N = 8, 10, 12 the best rule uses the low rate up to about N/3 to N/2 inactive customers; the loss from their rule is at most 0.6% in the cases tried. So false as worded (the N = 3 case also contradicts the remark on p. 14 that threshold N-1 is optimal), harmless as an approximation. Two exact programs agree (`hw2.py`, `hw_second.js`), plus a floating-point one.
 **This depends on one modelling rule.** In the paper "a customer can change her service type when the state changes" (section 3), and the figures above use that. My first version of the second program fixed the type at the start of service and gave other numbers; under that variant the authors' rule is the better one in both examples (N = 3: 0.199862 against 0.199825; N = 4: 0.988428 against 0.986580). So the failure is shown for the paper's model only. The N = 3 gap is 5.5e-6, too small to show in the paper's Figure 4.
+
+## Remarks of the referee
+**Section 1, Theorem B.** The case e <= 1/dk was left out. Then Z(d) <= 0 < Zbar_1 + 1.
+
+**Section 1, "cannot be lowered".** The formula for beta(d) at small load is the usual leading-order argument; it is stated, not proved in detail. It matches exact values at loads 1e-6 and 1e-5.
+
+**Section 1, best small change.** That moving capacity to server 1 is the best small change is only seen numerically (k = 3 to 8, nine loads).
+
+**Section 3, Conjecture 8, "in {0,1}".** The proof gives "a mixture is never better". It is strictly worse: U(p,p) is a weighted mean, with positive weights, of the three ratios; if a and h differ, one end ratio lies strictly below the maximum, and if a = h, the middle ratio does, because M is not 1.
+
+**Section 3, Conjecture 16.** Without the paper's theorems the proof shows: there is always a pure symmetric equilibrium, never an asymmetric pure one, so there are one or two pure equilibria. For "and one mixed equilibrium" the paper's Theorem 9, Lemma 10 and Theorem 11 are used as well. On the two boundary curves P = 0 and Q = 0 there are ties, and the conjecture has to be read without them, as the paper does.
+
+**Corrections of detail.** The separate chain in `closed_check.py` has 16 states, not 10; the polynomial for Conjecture 8 has 13 coefficients.
+
+## Three servers: Conjecture 3.5 is true
+**Claim.** For k = 3, every rho > 0, every e with 3 <= e <= f(4) and all shares with d3 < 1/3: Z(d) < Zbar_3.
+
+*Proof (found by the referee, repeated by a second model with its own program).* Give the servers the rates 1+u+v, 1+u, 1 with u, v >= 0, not both 0, so 1/d3 = 3+2u+v. Then
+ Z(d) - Zbar_3 = (e-3)(beta_3 - beta(d)) - (2u+v)(1 - beta(d)),
+which is linear in e. If its slope is not positive, it is negative for all e >= 3. Otherwise the worst case is e = f(4), where e-3 = (1-beta_4)/(beta_3-beta_4), and the claim becomes
+ (2u+v)(1-beta(d))(beta_3-beta_4) - (1-beta_4)(beta_3-beta(d)) > 0.
+Written over a common positive denominator, the left side is a polynomial in rho, u, v with positive coefficients only (357 terms before common factors are taken out), and each term contains u or v; 69 terms contain u but not v, 60 contain v but not u. So it is positive. QED (`check_three_servers.py`; computer algebra with whole numbers, compared with the exact chain at 40 random points.)
+
+So for a fixed number of servers the conjecture holds for k = 2 and 3 and fails for every k >= 4. For loads of 1 and more no failure was found for any k (numerical), and nothing is proved.
