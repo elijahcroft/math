@@ -26,4 +26,4 @@ Open Problem 6.1 of the 2009 paper asks whether the slowest start for visiting a
 
 **Checks.** `check.py` (written from the definitions, exact fractions): 98 random directed weighted chains for part 1, the circles of part 2, both numbers of part 3. The finder's own programs are in `second-programs/`.
 
-**Newness.** Web searches found no earlier proof or answer. The register of deposited papers has hardly been searched yet. Not peer reviewed.
+**Newness.** No earlier proof or answer found in web searches or in the register of deposited papers (23 December 2026). Not peer reviewed.

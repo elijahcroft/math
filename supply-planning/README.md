@@ -43,7 +43,7 @@ So with 45 parts in stage 1 one takes the slow repair if one more part is in sta
 
 **Checks.** Each example was proved by the finder with exact arithmetic and error bounds in two programs (`upstream/`). `check_upstream.js` is a third program, written separately; it gives the same digits. Of the two agents, one found the counterexamples; the other found none and guessed the opposite. **Size of the effect:** about one part in a million of the fee. This is a matter of principle, not of money.
 
-**Newness.** Web search only, nothing found; the register of deposited papers has not been searched, and the 2016 paper's companion is unread.
+**Newness.** Nothing found in a web search and in the register of deposited papers; the 2016 paper's companion is unread.
 
 ## 2. When stock is higher, it can be right to refuse an order
 

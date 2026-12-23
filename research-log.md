@@ -57,7 +57,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Sensor placement, arXiv:1109.5466, Conjecture 5.1 | False for 9 sensors and 9 places: [sensor-placement](sensor-placement) |
 | Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | **Proved:** [patch-populations](patch-populations) |
 | Household epidemics, R_0 >= R_2, arXiv:1410.4469, Remark 1 | **Proved:** [household-epidemics](household-epidemics) |
-| Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | **Proved:** [herd-immunity](herd-immunity) |
+| Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | **Proved for all household sizes:** [herd-immunity](herd-immunity); K. Anand had sizes up to seven (12 November 2026) |
 | Household epidemics, contacts moved into the household (Critcher's thesis, 2025, Conj. 6.2) | **Proved**, also in Lean 4: [shifted-contacts](herd-immunity/shifted-contacts) |
 | Best uniform restriction of a first wave, several types without proportionate mixing (Critcher's thesis, 2025, end of Chapter 6) | **Not always the critical one:** [two-waves](two-waves) |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
@@ -86,7 +86,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
 | Strongest column with point masses, arXiv:2008.09551 | Open. Numerical runs for 2 to 4 masses agree with the conjecture |
 | Processor sharing, convex order (Cheung, PhD thesis, Twente 2007) | The bound in Section 4.6 is true. We found a short proof, but **M. and A. Brandt proved more in 2011** (ZIB-Report 11-28, Theorem 4.3). Remark 4.16 and a convex-order version of Theorem 4.19 look open; being worked on |
-| First Lee-Yang zeros of graph covers, arXiv:2612.02542 | Open in general. **Proved for wheels and similar graphs:** [lee-yang-covers](lee-yang-covers) |
+| First Lee-Yang zeros of graph covers, arXiv:2612.02542 | Open in general. **Proved for wheels and similar graphs:** [lee-yang-covers](lee-yang-covers); others posted on wheels too (E. Badalov, 4 December 2026) |
 | Three voters, arXiv:2612.15764 | Open. No counterexample for up to 19 options in our computer check. An older check of an equivalent case (arXiv:1707.03928) appears to cover 20; partial proofs were published by others on 22 December (Zenodo 25508086) |
 | Total distance at diameter 5, arXiv:2611.41641 | Fails at n = 15; settled by others: Zenodo 24804308. The main conjecture there is not affected |
 | Recovering trees from partitions, arXiv:2612.18870 | Open, lightly tested |

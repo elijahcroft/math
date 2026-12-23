@@ -21,4 +21,4 @@ By induction over the clades f_T ≥ W_m for every clade with m species, and at 
 
 **Checks.** `check.py` (separate program, exact counts): all tree shapes with 5 to 11 species. The finder's programs in `second-programs/` cover up to 13 and test the lemma in 4,225 cases. The proof was read line by line by a second reader (the same model family).
 
-**Newness.** Nothing found in the register of deposited papers (searched by subject, not yet by the authors' names), in one web search, or among two citing papers (titles only). Not peer reviewed.
+**Newness.** Nothing found in the register of deposited papers (searched by subject and by the authors' names), in one web search, or among two citing papers (titles only). Not peer reviewed.
