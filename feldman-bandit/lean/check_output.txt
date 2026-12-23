@@ -1,0 +1,160 @@
+lean: Statement (2 s, peak 696 MB)
+lean: Core (2 s, peak 774 MB)
+lean: Model (2 s, peak 767 MB)
+lean: Greedy (2 s, peak 766 MB)
+lean: Main (2 s, peak 747 MB)
+lean: Examples (3 s, peak 810 MB)
+lean: Audit (2 s, peak 566 MB)
+structure Feldman.Bandit (Arm : Type) [Fintype Arm] : Type
+number of parameters: 2
+fields:
+  Feldman.Bandit.α : ℝ
+  Feldman.Bandit.β : ℝ
+  Feldman.Bandit.prior : Arm → ℝ
+  Feldman.Bandit.α_nonneg : 0 ≤ self.α
+  Feldman.Bandit.α_le_one : self.α ≤ 1
+  Feldman.Bandit.β_nonneg : 0 ≤ self.β
+  Feldman.Bandit.β_le_one : self.β ≤ 1
+  Feldman.Bandit.prior_nonneg : ∀ (i : Arm), 0 ≤ self.prior i
+  Feldman.Bandit.prior_sum : ∑ i, self.prior i = 1
+constructor:
+  Feldman.Bandit.mk {Arm : Type} [Fintype Arm] (α β : ℝ) (prior : Arm → ℝ) (α_nonneg : 0 ≤ α) (α_le_one : α ≤ 1)
+    (β_nonneg : 0 ≤ β) (β_le_one : β ≤ 1) (prior_nonneg : ∀ (i : Arm), 0 ≤ prior i) (prior_sum : ∑ i, prior i = 1) :
+    Bandit Arm
+@[reducible] def Feldman.Strategy : Type → Type :=
+fun Arm => List Bool → Arm
+def Feldman.earlier : {n : ℕ} → (Fin n → Bool) → ℕ → List Bool :=
+fun {n} r t => List.take t (List.ofFn r)
+def Feldman.wins : {n : ℕ} → (Fin n → Bool) → ℕ :=
+fun {n} r => {t | r t = true}.card
+@[reducible] def Feldman.Outcome : Type → ℕ → Type :=
+fun Arm n => Arm × (Fin n → Bool)
+def Feldman.Bandit.winChance : {Arm : Type} → [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → Arm → Arm → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B h i => if i = h then B.α else B.β
+def Feldman.Bandit.resultChance : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → Arm → Arm → Bool → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B h i result => if result = true then B.winChance h i else 1 - B.winChance h i
+def Feldman.Bandit.outcomeChance : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → {n : ℕ} → Strategy Arm → Outcome Arm n → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B {n} σ ω =>
+  B.prior ω.1 * ∏ t, B.resultChance ω.1 (σ (earlier ω.2 ↑t)) (ω.2 t)
+def Feldman.Bandit.chance : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → {n : ℕ} → Strategy Arm → Finset (Outcome Arm n) → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B {n} σ E => ∑ ω ∈ E, B.outcomeChance σ ω
+def Feldman.Bandit.condChance : {Arm : Type} →
+  [inst : Fintype Arm] →
+    [DecidableEq Arm] → Bandit Arm → {n : ℕ} → Strategy Arm → Finset (Outcome Arm n) → Finset (Outcome Arm n) → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B {n} σ E F => B.chance σ (E ∩ F) / B.chance σ F
+def Feldman.atLeast : (Arm : Type) → [Fintype Arm] → (n : ℕ) → ℕ → Finset (Outcome Arm n) :=
+fun Arm [Fintype Arm] n k => {ω | k ≤ wins ω.2}
+def Feldman.seen : {n : ℕ} → (Arm : Type) → [Fintype Arm] → (Fin n → Bool) → ℕ → Finset (Outcome Arm n) :=
+fun {n} Arm [Fintype Arm] r t => {ω | earlier ω.2 t = earlier r t}
+def Feldman.special : {Arm : Type} → [Fintype Arm] → [DecidableEq Arm] → (n : ℕ) → Arm → Finset (Outcome Arm n) :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] n i => {ω | ω.1 = i}
+def Feldman.Bandit.good : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → (n : ℕ) → Arm → Finset (Outcome Arm n) :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B n i => {ω | B.winChance ω.1 i = max B.α B.β}
+def Feldman.Bandit.IsGreedy : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → ℕ → Strategy Arm → Prop :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B n σ =>
+  ∀ (r : Fin n → Bool) (t : Fin n) (i : Arm),
+    B.condChance σ (B.good n i) (seen Arm r ↑t) ≤ B.condChance σ (B.good n (σ (earlier r ↑t))) (seen Arm r ↑t)
+def Feldman.Bandit.expectedWins : {Arm : Type} →
+  [inst : Fintype Arm] → [DecidableEq Arm] → Bandit Arm → Strategy Arm → ℕ → ℝ :=
+fun {Arm} [Fintype Arm] [DecidableEq Arm] B σ n => ∑ ω, B.outcomeChance σ ω * ↑(wins ω.2)
+def Feldman.GreedyIsBest : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n k : ℕ) (σ τ : Strategy Arm),
+  B.IsGreedy n σ → B.chance τ (atLeast Arm n k) ≤ B.chance σ (atLeast Arm n k)
+def Feldman.GreedyExists : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm), ∃ σ, ∀ (n : ℕ), B.IsGreedy n σ
+def Feldman.GreedyBeatsRandom : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n k : ℕ) (σ : Strategy Arm),
+  B.IsGreedy n σ →
+    ∀ (J : Type) [inst_2 : Fintype J] (q : J → ℝ) (τ : J → Strategy Arm),
+      (∀ (j : J), 0 ≤ q j) → ∑ j, q j = 1 → ∑ j, q j * B.chance (τ j) (atLeast Arm n k) ≤ B.chance σ (atLeast Arm n k)
+def Feldman.GreedyBestOnAverage : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n : ℕ) (σ τ : Strategy Arm),
+  B.IsGreedy n σ → B.expectedWins τ n ≤ B.expectedWins σ n
+def Feldman.ChancesAreChances : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n : ℕ) (σ : Strategy Arm),
+  (∀ (ω : Outcome Arm n), 0 ≤ B.outcomeChance σ ω) ∧ B.chance σ Finset.univ = 1
+def Feldman.PosteriorIsBayes : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n : ℕ) (σ : Strategy Arm)
+  (r : Fin n → Bool) (t : ℕ) (h : Arm),
+  have weight := fun h => B.prior h * ∏ s with ↑s < t, B.resultChance h (σ (earlier r ↑s)) (r s);
+  B.condChance σ (special n h) (seen Arm r t) = weight h / ∑ i, weight i
+def Feldman.GreedyIfSpecialIsBetter : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n : ℕ) (σ : Strategy Arm),
+  B.β < B.α →
+    (B.IsGreedy n σ ↔
+      ∀ (r : Fin n → Bool) (t : Fin n) (i : Arm),
+        B.condChance σ (special n i) (seen Arm r ↑t) ≤ B.condChance σ (special n (σ (earlier r ↑t))) (seen Arm r ↑t))
+def Feldman.GreedyIfSpecialIsWorse : Prop :=
+∀ (Arm : Type) [inst : Fintype Arm] [inst_1 : DecidableEq Arm] (B : Bandit Arm) (n : ℕ) (σ : Strategy Arm),
+  B.α < B.β →
+    (B.IsGreedy n σ ↔
+      ∀ (r : Fin n → Bool) (t : Fin n) (i : Arm),
+        B.condChance σ (special n (σ (earlier r ↑t))) (seen Arm r ↑t) ≤ B.condChance σ (special n i) (seen Arm r ↑t))
+greedy_is_best : GreedyIsBest
+greedy_exists : GreedyExists
+greedy_beats_random : GreedyBeatsRandom
+greedy_best_on_average : GreedyBestOnAverage
+chances_are_chances : ChancesAreChances
+posterior_is_bayes : PosteriorIsBayes
+greedy_if_special_is_better : GreedyIfSpecialIsBetter
+greedy_if_special_is_worse : GreedyIfSpecialIsWorse
+@increment : ∀ {Arm : Type} [inst : Fintype Arm] [inst_1 : DecidableEq Arm] {α β : ℝ} [inst_2 : Nonempty Arm],
+  0 ≤ α ∧ α ≤ 1 → 0 ≤ β ∧ β ≤ 1 → ∀ (n : ℕ), Increment α β Arm n
+@val_le_val : ∀ {Arm : Type} [inst : Fintype Arm] [inst_1 : DecidableEq Arm] {α β : ℝ},
+  0 ≤ α ∧ α ≤ 1 →
+    0 ≤ β ∧ β ≤ 1 →
+      ∀ {n : ℕ} {φ : ℕ → ℝ},
+        Monotone φ →
+          ∀ {w : Arm → ℝ} {σ : Strategy Arm},
+            GreedyW α β n w σ → ∀ (τ : Strategy Arm), val α β n φ w τ ≤ val α β n φ w σ
+@Examples.record_append : ∀ {Arm : Type} (ρ : List (Arm × Bool) → Arm) (l : List Bool) (b : Bool),
+  Examples.record ρ (l ++ [b]) = Examples.record ρ l ++ [(Examples.fromRecord ρ l, b)]
+@Examples.switch_greedy : ∀ {p : ℝ} (h0 : 1 / 2 ≤ p) (h1 : p ≤ 7 / 9), (Examples.paper p ⋯ ⋯).IsGreedy 2 Examples.switch
+@Examples.switch_chance : ∀ {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1),
+  (Examples.paper p h0 h1).chance Examples.switch (atLeast (Fin 2) 2 1) = 43 / 50
+@Examples.paper_best : ∀ {p : ℝ} (h0 : 1 / 2 ≤ p) (h1 : p ≤ 7 / 9) (σ : Strategy (Fin 2)),
+  (Examples.paper p ⋯ ⋯).IsGreedy 2 σ → (Examples.paper p ⋯ ⋯).chance σ (atLeast (Fin 2) 2 1) = 43 / 50
+@Examples.stay_chance : ∀ {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1),
+  (Examples.paper p h0 h1).chance Examples.stay (atLeast (Fin 2) 2 1) = 51 / 100 + 9 / 20 * p
+Examples.posterior_after_loss : (Examples.paper (3 / 5) ⋯ ⋯).condChance Examples.switch (special 2 0)
+    (seen (Fin 2) ![false, true] 1) =
+  3 / 10
+@Examples.three_better : ∀ {α β : ℝ} (hα : 0 ≤ α ∧ α ≤ 1) (hβ : 0 ≤ β ∧ β ≤ 1),
+  β < α → ∀ (σ : Strategy (Fin 3)), (Examples.three α β hα hβ).IsGreedy 1 σ ↔ σ [] = 0
+@Examples.three_worse : ∀ {α β : ℝ} (hα : 0 ≤ α ∧ α ≤ 1) (hβ : 0 ≤ β ∧ β ≤ 1),
+  α < β → ∀ (σ : Strategy (Fin 3)), (Examples.three α β hα hβ).IsGreedy 1 σ ↔ σ [] = 2
+Examples.tie : ∀ (σ : Strategy (Fin 2)), (Examples.paper (1 / 2) ⋯ ⋯).IsGreedy 1 σ
+'Feldman.greedy_is_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.greedy_beats_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.greedy_best_on_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.chances_are_chances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.posterior_is_bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.greedy_if_special_is_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.greedy_if_special_is_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.val_le_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.record_append' depends on axioms: [propext, Quot.sound]
+'Feldman.Examples.switch_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.switch_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.paper_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.stay_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.posterior_after_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.three_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.three_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feldman.Examples.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (9 s, peak 154 MB)
+leanchecker: Core ok (9 s, peak 307 MB)
+leanchecker: Model ok (9 s, peak 308 MB)
+leanchecker: Greedy ok (10 s, peak 341 MB)
+leanchecker: Main ok (9 s, peak 150 MB)
+leanchecker: Examples ok (8 s, peak 311 MB)
+leanchecker: Audit ok (8 s, peak 275 MB)
+All good.
