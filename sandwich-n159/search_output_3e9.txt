@@ -1,0 +1,4 @@
+(allowed early exception first n=3)
+(allowed early exception first n=8)
+VIOLATION second n=159 a(n)=12540 a(n+1)=13338 ratio=1.0394840881
+X=3000000000 first: count=1694457 closest(n>=9)=0.996902675 at n=11 a=127 | second: count=2748737 closest=1.039484088 at n=159 b=12540

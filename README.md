@@ -1,1 +1,22 @@
 # math
+
+Counterexamples and proofs for published conjectures. By Elijah Croft, found with computational help from Claude (Anthropic).
+
+Nothing here has been peer reviewed. "No earlier report found" describes a search, not a guarantee of being first.
+Every folder has a program or a proof you can check yourself.
+
+| Result | Status | How it was checked |
+|---|---|---|
+| [sandwich-n159](sandwich-n159): Sun's conjecture on sandwiches of the second kind (OEIS A210479 comment) fails at n = 159 | No earlier report found | Exact arithmetic, two separate programs |
+| [sun-conjecture-4-30-iii](sun-conjecture-4-30-iii): Sun's Conjecture 4.30(iii) (arXiv:1211.1588) fails at m = 1, n = 2 | No earlier report found; a small edge case | Exact arithmetic |
+| [simplex-no-solution](simplex-no-solution): the "at least one exists" half of a conjecture on simplices (Integers 24 (2024), #A60, Conjecture 1) is false | No earlier report found for this half. The "at most one" half was disproved earlier by others | Written proof, steps tested by computer; Lean proof in progress |
+| [laplacian-energy](laplacian-energy): LE(G) >= 2(n - alpha(G)) (arXiv:2611.03879v2, Table 1, row 40) is false | **Disproof not new.** The 24-vertex example may be the smallest known | Exact arithmetic, Lean 4 |
+
+## Found independently, but published first by others
+
+| Result | Earlier source |
+|---|---|
+| A counterexample at 778,368 (OEIS A237597) | [ryan-opatka/settled-conjectures](https://github.com/ryan-opatka/settled-conjectures), 22 November 2026 |
+| A counterexample at 1,471 (OEIS A237598). It also fails at 105,386 | [ryan-opatka/settled-conjectures](https://github.com/ryan-opatka/settled-conjectures), 22 November 2026 |
+| The 48-vertex graph for LE(G) >= 2(n - alpha(G)) | [alvinhhh/solved-conjectures](https://github.com/alvinhhh/solved-conjectures), 11 December 2026 |
+| Two simplices with the same data (the "at most one" half) | [trureturing issue 7333](https://github.com/the-omega-institute/trureturing/issues/7333#issuecomment-5733245266), 18 September 2026; [foraevum/solved-conjectures](https://github.com/foraevum/solved-conjectures), December 2026 |

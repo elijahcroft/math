@@ -1,0 +1,10 @@
+name = "laplacian-energy"
+defaultTargets = ["LaplacianEnergy"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "LaplacianEnergy"
