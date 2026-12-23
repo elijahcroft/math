@@ -34,7 +34,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gene noise in networks with cycles, Wang, He 2023, Conj. 2 | Already settled by others (arXiv:2512.20887, arXiv:2605.15401) |
 | Two sign changes in a cost of incentives, Duong, Durbac, Han 2023 | Survived exact tests: up to 40 players, and eight sizes up to 200 |
 | Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Proved by others (alvinhhh/solved-conjectures, 11 December 2026); we had three cases: [vote-splitting](vote-splitting) |
-| Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false: [bold-play](bold-play) |
+| Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false, and settled completely: one number decides when bold play is optimal, [bold-play](bold-play) |
 | Feldman bandit, Nouiehed, Ross 2018 | True for any number of machines: [feldman-bandit](feldman-bandit) |
 | Choosing the k-th best candidate, Lin, Hsiau, Yao 2019, Remark 3.1 (three inequalities are strict) | The first two are not always strict (p(1,2) = p(1,3) = 1/2); the third is, by a short proof of one agent, not checked |
 | Stopping a random walk near its top, Allaart 2010, Conj. 2.1 | Settled by Islas, arXiv:2610.26670 (October 2026) |
