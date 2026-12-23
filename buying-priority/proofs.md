@@ -1,0 +1,23 @@
+# Buying priority in a queue: proofs
+
+Marks: [P] proved here, [X] computed exactly, [N] seen in floating point only, [S] taken from a source.
+
+## 3. Haviv and Ravner, Conjecture 5.6
+**Source.** M. Haviv, L. Ravner, Strategic bidding in an accumulating priority queue: equilibrium analysis, arXiv:1510.03575 (Annals of OR 244 (2016) 505-523; print not opened), p. 15: the equilibrium of Theorem 5.2 is unique. Authors report numerical support and no proof.
+**Model.** M/G/1, classes with loads r_i, waiting costs C_1<...<C_N, everybody buys a rate b at price b, priority = b x time waited, minimise C_i W(b)+b. Any equilibrium is pure, ordered b_1<...<b_N, given by C_i W'(b_i)=-1 [S, their Lemma 2.2 and Theorem 5.2].
+**Proof.** alpha=1-sum r_i, L(t)=1-sum_{b_k>t} r_k(1-t/b_k).
+1. *Closed form:* W(a) = (W0/a) int_0^a dt/L(t)^2. From the paper's (2), y=aW(a) satisfies (yL)''=yL'' in the sense of measures, so (y'L^2)'=0; the constant is W0 from W(0)=W0/alpha^2.
+2. L is concave, piecewise linear, L(0)=alpha, L(b_N)=1, slope s_i=sum_{k>=i} r_k/b_k on (b_{i-1},b_i). Put M(t)=-W'(t)/W0=t^{-2} int_0^t 2u L'(u)/L(u)^3 du. L' is non-increasing and L increasing, so the integral exceeds t^2 L'(t)/L(t)^3, hence M is strictly decreasing. Equilibrium: M(b_i)=m_i:=1/(C_i W0), m_1>...>m_N.
+3. Use l=L(t) in (alpha,1] as variable, T(l) its inverse, h=T/T'=t L'(t). Inside a segment h'(l)=1 and at l_i=L(b_i) it drops by r_i, so h(l)=l-alpha-(sum of r_i already passed). It is >0 before l=1. Also (log T)'=1/h and M'=2/(T l^3)-2M/h.
+4. Let two equilibria have first slopes s>s~ (equal first slopes give the same solution, step by step). At l->alpha: M->s/alpha^3, so M>M~ there, and log T-log T~ -> log(s~/s)<0. Suppose l* is the first point with M=M~. Before l*, a class passed in the first solution has M~<M<=m_i, so it is passed in the second: h>=h~. Hence T<T~ up to l*, and (M-M~)' >= -(2/h)(M-M~)+(positive), so M-M~>0 at l* as well (h is bounded away from 0 there). Contradiction. So M>M~ on (alpha,1].
+5. The last class sits at l=1 in both: M(1)=m_N=M~(1). Contradiction with 4. So the equilibrium is unique. QED (existence: their Lemma 3.2.)
+**Checks.** Closed form, identity for h, L(b_N)=1: 3000 random systems, exact [X] (`programs/hr2.py`). Order claim of step 4: 17667 pairs of slopes, 0 violations [N] (`programs/hr3.py`). Jacobian sign: 2.2 million random points, N=2..12, never negative [N] (`programs/hr1.py`). Second program without the closed form: 150 games x 6 starts, same end point to 7e-11 [N] (`programs/second_hr.js`).
+**By-product.** The equilibrium can be found by a search over one number, the first slope. A route that does not work: the game is not "stable/contractive"; the monotonicity integral has the wrong sign.
+
+## 4. Wu, Bui, Johari
+**Source.** arXiv:1109.6166 (IEEE JSAC 30 (2012) 2200-2209, print not opened), section II.C: existence is guaranteed for alpha>=1, open for alpha<1, where best responses converged in their runs.
+**Model.** Discriminatory processor sharing, exponential service (rate 1), each job buys weight t>0 at price P t^alpha, cost c x mean time + price; equilibrium with one weight per class.
+**One class [P].** rho = load. An equilibrium exists **iff alpha >= (1-rho)/(2-rho)**. Proof: others at weight 1 (scaling), V(t)=[t(1-rho)+1]/((1-rho)(1-rho+t)), -V'(t)=rho(2-rho)/((1-rho)(1-rho+t)^2). First-order condition at 1: alpha P=rho/((1-rho)(2-rho)), the only candidate. The job's cost has derivative with the sign of alpha P t^{alpha-1}(1-rho+t)^2-const, and t^{alpha-1}(1-rho+t)^2 falls then rises, so apart from t=1 only t->0 competes; V(0+)-V(1)=rho/(1-rho)^2 >= P is the stated inequality, and under it t=1 is the local minimum. Example: rho=1/2, alpha=1/4 has no equilibrium. Criterion against direct minimisation: 0 disagreements in 4000 [N] (`programs/wbj3.py`).
+**Two classes, alpha=1/2 [X].** Loads 3/10 and 3/100, cost rates 2 and 1: no equilibrium. The first-order conditions have exactly one solution, b2/b1=0.0275330 (Sturm count, polynomial of degree 9), and there a class 2 job gains 0.034169 (per unit cost rate) by a weight near 0. `programs/wbj_exact.py`; second program `programs/wbj_second.js`: interval arithmetic in BigInt over all ratios, plus a truncated Markov chain giving -0.0341691.
+**Two classes, other alpha [N].** Gaps without equilibrium seen for alpha=0.55, 0.6, 0.7, 0.8 at light load (`programs/wbj2.py`), and in the light-traffic limit game for 0.9 and 0.95 (`programs/wbj3.py`). That there is an example for EVERY alpha<1 is supported by the limit argument only; the error bound is missing.
+**Not contradicted:** for many parameters an equilibrium does exist for alpha<1, which fits their runs.

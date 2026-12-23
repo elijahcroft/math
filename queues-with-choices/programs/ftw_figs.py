@@ -1,4 +1,4 @@
-# recheck of the figures quoted in SCOUT.md section 4, by an own tagged-customer computation with exact fractions
+# recheck of the figures quoted in proofs.md, by an own tagged-customer computation with exact fractions
 from fractions import Fraction as F
 def solve(A):
     n=len(A)

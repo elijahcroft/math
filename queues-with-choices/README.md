@@ -11,6 +11,8 @@ All four come from the closing remarks of papers on queues in which somebody has
 
 A side remark in proofs.md, Section 5: a sentence in Hassin and Wang (2025) about equally efficient services is false as worded, but only slightly and only under one reading of the model.
 
+A later addition, [reneging.md](reneging.md) (one agent, not yet checked): in the same feedback queue, the right to leave the queue makes customers worse off, proved for one form of the payoff and in part for another.
+
 **How much it matters.** Questions 2 and 3 confirm what the authors expected. In questions 1 and 4 the conjecture falls, but the money at stake is very small, so the practical advice of both papers stays good.
 
 **Checks.** `check_servers.py`, `check_two_customers.py` and `check_feedback.py` are a second reader's own exact programs. They give the same fractions for questions 1 and 4 and no violation in 3,231 random cases for question 3. `check_three_servers.py` repeats the proof for three servers. A third model, Claude Fable, went through the proofs for questions 1 and 3 as a hostile referee, with its own programs: no error, a few small gaps closed. The finder's programs are in `programs`.

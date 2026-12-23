@@ -43,6 +43,12 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Two groups of sites, Voorhees, Bergerud 2015 | Condition (6.7) decides for every fitness; for r > 1 this follows from T. Correia (16 December 2026): [small remark 11](small-remarks/two-groups.md) |
 | Hopf points of a delay model, Perera and co-authors 2026, Conj. 1 | Counterexample under one reading, unchecked: [small remark 12](small-remarks/hopf-points.md) |
 | Accessible medians of permutations, Jamshidpey, Jamshidpey, Sankoff 2014, Conj. 1 | Open; true for up to 8 genes by computer: [notes](small-remarks/open-attempts.md) |
+| Tolls and queue limits, Simonovits 1976, Conj. I | True: [queue-limits](queue-limits) |
+| Best queue limit and arrival rate, Simonovits 1976, Conj. II | False: [queue-limits](queue-limits) |
+| Accumulating priority, Haviv, Ravner 2016, Conj. 5.6 | True: [buying-priority](buying-priority) |
+| Weights at price t^a, a < 1, Wu, Bui, Johari 2012 | No equilibrium for some loads: [buying-priority](buying-priority) |
+| Reneging in a feedback queue, Taylor, Wang 2025 | In part: [queues-with-choices](queues-with-choices/reneging.md) |
+| First come first served against random order, Hassin 2009 | Open; no failure at 14 loads (numbers only) |
 | Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
 | Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
 | Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |
