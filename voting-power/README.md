@@ -1,14 +1,24 @@
-# Voting power can stray far from voting weight, even when nobody is big
+# How far can voting power be from voting weight? The exact order
 
 **Setting.** Each voter has a weight; the weights add up to 1. A group wins if its total weight reaches the quota q. The *Shapley-Shubik index* is the usual measure of power: let the voters join in random order; your power is the chance that you are the one who turns a losing group into a winning one.
-People often assume that power is close to weight when no voter is large. How close?
+People often assume that power is close to weight when no voter is large. How close? Let D be the largest weight, p = min(q, 1-q), and E the total difference between power and weight, added over all voters.
 
-**Conjecture** (S. Kurz, "A note on limit results for the Penrose-Banzhaf index", arXiv:1808.03197, Conjecture 2; also in "Approximating power by weights", arXiv:1802.00497). Let D be the largest weight. The total difference between power and weight, added over all voters, is at most 5 D / min(q, 1-q).
-The second paper calls it "an important open problem" whether there is any bound of the form c D / min(q, 1-q).
+**Known.** A. Neyman (1982): E tends to 0 when D does and q stays away from 0 and 1. S. Kurz conjectured in 2018 that E is at most a constant times D/p (arXiv:1808.03197, Conjecture 2).
+**Kurz himself refuted this** in the third version of "Bounds for the diameter of the weight polytope" (arXiv:1808.03165v3, 7 December 2026, Lemma 5.6 and Corollary 5.7). He writes there: "Determining the true order of the approximation error of the Shapley-Shubik index is an interesting open problem."
 
-**Theorem.** There is no such bound, for any constant c. The total difference can be of order sqrt(D), much larger than D.
+**Theorem.** The true order is the square root of D/p.
+1. There is a constant C with E <= C sqrt(D/p) for every voting game with weights.
+2. There is a constant c > 0 such that for every quota q and every D <= p some game with largest weight at most D has E >= c sqrt(D/p).
 
-## The example
+So with no voter above 1% and a quota near one half, the total difference can be of the order of 10%, but not of a larger order. The [proof](proof.md) is about two pages. The constants are not computed; at q = 1/2 the constant C is at least 1.59.
+
+## Why a square root, in words
+Let the voters arrive one after another and watch the total weight climb towards the quota. When all large voters have the same weight, the total climbs in big steps. Just before the quota it can hang one small gap short, and then the small voters decide.
+How likely is it to hang exactly there? Among about 1/D large voters the number that has arrived fluctuates by about sqrt(1/D), so one particular number has a chance of about sqrt(D). That much power goes to small voters with almost no weight: this is the lower bound.
+The upper bound says that nothing worse can happen. The proof sorts the voters by size into levels, each twice as many as the one before. On each level the total cannot stay long in any short stretch, because the next larger arrival throws it out. That limits the error on each level, and the errors of the levels add up like a geometric series.
+
+## An example
+Found before we knew of Kurz's Corollary 5.7, which uses the same idea; it is **not new**.
 Take a number s >= 1. There are 2s+1 large voters with weight L = 4s-2 and 2s-1 small voters with weight 1, and the quota is sL + s.
 
 With s = 50: 101 voters with weight 198, 99 voters with weight 1, quota 9950 of 20097 (49.5%). The 99 small voters have 0.5% of the votes and 5.6% of the power. The total difference is 0.10146, and the conjecture allows only 0.09950.
@@ -33,7 +43,7 @@ Conjecture 6 of arXiv:1405.0823 claims that the nucleolus (another way to share 
 **This is not new.** A. Doi, [The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games](https://atsuhitodoi.github.io/paper2.pdf) (December 2026), already shows that the factor 1 fails and that 2 is best possible, and credits an earlier preprint by Z. He (13 December 2026).
 
 ## Status
-- **Newness:** no earlier answer found by 23 December 2026. The newest arXiv version of the paper (v2, 24 July 2026) still states Conjecture 2, and arXiv:1802.00497v3 still lists the question as open. Kurz's other conjectures are being worked on by others right now (see above), so this may change quickly.
-  *Not read:* the journal version (Theory and Decision 88 (2020)), most citing papers, and A. Neyman, "Renewal theory for sampling without replacement" (Ann. Probab. 10 (1982)). Neyman proves that the difference tends to 0 as the largest weight does; this result does not contradict it, but his paper could contain a similar example.
-- **Checked:** `python check.py` computes the power from its definition in exact fractions and compares it with a count over all orders on small games.
-- Example found by an AI agent (Claude Fable); proof for all s by a second model (Claude Opus). Not peer reviewed.
+- **Newness of the theorem:** no earlier answer found by 23 December 2026 in a first search (web, arXiv listings). The question was called open two weeks ago. A second check is running. *Not read:* A. Neyman, "Renewal theory for sampling without replacement" (Ann. Probab. 10 (1982)), whose methods may contain a rate.
+- **Newness of the counterexample to the linear bound:** not new, see above. Our earlier note here called it new; that was wrong.
+- **Proof of the theorem** by an AI agent (Claude Opus), followed line by line by a second Claude Opus, which found no gap in parts 1 and 2. The two extra theorems in the proof file (conditions under which the smaller order D comes back) have not had a second reading. Not peer reviewed, no Lean proof.
+- **Programs:** `python check.py` computes the power from its definition in exact fractions for the example. The folder [numerics](numerics) holds the first agent's tests of the lemmas (floating point).

@@ -18,6 +18,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | **Proved:** [patch-populations](patch-populations) |
 | Household epidemics, R_0 >= R_2, arXiv:1410.4469, Remark 1 | **Proved:** [household-epidemics](household-epidemics) |
 | Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | **Proved:** [herd-immunity](herd-immunity) |
+| Household epidemics, contacts moved into the household (Critcher's thesis, 2025, Conj. 6.2) | **Proved:** [shifted-contacts](herd-immunity/shifted-contacts) |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
 | Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | **False:** [neural-circuits](neural-circuits) |
 | Compartment models, arXiv:2412.05283v3, Conjecture 4.6 | False in a boundary case: [compartment-models](compartment-models). **Found first by others** (October 2026) |
@@ -34,7 +35,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Tensegrity stability (Volokh 2003): one strut per node and tight cables always give a stable structure | False by a flat six-node example found by an AI agent, checked by hand. Probably known in substance to engineers (Zhang, Guest, Ohsaki 2009, not read in full), so not listed as a result |
 | Barbell graphs have the largest Kemeny constant (arXiv:2108.01061) | Open. No better graph found by local search up to 26 vertices |
 | Density gap for disks on a triangular torus (Connelly, Dickinson, arXiv:1201.5965) | Open. Held in a light numerical test |
-| Voting power against voting weight, arXiv:1808.03197 Conjecture 2 | **False:** [voting-power](voting-power). (Conjecture 6 of arXiv:1405.0823 was refuted by others first) |
+| Voting power against voting weight, arXiv:1808.03197 Conjecture 2 | False, but Kurz showed it first (7 December 2026). **The exact order sqrt(D/min(q,1-q)) is proved here:** [voting-power](voting-power). (Conjecture 6 of arXiv:1405.0823 was refuted by others first) |
 | Best and worst format of a knockout tournament for the strongest player (arXiv:1612.04448) | Open. Held in about 4,100 floating point cases with 4 to 12 players |
 | Alternating picks are best for convex scoring (arXiv:1304.5892) | Open. Held for up to 11 items |
 | Best responses in routing games (Brun, Prabhu, Seregina 2013) | Open. The matrices alone do not force convergence (12 players, 3 links), but no real game showing this was found |
