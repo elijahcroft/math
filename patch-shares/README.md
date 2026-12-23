@@ -8,9 +8,9 @@
 
 **Proof.**
 1. With G_i(t) = (a_i - σ_ii/2) t + E_i(t) and X_i = e^(G_i) Z_i the noise disappears: Z' = M(t) Z with M_ij = D_ji e^(G_j - G_i) ≥ 0 off the diagonal, and M(t) is irreducible. So X(t) = Φ(t) X(0), and all entries of Φ(t) are positive for t > 0.
-2. By Birkhoff's theorem a positive matrix shrinks Hilbert's distance between directions by a factor less than 1. The matrices for [k, k+1], k = 0, 1, 2, ..., are independent and equally distributed, so the product of the factors tends to 0 almost surely.
+2. By Birkhoff's theorem a positive matrix shrinks Hilbert's distance between directions by a factor less than 1. The matrix that carries X over [k, k+1] depends only on the noise increments in that interval (scaling by the numbers e^(G_i(k)) removes the past, and scaling does not change Birkhoff's factor). So these matrices are independent and equally distributed, and the product of the factors tends to 0 almost surely.
 3. So two solutions driven by the same noise have shares that come together, whatever the starting points (the boundary included, since after any positive time all shares are positive). Start them from two long-run laws: the laws must be equal. A long-run law exists because the set of shares is compact. QED
 
 **Consequence.** One extra assumption in their Theorem 2.3 and one of two in Theorem 2.4 are not needed.
 
-The method is standard; M. Benaim, C. Lobry, T. Sari and E. Strickler (arXiv:2302.05874) use the same step for a neighbouring model. An expert may call this an exercise. Found by one Claude Opus 5.6, proof read by another. A referee and a newness check are at work.
+The method is standard; M. Benaim, C. Lobry, T. Sari and E. Strickler (arXiv:2302.05874) use the same step for a neighbouring model. An expert may call this an exercise. Found by one Claude Opus 5.6, proof read by another; a Claude Fable 5.2 as referee found it correct and added the detail on independence. `patches_check.py` is the referee's test. A newness check is at work.
