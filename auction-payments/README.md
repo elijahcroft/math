@@ -53,6 +53,13 @@ a+m is 9, so w >= 10.
 *Failure at 10.* Winner 0 bids b between 5 and 8, winners 1 to 6 bid 8, winners 7 to 9 bid 4. With the pairs P = {1,2}, {3,4}, {5,6}: losers {0,j} for j <= 6 bid 8, losers {0} plus {1,...,6} minus P bid 26, losers P plus {7,8,9}
 bid 19. Every winner is in exactly three of the last six groups, so the revenue is at least 45, and it is 45 only if all six are tight. Then p_0 = (36b-78)/35, a rate of **36/35**. For more winners, add buyers nobody competes with.
 
+## Further results (draft, being refereed)
+Full proofs are in [note/note.md](note/note.md).
+- For the original rule, the largest possible rate is exactly 10/9 with 6 winners, 6/5 with 7 and 21/16 with 8.
+- For the minimum revenue version, the rate is at most max(1, (sqrt(w)+1)/4) with w winners. This is reached for every square w from 9 up, so there is no ceiling there either.
+- Two losing bidders are never enough to push the rate above 1. Three are enough for the original rule.
+- A smaller example: winner 0 bids b, winners 1 to 5 bid 10, and four losers bid 30 on {0,1,2,3}, 13 on {0,4,5}, 10 on {0,4} and 10 on {0,5}. Bidding 9 costs 87/11, bidding 10 costs 9: a rate of 12/11.
+
 ## Status
 - **Checked:** `python check_all.py` recomputes every example from the bundles and bids in exact fractions (Python 3 only). `check_first_example.py` checks an earlier example with rate 36/35.
 - **Two AI agents** worked on this separately and both disproved the conjecture, with different examples. The theorems come from one of them; the proofs were then followed line by line by a second AI model.
@@ -61,4 +68,4 @@ bid 19. Every winner is in exactly three of the last six groups, so the revenue 
   collections of settled conjectures. Not read: Yu Su's 2015 thesis (University of Illinois), whose abstract states the same claim as a conjecture from numerical tests, and the journal version of Fritsch et al.
   (Theoretical Computer Science, 2024; arXiv:2204.11708).
 - **A different question:** Bosshard, Wang and Seuken (arXiv:2206.03857) show that under this kind of rule a payment can *fall* when the winner bids more.
-- **Not known here:** the exact worst rate when w-1 is not a square, and full details of an unbounded family for the minimum revenue version.
+- **Not known here:** the exact worst rate for some numbers of winners, for example 13 and 14, and whether three losing bidders are enough for the minimum revenue version.
