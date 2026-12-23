@@ -36,6 +36,11 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Proved by others (alvinhhh/solved-conjectures, 11 December 2026); we had three cases: [vote-splitting](vote-splitting) |
 | Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false, and settled completely: one number decides when bold play is optimal, proved in Lean, [bold-play](bold-play) |
 | Shepp's urn with a forced stop at fortune 0, Chen, Grigorescu, Kang 2014, Remark 2 and Section 4 | Critical fortune is unbounded (conjecture false); k₂ = m true: [shepps-urn](shepps-urn) |
+| Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
+| Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
+| Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |
+| Showcase Showdown, Bayón and co-authors 2025, Remark 6 | Notes only, two papers of Z. He not read: [small-remarks](small-remarks), item 10 |
+| Normalized spacings, Kochar, Korwar 1996 | Tested only, no failure; a paper of S. Schubr (20 December 2026) treats it |
 | Equal servers, Hassin, Shaki, Yovel 2015, conj. 3.5 and 3.6 | False for 4 or more servers: [queues-with-choices](queues-with-choices) |
 | Channel selection, Wang, Nazarathy, Taimre 2022, two conjectures | True: [queues-with-choices](queues-with-choices) |
 | Service differentiation, Benelli, Hassin 2019, conj. 8 and 16 | True: [queues-with-choices](queues-with-choices) |
