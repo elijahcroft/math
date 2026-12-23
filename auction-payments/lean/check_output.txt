@@ -1,13 +1,21 @@
-checking Defs
-checking General
-checking Example
-checking Main
-checking Bound
-checking Sanity
+lean: Defs (6 s, peak 1,103 MB)
+lean: General (9 s, peak 1,143 MB)
+lean: Example (14 s, peak 1,209 MB)
+lean: Main (6 s, peak 1,112 MB)
+lean: Bound (8 s, peak 1,151 MB)
+lean: Sanity (7 s, peak 1,141 MB)
 CoreAuction\Sanity.lean:45:4: warning: Unused tactic linter: `all_goals` can be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-checking Audit
+lean: Certificate (6 s, peak 1,095 MB)
+lean: MinRevenue (10 s, peak 1,157 MB)
+lean: Padding (7 s, peak 1,135 MB)
+lean: SixWinners (23 s, peak 1,932 MB)
+lean: Threshold (6 s, peak 1,086 MB)
+lean: TenWinners (16 s, peak 1,260 MB)
+lean: MinRevThreshold (6 s, peak 1,096 MB)
+lean: SanityThreshold (6 s, peak 1,094 MB)
+lean: Audit (6 s, peak 1,068 MB)
 def CoreAuction.PaymentRisesNoFasterThanBid : Prop :=
 ∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
   (b : N → ℝ) (W : Finset N) (j : ↥W) (x : ℝ),
@@ -80,15 +88,129 @@ Toy.paper_payment : payment Toy.S (Toy.bids 8) Toy.W Toy.w0 = 5 ∧ payment Toy.
 'CoreAuction.Toy.paper_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreAuction.wrong_number_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreAuction.bound_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
-checking that a wrong number is rejected (Lean must report an error here)
+lean: AuditThreshold (7 s, peak 1,050 MB)
+def CoreAuction.IncrementHolds : ℕ → Prop :=
+fun w =>
+  ∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+    (b : N → ℝ) (W : Finset N) (j : ↥W) (x : ℝ),
+    W.card = w →
+      (∀ (i : N), 0 ≤ b i) →
+        b ↑j < x →
+          Efficient S b W →
+            Efficient S (Function.update b (↑j) x) W →
+              payment S (Function.update b (↑j) x) W j - payment S b W j ≤ x - b ↑j
+def CoreAuction.DerivativeHolds : ℕ → Prop :=
+fun w =>
+  ∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+    (b : N → ℝ) (W : Finset N) (j : ↥W) (m : ℝ),
+    W.card = w →
+      (∀ (i : N), 0 ≤ b i) →
+        Efficient S b W →
+          HasDerivWithinAt (fun x => payment S (Function.update b (↑j) x) W j) m (Set.Ici (b ↑j)) (b ↑j) → m ≤ 1
+increment_holds_iff : ∀ (w : ℕ), IncrementHolds w ↔ w ≤ 5
+'CoreAuction.increment_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+derivative_holds_iff : ∀ (w : ℕ), DerivativeHolds w ↔ w ≤ 5
+'CoreAuction.derivative_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+conjecture_iff_forall : PaymentRisesNoFasterThanBid ↔ ∀ (w : ℕ), IncrementHolds w
+'CoreAuction.conjecture_iff_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+derivative_conjecture_iff_forall : MarginalIncentiveAtMostOne ↔ ∀ (w : ℕ), DerivativeHolds w
+'CoreAuction.derivative_conjecture_iff_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+counterexample_every_w : ∀ (w : ℕ),
+  6 ≤ w →
+    ∃ M N x x x_1 x_2 S b W j,
+      W.card = w ∧
+        (∀ (i : N), (S i).Nonempty) ∧
+          b ↑j = 9 ∧
+            ∀ (t : ℝ),
+              9 ≤ t →
+                t ≤ 10 →
+                  (∀ (i : N), 0 < Function.update b (↑j) t i) ∧
+                    (∀ (T : Finset N), Efficient S (Function.update b (↑j) t) T ↔ T = W) ∧
+                      payment S (Function.update b (↑j) t) W j = (12 * t - 21) / 11
+'CoreAuction.counterexample_every_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+@payment_pad : ∀ {M N K : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  [inst_3 : Fintype K] [inst_4 : DecidableEq K] {S : N → Finset M} {b : N → ℝ} {W : Finset N} {c : K → ℝ},
+  Efficient S b W → (∀ (k : K), 0 ≤ c k) → ∀ (j : ↥W), payment (padS S) (padB b c) (padW W) (padOld j) = payment S b W j
+'CoreAuction.payment_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CoreAuction.IsMinRevenue : {M N : Type} →
+  [DecidableEq N] → (N → Finset M) → (N → ℝ) → (W : Finset N) → (↥W → ℝ) → Prop :=
+fun {M N} [DecidableEq N] S b W p => InCore S b W p ∧ ∀ (q : ↥W → ℝ), InCore S b W q → ∑ j, p j ≤ ∑ j, q j
+def CoreAuction.IsClosestMinRevenue : {M N : Type} →
+  [DecidableEq N] → (N → Finset M) → (N → ℝ) → (W : Finset N) → (↥W → ℝ) → (↥W → ℝ) → Prop :=
+fun {M N} [DecidableEq N] S b W r p =>
+  IsMinRevenue S b W p ∧ ∀ (q : ↥W → ℝ), IsMinRevenue S b W q → ∑ j, (p j - r j) ^ 2 ≤ ∑ j, (q j - r j) ^ 2
+def CoreAuction.MinRevIncrementHolds : ℕ → Prop :=
+fun w =>
+  ∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+    (b : N → ℝ) (W : Finset N) (j : ↥W) (x : ℝ),
+    W.card = w →
+      (∀ (i : N), 0 ≤ b i) →
+        b ↑j < x →
+          Efficient S b W →
+            Efficient S (Function.update b (↑j) x) W →
+              minRevPayment S (Function.update b (↑j) x) W j - minRevPayment S b W j ≤ x - b ↑j
+def CoreAuction.MinRevDerivativeHolds : ℕ → Prop :=
+fun w =>
+  ∀ (M N : Type) [Fintype M] [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (S : N → Finset M)
+    (b : N → ℝ) (W : Finset N) (j : ↥W) (m : ℝ),
+    W.card = w →
+      (∀ (i : N), 0 ≤ b i) →
+        Efficient S b W →
+          HasDerivWithinAt (fun x => minRevPayment S (Function.update b (↑j) x) W j) m (Set.Ici (b ↑j)) (b ↑j) → m ≤ 1
+@minRevPayment_spec : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N},
+  Efficient S b W → IsClosestMinRevenue S b W (vickrey S b W) (minRevPayment S b W)
+'CoreAuction.minRevPayment_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@minRevPayment_unique : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N} {p : ↥W → ℝ},
+  IsClosestMinRevenue S b W (vickrey S b W) p → minRevPayment S b W = p
+'CoreAuction.minRevPayment_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@minRevPayment_rise_le : ∀ {M N : Type} [inst : DecidableEq M] [inst_1 : Fintype N] [inst_2 : DecidableEq N]
+  {S : N → Finset M} {b : N → ℝ} {W : Finset N},
+  Efficient S b W →
+    ∀ (j : ↥W) {x : ℝ},
+      b ↑j ≤ x →
+        minRevPayment S (Function.update b (↑j) x) W j - minRevPayment S b W j ≤ max 1 ((√↑W.card + 1) / 4) * (x - b ↑j)
+'CoreAuction.minRevPayment_rise_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+minRev_increment_holds_iff : ∀ (w : ℕ), MinRevIncrementHolds w ↔ w ≤ 9
+'CoreAuction.minRev_increment_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+minRev_derivative_holds_iff : ∀ (w : ℕ), MinRevDerivativeHolds w ↔ w ≤ 9
+'CoreAuction.minRev_derivative_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+minRev_counterexample_every_w : ∀ (w : ℕ),
+  10 ≤ w →
+    ∃ M N x x x_1 x_2 S b W j,
+      W.card = w ∧
+        (∀ (i : N), (S i).Nonempty) ∧
+          b ↑j = 3 ∧
+            ∀ (t : ℝ),
+              3 ≤ t →
+                t ≤ 4 →
+                  (∀ (i : N), 0 < Function.update b (↑j) t i) ∧
+                    (∀ (T : Finset N), Efficient S (Function.update b (↑j) t) T ↔ T = W) ∧
+                      minRevPayment S (Function.update b (↑j) t) W j = (36 * t - 32) / 35
+'CoreAuction.minRev_counterexample_every_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.Toy.paper_minRevPayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.Six.core_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.wrong_numbers_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreAuction.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking that wrong numbers are rejected (Lean must report an error in these files)
+WrongNumber rejected, as it should be:
 CoreAuction\WrongNumber.lean:8:50: error: unsolved goals
-⊢ False
-rejected, as it should be
-second check with leanchecker, one module at a time to keep memory low
-leanchecker: Defs ok
-leanchecker: General ok
-leanchecker: Example ok
-leanchecker: Main ok
-leanchecker: Bound ok
-leanchecker: Sanity ok
+WrongThreshold rejected, as it should be:
+CoreAuction\WrongThreshold.lean:10:47: error: omega could not prove the goal:
+second check with leanchecker, one module at a time
+leanchecker: Defs ok (25 s, peak 538 MB)
+leanchecker: General ok (41 s, peak 541 MB)
+leanchecker: Example ok (44 s, peak 610 MB)
+leanchecker: Main ok (43 s, peak 560 MB)
+leanchecker: Bound ok (23 s, peak 556 MB)
+leanchecker: Sanity ok (21 s, peak 560 MB)
+leanchecker: Certificate ok (16 s, peak 545 MB)
+leanchecker: MinRevenue ok (16 s, peak 556 MB)
+leanchecker: Padding ok (15 s, peak 545 MB)
+leanchecker: SixWinners ok (26 s, peak 1,341 MB)
+leanchecker: Threshold ok (13 s, peak 539 MB)
+leanchecker: TenWinners ok (17 s, peak 574 MB)
+leanchecker: MinRevThreshold ok (18 s, peak 519 MB)
+leanchecker: SanityThreshold ok (20 s, peak 549 MB)
 All good.

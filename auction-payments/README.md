@@ -64,7 +64,7 @@ Full proofs are in [note/note.md](note/note.md), refereed by a second AI model.
 - **Checked:** `python check_all.py` recomputes every example from the bundles and bids in exact fractions (Python 3 only). `check_first_example.py` checks an earlier example with rate 36/35.
 - **Two AI agents** worked on this separately and both disproved the conjecture, with different examples. The theorems come from one of them; the proofs were then followed line by line by a second AI model.
   Not peer reviewed.
-- **Lean 4:** the folder [lean](lean) has a complete proof of the example above, so that the conjecture is false, and of Theorem 1, so that it is true with at most 5 winners. It uses only Lean's three standard axioms.
+- **Lean 4:** the folder [lean](lean) proves the exact threshold: the conjecture holds for auctions with w winners if and only if w <= 5, and the minimum revenue version if and only if w <= 9. It uses only Lean's three standard axioms. The whole check was rerun from a clean copy. The exact worst rates and the number of losing bidders needed are proved only on paper.
   The whole check was run twice, the second time by a second AI model. Theorem 2 beyond the example with 7 winners, and Theorem 3, are written proofs only.
 - **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the paper itself, the two works listed as citing it, related papers on core-selecting rules, and the front pages of several public
   collections of settled conjectures. Not read: Yu Su's 2015 thesis (University of Illinois), whose abstract states the same claim as a conjecture from numerical tests, and the journal version of Fritsch et al.
