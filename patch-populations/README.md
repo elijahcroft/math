@@ -27,7 +27,6 @@ Equality needs y_i = y_j whenever F_ij > 0, so all y_i equal one number c. Then 
 plus terms of order e^2. If one bracket is not 0, some choice of h makes this negative, and then X(beta) is below the total capacity for small beta > 0. QED
 
 ## Status
-- **Newness:** no proof or disproof found by 23 December 2026 (arXiv, HAL including the first author's thesis and later papers, titles of 158 citing works, web). The published version (Rev. Integr. 40, 2022) still states it as a conjecture. Not read: an anonymous 2026 manuscript on Zenodo
-  about the same paper; its abstract is about a different question.
+- **Newness:** no proof or disproof found by 23 December 2026 (arXiv, HAL including the first author's thesis and later papers, titles of 158 citing works, web). The published version (Rev. Integr. 40, 2022) still states it as a conjecture. An anonymous 2026 manuscript on Zenodo about the same paper (10.5281/zenodo.23838087) treats another question, judging by its abstract: how often migration moves the total above or below capacity. Its full text was not read.
 - **The inequality is classical.** That a balanced flow makes the sum of F_ij (y_j/y_i - 1) nonnegative is well known in matrix balancing (Eaves, Hoffman, Rothblum, Schneider 1985; see also arXiv:1704.02310, Section 4.2). New here is only that it settles the conjecture.
 - **Checked:** `python check.py`, exact fractions. Found by an AI agent (Claude Fable), checked and extended by a second model (Claude Opus). Not peer reviewed.

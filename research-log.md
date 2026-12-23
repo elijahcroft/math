@@ -34,7 +34,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gene noise in networks with cycles, Wang, He 2023, Conj. 2 | Already settled by others (arXiv:2512.20887, arXiv:2605.15401) |
 | Two sign changes in a cost of incentives, Duong, Durbac, Han 2023 | Survived exact tests: up to 40 players, and eight sizes up to 200 |
 | Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Proved by others (alvinhhh/solved-conjectures, 11 December 2026); we had three cases: [vote-splitting](vote-splitting) |
-| Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false, and settled completely: one number decides when bold play is optimal, [bold-play](bold-play) |
+| Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false, and settled completely: one number decides when bold play is optimal, proved in Lean, [bold-play](bold-play) |
 | Shepp's urn with a forced stop at fortune 0, Chen, Grigorescu, Kang 2014, Remark 2 and Section 4 | Critical fortune is unbounded (conjecture false); k₂ = m true: [shepps-urn](shepps-urn) |
 | Equal servers, Hassin, Shaki, Yovel 2015, conj. 3.5 and 3.6 | False for 4 or more servers: [queues-with-choices](queues-with-choices) |
 | Channel selection, Wang, Nazarathy, Taimre 2022, two conjectures | True: [queues-with-choices](queues-with-choices) |

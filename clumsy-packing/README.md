@@ -31,4 +31,4 @@
 
 Also: Conjecture 4.2 of the paper (a bound for L-shaped pieces) fails as printed, for example for the piece L(1,3), where the bound is 0 and the true value 2. This is probably a misprint: with (a+1) instead of (a+2) in the first denominator it held in all 28 cases tested (`l_pieces.py`, one program).
 
-Found by Claude Fable 5.2, checked by Claude Opus 5.6. A version of the paper in a student journal (2024) could not be opened. Small result.
+Found by Claude Fable 5.2, checked by Claude Opus 5.6. A later version of the paper in a student journal (PUMP Journal of Undergraduate Research 7 (2024), 51-68) opens freely; on page 57 it still gives 8 as the value the authors believe to be right. Small result.

@@ -1,0 +1,142 @@
+lean: Statement (7 s, peak 716 MB)
+lean: Value (4 s, peak 887 MB)
+lean: OnlyIf (6 s, peak 917 MB)
+lean: Cost (5 s, peak 997 MB)
+lean: Common (5 s, peak 1,004 MB)
+lean: Small (7 s, peak 947 MB)
+lean: Classic (5 s, peak 930 MB)
+lean: Large (6 s, peak 1,034 MB)
+lean: Inverse (3 s, peak 952 MB)
+lean: Main (3 s, peak 965 MB)
+lean: Model (3 s, peak 931 MB)
+lean: Examples (3 s, peak 930 MB)
+lean: Audit (3 s, peak 800 MB)
+def BoldPlay.afterWin : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun r a f s => (f + r * s) / (1 + a)
+def BoldPlay.afterLoss : ℝ → ℝ → ℝ → ℝ :=
+fun a f s => (f - s) / (1 + a)
+@[reducible] def BoldPlay.Strategy : Type :=
+List Bool → ℝ → ℝ
+def BoldPlay.placed : Strategy → List Bool → ℝ → ℝ :=
+fun σ h f => max 0 (min (σ h f) f)
+def BoldPlay.chance : ℝ → ℝ → ℝ → Strategy → ℕ → List Bool → ℝ → ℝ :=
+fun r a w σ x x_1 x_2 => Nat.brecOn (motive := fun x => List Bool → ℝ → ℝ) x (chance._f r a w σ) x_1 x_2
+def BoldPlay.success : ℝ → ℝ → ℝ → Strategy → ℝ → ℝ :=
+fun r a w σ f => ⨆ n, chance r a w σ n [] f
+def BoldPlay.bold : ℝ → ℝ → Strategy :=
+fun r a x f => min f ((1 + a - f) / r)
+def BoldPlay.BoldIsOptimal : ℝ → ℝ → ℝ → Prop :=
+fun r a w => ∀ (f : ℝ), 0 ≤ f → f < 1 → ∀ (σ : Strategy), success r a w σ f ≤ success r a w (bold r a) f
+def BoldPlay.best : ℝ → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun r a w x x_1 => Nat.brecOn (motive := fun x => ℝ → ℝ) x (best._f r a w) x_1
+def BoldPlay.reach : ℝ → ℝ → ℝ :=
+fun r a => (1 + a) / (1 + r)
+def BoldPlay.MainTheorem : Prop :=
+∀ (r a w : ℝ),
+  0 < a →
+    a < r →
+      0 < w →
+        w ≤ 1 / (1 + r) →
+          ∀ (k : ℕ),
+            reach r a ^ k < r →
+              (BoldIsOptimal r a w ↔ w * w ^ k ≤ (1 - w) * success r a w (bold r a) (reach r a ^ k / r))
+def BoldPlay.FairSmall : Prop :=
+∀ (r a : ℝ), 0 < a → a < r → r < 1 → (BoldIsOptimal r a (1 / (1 + r)) ↔ r * (1 + r) ≤ 1 + a)
+def BoldPlay.FairOne : Prop :=
+∀ (a : ℝ), 0 < a → a < 1 → BoldIsOptimal 1 a (1 / 2)
+def BoldPlay.FairLarge : Prop :=
+∀ (r a : ℝ), 0 < a → a < r → 1 < r → ¬BoldIsOptimal r a (1 / (1 + r))
+def BoldPlay.SmallChance : Prop :=
+∀ (r a w : ℝ), 0 < a → a < r → r ≤ 1 → 0 < w → w ≤ 1 / 2 → BoldIsOptimal r a w
+def BoldPlay.HighInflation : Prop :=
+∀ (r a w : ℝ), 0 < a → a < r → r ≤ 1 → 0 < w → w ≤ 1 / (1 + r) → r * (1 + r) ≤ 1 + a → BoldIsOptimal r a w
+def BoldPlay.LowInflation : Prop :=
+∀ (r a w : ℝ),
+  0 < a →
+    a < r →
+      r < 1 →
+        0 < w →
+          w ≤ 1 / (1 + r) →
+            1 + a < r * (1 + r) →
+              (BoldIsOptimal r a w ↔ w * (2 * w - 1) / (1 - w) ^ 2 ≤ success r a w (bold r a) ((1 - r) / r ^ 2))
+def BoldPlay.LargeGain : Prop :=
+∀ (r a w : ℝ),
+  0 < a →
+    a < r → 1 < r → 0 < w → w ≤ 1 / (1 + r) → (BoldIsOptimal r a w ↔ w / (1 - w) ≤ success r a w (bold r a) (1 / r))
+def BoldPlay.NoInflation : Prop :=
+∀ (r w : ℝ), 0 < r → 0 < w → w ≤ 1 / (1 + r) → BoldIsOptimal r 0 w
+def BoldPlay.SameQuestion : Prop :=
+∀ (r a w : ℝ),
+  0 < r →
+    0 < a →
+      0 < w →
+        w < 1 → (BoldIsOptimal r a w ↔ ∀ (f : ℝ), 0 ≤ f → f < 1 → ⨆ n, best r a w n f = success r a w (bold r a) f)
+main_theorem : MainTheorem
+fair_small : FairSmall
+fair_one : FairOne
+fair_large_never : FairLarge
+small_chance : SmallChance
+high_inflation : HighInflation
+low_inflation : LowInflation
+large_gain : LargeGain
+no_inflation : NoInflation
+same_question : SameQuestion
+@exists_exponent : ∀ {r a : ℝ}, 0 ≤ a → a < r → ∃ k, reach r a ^ k < r
+@test_of_optimal : ∀ {r a w : ℝ},
+  0 < r →
+    0 ≤ a →
+      a < r →
+        0 < w →
+          w < 1 →
+            ∀ {k : ℕ}, reach r a ^ k < r → BoldIsOptimal r a w → w * w ^ k ≤ (1 - w) * boldV r a w (reach r a ^ k / r)
+chance_is_probability : ∀ (r a w : ℝ) (σ : Strategy) (n : ℕ) (h : List Bool) (f : ℝ),
+  chance r a w σ n h f = ∑ ω, if Reached r a σ h f (List.ofFn ω) then weight w ω else 0
+@weight_sum : ∀ {w : ℝ} (n : ℕ), ∑ ω, weight w ω = 1
+@Examples.never_bet : ∀ {r a w : ℝ}, 0 ≤ a → ∀ {f : ℝ}, 0 ≤ f → f < 1 → success r a w (fun x x_1 => 0) f = 0
+@Examples.bold_at_p : ∀ {r a w : ℝ}, 0 ≤ a → a < r → 0 ≤ w → w ≤ 1 → success r a w (bold r a) ((1 + a) / (1 + r)) = w
+Examples.fair_good : BoldIsOptimal (1 / 2) (1 / 4) (2 / 3)
+Examples.fair_critical : BoldIsOptimal (4 / 5) (44 / 100) (5 / 9)
+Examples.fair_below_critical : ¬BoldIsOptimal (4 / 5) (43 / 100) (5 / 9)
+Examples.fair_two : ∃ f, 0 ≤ f ∧ f < 1 ∧ ∃ σ, success 2 1 (1 / 3) (bold 2 1) f < success 2 1 (1 / 3) σ f
+Examples.subfair_good : BoldIsOptimal (4 / 5) (1 / 10) (53 / 100)
+Examples.subfair_bad : ¬BoldIsOptimal (4 / 5) (3 / 10) (53 / 100)
+Examples.large_gain_good : BoldIsOptimal 2 (1 / 100) (1 / 4)
+'BoldPlay.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.fair_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.fair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.fair_large_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.small_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.high_inflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.low_inflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.large_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.no_inflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.exists_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.test_of_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.chance_is_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.never_bet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.bold_at_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.fair_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.fair_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.fair_below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.fair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.subfair_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.subfair_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoldPlay.Examples.large_gain_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (9 s, peak 288 MB)
+leanchecker: Value ok (14 s, peak 412 MB)
+leanchecker: OnlyIf ok (15 s, peak 330 MB)
+leanchecker: Cost ok (18 s, peak 471 MB)
+leanchecker: Common ok (18 s, peak 428 MB)
+leanchecker: Small ok (16 s, peak 414 MB)
+leanchecker: Classic ok (16 s, peak 433 MB)
+leanchecker: Large ok (16 s, peak 450 MB)
+leanchecker: Inverse ok (17 s, peak 442 MB)
+leanchecker: Main ok (15 s, peak 445 MB)
+leanchecker: Model ok (20 s, peak 412 MB)
+leanchecker: Examples ok (22 s, peak 406 MB)
+leanchecker: Audit ok (18 s, peak 360 MB)
+All good.

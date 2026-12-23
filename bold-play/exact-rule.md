@@ -171,5 +171,5 @@ On [0,1] C grows with a, and it depends continuously on a (stated without proof;
 - `rgt1b.js`: first scan for r>1. It also shows that (U) is false for r>1, which is why Section 4 is a different proof.
 
 ## 7. What is cited, what is not covered
-- Cited: bold play is optimal in a fair or unfavourable casino when prices do not rise (Dubins and Savage 1965; taken from the 2005 paper, the book was not read). It is used only for an unfavourable casino with w > 1/2. For the fair casino and for w ≤ 1/2 nothing is cited.
+- Cited: bold play is optimal in a fair or unfavourable casino when prices do not rise (Dubins and Savage 1965; taken from the 2005 paper, the book was not read). It is used only for an unfavourable casino with w > 1/2. For the fair casino and for w ≤ 1/2 nothing is cited. The Lean proof in [lean](lean) proves this theorem as well (for casinos with one kind of bet), so nothing has to be cited any more; `lean/README.md` lists where it is shorter than the text above.
 - Not covered: favourable casinos, apart from the remark at the end of Section 4; the best plan where bold play is not optimal; a closed formula for a*.
