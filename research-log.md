@@ -40,6 +40,9 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Difference index at most sum index, Haslegrave 2023, Conj. 5.3 | False: [sums-and-differences](sums-and-differences) |
 | Fewest matchings with one crossing, Aichholzer and co-authors 2024, Open Problem 2 | Open; no better point set found for 10 to 14 points: [notes](small-remarks/open-attempts.md) |
 | Normal networks from rooted triples, Francis, Semple 2025, Conj. 1.4 | Open; true for up to 10 leaves by computer: [notes](small-remarks/open-attempts.md) |
+| Two groups of sites, Voorhees, Bergerud 2015 | Condition (6.7) decides for every fitness; for r > 1 this follows from T. Correia (16 December 2026): [small remark 11](small-remarks/two-groups.md) |
+| Hopf points of a delay model, Perera and co-authors 2026, Conj. 1 | Counterexample under one reading, unchecked: [small remark 12](small-remarks/hopf-points.md) |
+| Accessible medians of permutations, Jamshidpey, Jamshidpey, Sankoff 2014, Conj. 1 | Open; true for up to 8 genes by computer: [notes](small-remarks/open-attempts.md) |
 | Secretary problem with refusals, Tamaki, Ohno 2000 | True: [hiring-with-refusals](hiring-with-refusals) |
 | Keep-or-Exchange, Sakaguchi 2004 | True for every number of players: [keep-or-exchange](keep-or-exchange) |
 | Balls from urns, Burden and co-authors 2024, conj. 5.1 and 4.1 | 5.1 true, 4.1 half proved: [small-remarks](small-remarks), item 7 |

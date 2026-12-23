@@ -1,6 +1,6 @@
-# Two attempts that stay open
+# Three attempts that stay open
 
-Written by one Claude Opus 5.6 on 23 December 2026; read by nobody else. The programs are in `open-attempts-programs`.
+Written by two Claude Opus 5.6 agents on 23 December 2026; read by nobody else. The programs are in `open-attempts-programs`.
 
 ## Item 2. One-crossing perfect matchings
 
@@ -38,3 +38,34 @@ Notation: Cl(q) = leaves below q; a switching keeps one parent arc at each retic
 
 **The missing step.** Show that some leaf is the reticulation leaf of a common reticulated cherry in both networks. I ruled out some shapes of N2 on paper, but not the one where the parent of b is a tree vertex below a reticulation and beside another reticulation (near-stacks); those notes are not complete and nothing is claimed from them.
 **Guess:** true. Searched: one web search and the arXiv page; no follow-up found.
+
+---
+## Item 2. Jamshidpey, Jamshidpey, Sankoff, BMC Genomics 2014, PMC4240729
+
+**Statement.** X = {x_1..x_k} permutation classes (up to reversal) with pairwise breakpoint distance n-1. z in [x,y] iff A_{x,y} c A_z c A_x u A_y (their Lemma 2).
+Accessible points: closure of X under z_{i+1} in [z_i, y_{i+1}], repeated. Conjecture 1: "Every median point of X is accessible from X, that is M(X) = Z-bar(X)."
+By their Proposition 1, M(X) = all Hamiltonian paths of the graph G = union of the k edge-disjoint Hamiltonian paths x_i.
+
+**Proved.**
+- z in [a,b] iff the symmetric differences a^z and b^z are disjoint (an edge of z must be missing from at most one of a, b; a non-edge of z present in at most one).
+- k = 2: every median lies in [x_1,x_2] (A_{x1,x2} is empty). Conjecture true.
+- Exchange rule: if a is accessible, c = a - f + e is a Hamiltonian path of G, and some accessible b contains e but not f, then c is in [a,b]. It always applies when e, f belong to different x_i (take b = the x_i containing e).
+  So the only obstacle to a rotation step is a pair e, f inside the same x_i.
+
+**Computed, exhaustive up to relabelling.** (acc8.js, acc84.js, acc_lib.js; integer bit masks)
+| n | k | classes of X | medians per X | inaccessible |
+|---|---|---|---|---|
+| 6 | 3 | 3 | 360 | 0 |
+| 7 | 3 | 317 | 720-984 | 0 |
+| 8 | 3 | 29,964 | 1512-2664 | 0 |
+| 8 | 4 | 1,004 | 20160 | 0 |
+Larger k is impossible for n <= 8 (edge count), and n <= 5 forces k <= 2. **So the conjecture holds for all n <= 8.**
+Count check: 7944 decompositions of K_8 containing a fixed path; 7944*5040 = 40,037,760, the number of Hamiltonian decompositions of K_9 (quoted from memory).
+Separate program from the definitions (acc_naive.py, distances): n = 6 all, n = 7 a sample of 60; same result.
+Not exhaustive: n = 9, 10 (about 1,200 unions, chosen by hill climbing to have few pairwise or few total Hamiltonian paths) and n = 11 (389 decompositions of K_{6,5}): no failure.
+In every case the exchange rule alone, applied to end rotations, already reached all medians.
+
+**Where a proof stops.** Needed in general: (i) for e, f in the same x_i, an accessible path with e and without f; (ii) that all Hamiltonian paths of G are linked by such exchanges. Neither is proved.
+Guess: true for small n and hard to break; for large n and k = 3 a carefully built sparse G could still fail, so I would not bet strongly.
+**Earlier work.** The abstracts of arXiv 2610.40667, 2610.40027, 1801.04673 do not mention the conjecture (abstract pages only). The WABI 2025 paper of the group does not mention it. A 2024 Springer chapter
+(10.1007/978-3-031-58072-7_10) reportedly mentions accessible medians; the site redirected to an authorisation page, so it was **not read**.
