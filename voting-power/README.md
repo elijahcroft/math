@@ -1,5 +1,7 @@
 # How far can voting power be from voting weight? The exact order
 
+> **Not new.** The same theorem was published on 12 December 2026 in the collection [solved-conjectures](https://github.com/alvinhhh/solved-conjectures/tree/main/results/shapley-rate) by alvinhhh: the worst-case total difference is between ρ/512 and 512ρ with ρ = min(1, sqrt(D/min(q,1-q))), for every quota, with a proof that is reported as fully checked in Lean 4. It is stronger than ours, since it gives the constants. We found ours on 23 December 2026 without knowing it. The proof here is kept as a second proof. (We read the statement and the summary there, not every step.)
+
 **Setting.** Each voter has a weight; the weights add up to 1. A group wins if its total weight reaches the quota q. The *Shapley-Shubik index* is the usual measure of power: let the voters join in random order; your power is the chance that you are the one who turns a losing group into a winning one.
 People often assume that power is close to weight when no voter is large. How close? Let D be the largest weight, p = min(q, 1-q), and E the total difference between power and weight, added over all voters.
 
@@ -43,8 +45,8 @@ Conjecture 6 of arXiv:1405.0823 claims that the nucleolus (another way to share 
 **This is not new.** A. Doi, [The Distance between the Nucleolus and the Weights in Proper Weighted Voting Games](https://atsuhitodoi.github.io/paper2.pdf) (December 2026), already shows that the factor 1 fails and that 2 is best possible, and credits an earlier preprint by Z. He (13 December 2026).
 
 ## Status
-- **Newness of the theorem:** no earlier answer found by 23 December 2026 in two rounds of searching: all of Kurz's arXiv listing up to 21 December 2026 and text searches of nine of his papers, the titles of the works citing Neyman's paper, web searches. The question was called open two weeks ago, so others may be working on it.
-  Related but different: D. Jelnov and Y. Tauman ("Voting power and proportional representation of voters", Int. J. Game Theory 43 (2014)) show that for *random* weights the average ratio of power to weight is 1 + O(1/n). *Not read:* A. Neyman, "Renewal theory for sampling without replacement" (Ann. Probab. 10 (1982)), whose methods may contain a rate.
+- **Newness of the theorem:** not new, see the top of this page. Our first two rounds of searching had missed the earlier proof.
+  Related but different: D. Jelnov and Y. Tauman ("Voting power and proportional representation of voters", Int. J. Game Theory 43 (2014)) show that for *random* weights the average ratio of power to weight is 1 + O(1/n).
 - **Newness of the counterexample to the linear bound:** not new, see above. Our earlier note here called it new; that was wrong.
 - **Proof of the theorem** by an AI agent (Claude Opus), followed line by line by a second Claude Opus, which found no gap in parts 1 and 2. A third reader (Claude Fable) then tried to break the whole proof file, including the two extra theorems (conditions under which the smaller order D comes back): every step was derived again, no mistake found, three sentences were missing in the last theorem and have been added. In its own tests on about 1,100 games, all quotas, the difference stayed below 1.01 sqrt(D/p). All three readers are AI models. Not peer reviewed, no Lean proof.
 - **Second agent:** Claude Fable worked on the same question separately. It proved the same lower bound, and the upper bound only for games without a mass of very light voters: [second-agent.md](second-agent.md). The missing step is Lemma 3 of proof.md.

@@ -19,10 +19,10 @@ From exp(2J) = 2 to 3 the second eigenvalue falls. Exact proof: at exp(2J) = 2 t
 
 **Why it happens.** With an outside influence most people are on one side already. A little more pull then works like more outside influence and speeds single people up. Only much later does the slow escape from the all-wrong state take over.
 
-**Also false:** the general conjecture as worded in the introduction (any graph, any fields). A path of three with exp(2H) = 20 at every point and exp(2J) = 100 on one edge: raising the other edge from 1 to 2 to 10 raises the gap 3(1-λ₂) from 0.16717 to 0.21953 to 0.32930.
+**Also false, but published first by others:** the general conjecture as worded in the introduction (any graph, any fields). Yan Ru Pei, "Coupling monotonicity of the Glauber spectral gap fails in a uniform field", 9 December 2026, [DOI 10.5281/zenodo.24993927](https://doi.org/10.5281/zenodo.24993927), refutes it with three points in a row and the same field everywhere (abstract read, not the paper). Our example of the same kind: A path of three with exp(2H) = 20 at every point and exp(2J) = 100 on one edge: raising the other edge from 1 to 2 to 10 raises the gap 3(1-λ₂) from 0.16717 to 0.21953 to 0.32930.
 
 **Bigger cases.** n = 10, exp(2H) = 6: the gap n(1-λ₂) rises from 0.8549 to 0.9197 when exp(2J) goes from 7/6 to 7/5 (exact, one program). At n = 40 the rise reaches 22 percent (rounded arithmetic only).
 
 **Checks.** `check.py` (full chain on all states, fractions, written from the definition), and two programs of the finder in `second-programs/`, one of them on Kargin's own smaller chain.
 
-**Newness.** Web searches found no correction or earlier counterexample, and current public work on the zero-field question cites the paper without objection. The register of deposited papers has not been searched yet. Not peer reviewed.
+**Newness (23 December 2026).** For Theorem 1 itself (complete graph, equal couplings) no earlier counterexample was found in web searches and in the register of deposited papers. The abstract of Pei's paper does not mention Theorem 1; the paper has not been read, and it must be before anything is said in public. Not peer reviewed.

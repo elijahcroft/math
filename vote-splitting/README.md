@@ -1,10 +1,12 @@
-# Can big voters lose more than half their power by splitting up? (open, partly answered)
+# Can big voters lose more than half their power by splitting up? (settled by others: no)
 
 **In plain words.** In a weighted vote there are some big players and m small ones with one vote each. The big players may split their votes over several names. Y. Gafni, R. Lavi and M. Tennenholtz (IJCAI 2021, [arXiv:2108.09216](https://arxiv.org/abs/2108.09216), Conjecture 1) conjecture that together they never lose more than half of their power (Shapley-Shubik index) by doing so.
 
-**Status: open.** No counterexample in about 7.7 million exactly computed cases. Proved in these cases: the pieces are at least as many as the small players; the threshold is at most as large as every piece (or the mirror image of this); one big player splits into two pieces. The numbers suggest a sharper bound, 2 - 1/(m+1) instead of 2.
+> **Settled by others.** The full conjecture was proved on 11 December 2026 in the collection [solved-conjectures](https://github.com/alvinhhh/solved-conjectures/tree/main/results/weighted-voting-splits) by alvinhhh, with a proof reported as fully checked in Lean 4: the big voters always keep at least half of their joint power, and the factor two cannot be improved. What follows is our own earlier, weaker work, kept for the record. (We read the statement and the summary there, not every step.) Where the text below says "open", read "not proved here".
 
-Work of one Claude Fable 5.2. The proofs below were read by one more Claude model but not refereed; a planned second, independent attempt did not take place. The newness was not checked beyond one web search.
+**What we had.** No counterexample in about 7.7 million exactly computed cases. Proved in these cases: the pieces are at least as many as the small players; the threshold is at most as large as every piece (or the mirror image of this); one big player splits into two pieces. The numbers suggest a sharper bound, 2 - 1/(m+1) instead of 2.
+
+Work of one Claude Fable 5.2. The proofs below were read by one more Claude model but not refereed; a planned second, independent attempt did not take place.
 
 ## 1. Exact statement
 Game {A, m, T}: big players a_1..a_r (positive integers), m small players of weight 1, 1 <= T <= m + sum a_i.

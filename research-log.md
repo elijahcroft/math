@@ -33,7 +33,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gene noise without self-regulation, Wang, He 2023, Conj. 1 | True as intended, but in substance already in Dattani, Barahona 2017; false as literally worded |
 | Gene noise in networks with cycles, Wang, He 2023, Conj. 2 | Already settled by others (arXiv:2512.20887, arXiv:2605.15401) |
 | Two sign changes in a cost of incentives, Duong, Durbac, Han 2023 | Survived exact tests: up to 40 players, and eight sizes up to 200 |
-| Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Open. Three cases proved, no counterexample: [vote-splitting](vote-splitting) |
+| Splitting votes, Gafni, Lavi, Tennenholtz 2021, Conj. 1 | Proved by others (alvinhhh/solved-conjectures, 11 December 2026); we had three cases: [vote-splitting](vote-splitting) |
 | Bold play with inflation, Chen, Shepp, Zame 2004, Conj. 1 and 2 | Both false: [bold-play](bold-play) |
 | Feldman bandit, Nouiehed, Ross 2018 | True for any number of machines: [feldman-bandit](feldman-bandit) |
 | Choosing the k-th best candidate, Lin, Hsiau, Yao 2019, Remark 3.1 (three inequalities are strict) | The first two are not always strict (p(1,2) = p(1,3) = 1/2); the third is, by a short proof of one agent, not checked |
@@ -75,7 +75,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Tensegrity stability (Volokh 2003): one strut per node and tight cables always give a stable structure | False by a flat six-node example found by an AI agent, checked by hand. Probably known in substance to engineers (Zhang, Guest, Ohsaki 2009, not read in full), so not listed as a result |
 | Barbell graphs have the largest Kemeny constant (arXiv:2108.01061) | Open. No better graph found by local search up to 26 vertices |
 | Density gap for disks on a triangular torus (Connelly, Dickinson, arXiv:1201.5965) | Open. Held in a light numerical test |
-| Voting power against voting weight, arXiv:1808.03197 Conjecture 2 | False, but Kurz showed it first (7 December 2026). **The exact order sqrt(D/min(q,1-q)) is proved here:** [voting-power](voting-power). (Conjecture 6 of arXiv:1405.0823 was refuted by others first) |
+| Voting power against voting weight, arXiv:1808.03197 Conjecture 2 | False, but Kurz showed it first (7 December 2026). The exact order sqrt(D/min(q,1-q)) was proved first by alvinhhh/solved-conjectures (12 December 2026); second proof: [voting-power](voting-power). (Conjecture 6 of arXiv:1405.0823 was refuted by others first) |
 | Best and worst format of a knockout tournament for the strongest player (arXiv:1612.04448) | Open. Held in about 4,100 floating point cases with 4 to 12 players |
 | Alternating picks are best for convex scoring (arXiv:1304.5892) | Open. Held for up to 11 items |
 | Best responses in routing games (Brun, Prabhu, Seregina 2013) | Open. The matrices alone do not force convergence (12 players, 3 links), but no real game showing this was found |
@@ -107,7 +107,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Best policies in abandonment, repair and staffing models: Chong, Henderson, Lewis 2018; Kaufman, Lewis 2007; Kaufman, Ahn, Lewis 2005; Zayas-Cabán, Xie, Green, Lewis 2016; Ouyang, Argon, Ziya 2020 | Survived random tests, from about 3,600 to 360,000 cases each |
 | Priority rule for three classes with abandonment, Down, Koole, Lewis 2011 | Survived 14,482 random systems |
 | Upstream convexity with constant arrival rate, Arts 2013, property (4.19) | False for general convex costs, a tiny effect: [supply-planning](supply-planning); open for the cost used in the thesis |
-| Mean-field Ising model settles more slowly with stronger pull, Kargin 2011, Theorem 1 | False with an outside field: [ising-field](ising-field) |
+| Mean-field Ising model settles more slowly with stronger pull, Kargin 2011, Theorem 1 | False with an outside field: [ising-field](ising-field). The wider conjecture was refuted first by Yan Ru Pei (9 December 2026) |
 | k walks hit a target at most k times faster, Efremenko, Reingold 2009, Open Problem 3.4 | True: [many-walks](many-walks) |
 | Slowest start for covering is one common place, same paper, Open Problem 6.1 | False with weighted edges, open for ordinary graphs: [many-walks](many-walks) |
 | Two walks on a cycle, Ivašković, Kosowski, Pająk, Sauerwald 2017 | The speed-up tends to 2: [many-walks](many-walks) |
