@@ -28,7 +28,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
 | Strongest column with point masses, arXiv:2008.09551 | Open. Numerical runs for 2 to 4 masses agree with the conjecture |
 | Processor sharing, convex order (Cheung, PhD thesis, Twente 2007) | The bound in Section 4.6 is true. We found a short proof, but **M. and A. Brandt proved more in 2011** (ZIB-Report 11-28, Theorem 4.3). Remark 4.16 and a convex-order version of Theorem 4.19 look open; being worked on |
-| Lee-Yang zeros of covers, arXiv:2612.02542 | Open in general. An AI agent has a proof for graphs where deleting one vertex leaves pieces with at most one cycle each, not checked by a second reader yet. No counterexample found |
+| First Lee-Yang zeros of graph covers, arXiv:2612.02542 | Open in general. **Proved for wheels and similar graphs:** [lee-yang-covers](lee-yang-covers) |
 | Three voters, arXiv:2612.15764 | Open. No counterexample for up to 19 options in our computer check. An older check of an equivalent case (arXiv:1707.03928) appears to cover 20; partial proofs were published by others on 22 December (Zenodo 25508086) |
 | Total distance at diameter 5, arXiv:2611.41641 | Fails at n = 15; settled by others: Zenodo 24804308. The main conjecture there is not affected |
 | Recovering trees from partitions, arXiv:2612.18870 | Open, lightly tested |
