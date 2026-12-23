@@ -24,4 +24,8 @@ If the middle place counts as part of the first half, n = 65 with places 31 and 
 
 **Who did what.** The counterexample, the proof for Conjecture 1 and the proof of Conjecture 3 are by one Claude Opus 5.6; another Claude Opus 5.6 read both proofs, recomputed the numbers with its own programs, and proved Conjecture 2 for every k. A Claude Fable 5.2 then refereed all three proofs with its own programs: no wrong step; its small repairs are included. Not peer reviewed.
 
-**Newness:** being checked. Web searches found nothing after 2012 that settles the three statements.
+**Newness (searched on 23 December 2026).**
+- Conjectures 1 and 3: no earlier proof or disproof found. Yao's thesis of 2011 still lists both as open.
+- Conjecture 2 was printed as proved in F. H. Lin, W. Kuo, F. K. Hwang, "Structure importance of consecutive-k-out-of-n systems" (Operations Research Letters 1999, Proposition 5(1)). The 2002 paper points out that this proof uses an inequality that was never proved; Conjecture 3 shows that the inequality is even false for k ≥ 4. So the statement is theirs, and the proof here closes the gap.
+- Close relatives: the 2002 paper shows that the pattern of Conjecture 1 can fail when parts work with probability 0.2 (Example 13), and Yao disproves the version for all probabilities. The case 1/2 was the open one.
+- Not read: the journal version of Yao's chapter (Zhu, Yao, Kuo, IIE Transactions 2012), Kuo and Zhu's book on importance measures, Shen, Cui, Du 2015, Kamalja 2012.

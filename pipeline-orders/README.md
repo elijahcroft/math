@@ -2,7 +2,7 @@
 
 **In plain words.** A shop orders every period; goods arrive L periods later; the supplier may deliver less than ordered, and the shop learns by how much m periods after ordering. A thesis states as a theorem that the best rule is always "fill up to a level", where the level depends only on the orders whose fate is still unknown. This is false as soon as m ≥ 1.
 
-**Source.** M. Jaksic, PhD thesis, TU Eindhoven 2016, Chapter 3: Theorem 3.1, Theorem 3.2 (part 3), Conjecture 3.1 (part 1). A journal version (M. Jaksic, M. Marinc, Economic and Business Review 18(3), 2016, 319-341) could not be opened, so nothing is claimed about it.
+**Source.** M. Jaksic, PhD thesis, TU Eindhoven 2016, Chapter 3: Theorem 3.1, Theorem 3.2 (part 3), Conjecture 3.1 (part 1). The same statements with the same proof are in Chapter 4 of Jaksic's monograph "Inventory Models with Uncertain Supply" (Ljubljana 2018, [PDF](https://www.ef.uni-lj.si/assets/Zaloznistvo/Raziskovalne-publikacije/Znanstvene-monografije/Inventory-Models-with-Uncertain-Supply.pdf)). A journal version (M. Jaksic, M. Marinc, Economic and Business Review 18(3), 2016, 319-341) could not be opened, so nothing is claimed about it.
 
 **Theorem 3.1 fails.** L = m = 1, two decisions to go, no discounting, holding and backorder cost 1, demand 0 or 1 (probability 1/3, 2/3), capacity 0 or 2 (1/2 each), nothing on order. Costs times 54:
 
@@ -21,4 +21,6 @@ No single level does both. **Gap in the proof (p. 77):** the derivative (3.15) l
 
 **How much it matters.** How much money the simple rule loses was not measured.
 
-`check.py` follows every delivery and uses no formula from the thesis. Found by one Claude Opus 5.6, which used two programs; checked with this third one by another. Not peer reviewed. **Newness:** being checked.
+`check.py` follows every delivery and uses no formula from the thesis. Found by one Claude Opus 5.6, which used two programs; checked with this third one by another. Not peer reviewed. 
+
+**Newness (searched on 23 December 2026): the examples seem new, the general effect is partly known.** Lei Xie's MPhil thesis (Chinese University of Hong Kong, 2005) reportedly shows that such policies are not optimal when a random share of an order arrives; it could not be opened and must be read. A. Federgruen and N. Yang (2011) extend their results to delivery times only if the delivered amount is known by the next period. To be fair to the author: the thesis itself says that an older order does not always matter more, and conjectures it only when all uncertain orders start equal; the example above is of that kind.

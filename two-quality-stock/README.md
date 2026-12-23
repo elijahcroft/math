@@ -2,7 +2,7 @@
 
 **In plain words.** A firm keeps high-quality parts and low-quality substitutes. Customers get high quality first, then low quality at an extra cost, and otherwise wait. Is a high-quality part in stock always worth at least as much as a low-quality one? M. Hekimoglu conjectured this for equal storage costs in a PhD thesis (Erasmus University Rotterdam 2015, Conjecture 1, p. 129, [PDF](https://repub.eur.nl/pub/79092/EPS2015368LIS9789058924162.pdf)). It is true, with a short proof, and there is a simple condition under which the whole cost function is convex, which is what makes such problems easy to solve.
 
-**Must be read first:** M. Hekimoglu, A. Scheller-Wolf, "Dual sourcing models with stock-out dependent substitution", EJOR 311 (2023), 472-485. It may contain this. Until then nothing here is called new.
+**Must be read first:** M. Hekimoglu, A. Scheller-Wolf, "Dual sourcing models with stock-out dependent substitution", EJOR 311 (2023), 472-485. It may contain this. Also to be read: Q. Feng, C. Xu, S. Zheng (Operations Research 67 (2019), 1027-1034) on two products with delivery times and substitution, who reportedly use the same device as the proof of the theorem below (let the firm choose how much to substitute). Neither could be opened. **Until then nothing here is called new**, and the theorem may well be covered.
 
 **Model.** High-quality net stock y (regular supplier, delivery later), low-quality stock x (second supplier, delivery at once, at most K units, K random and known when ordering). Costs per unit: storage hr ≥ hs, substitution pi, waiting b ≥ pi, purchase cr and cs. Discount factor a, n periods to go, no cost at the end.
 
