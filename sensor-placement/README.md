@@ -21,5 +21,6 @@ placements at its values, so every choice of best placements contains both.
 
 **Checks.** `check.py` and `check_brute_force.py` (run it as `check_brute_force.py 9 9 1/3 1/5`) are separate programs with exact fractions. The first uses the distribution of the best score, the second goes through all 512 alarm patterns.
 
-**Status.** Found by an AI agent (Claude Fable) and recomputed by a second model (Claude Opus). No earlier report found so far; a fuller check is running. A small result: the paper has few citations. Number searches
+**Status.** Found by an AI agent (Claude Fable) and recomputed by a second model (Claude Opus). No earlier report found by 23 December 2026 (web search,
+pages citing the paper, public collections by keyword; no journal version or later paper found). A small result: the paper has few citations. Number searches
 (floating point) found no failure for M up to 8. Not peer reviewed.

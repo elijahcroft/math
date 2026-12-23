@@ -12,12 +12,12 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Gupta-Osogami moment conjecture for queues | False: [queue-moments](queue-moments) |
 | Interpolation, arXiv:2508.13554v2, Conjecture 6.1 | Simple counterexample candidate (n = 2, k = 1, g = z^3/6), numbers checked once more; no write-up yet |
 | Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
-| Bursty arrivals (MMPP), arXiv:1905.01736, Conjectures 4.1 and 4.2 | The first is true with a short proof, the second is false: [bursty-arrivals](bursty-arrivals) |
+| Bursty arrivals (MMPP), arXiv:1905.01736, Conjectures 4.1 and 4.2 | The first is true and the second is false, but **both were settled by others first** (He 2021; Shmalo, November 2026): [bursty-arrivals](bursty-arrivals) |
 | Sensor placement, arXiv:1109.5466, Conjecture 5.1 | False for 9 sensors and 9 places: [sensor-placement](sensor-placement) |
 | Beamforming, arXiv:1212.3624v1, Conjecture 1 | An AI agent found that it fails for diagonal matrices, not rechecked here. Not counted as a result: the abstract of the journal version no longer makes the claim |
 | Strongest column with point masses, arXiv:2008.09551 | Open. Numerical runs for 2 to 4 masses agree with the conjecture |
 | Processor sharing, convex order (Cheung, PhD thesis, Twente 2007, Section 4.6) | Open as far as we know. Tests for one simple case agree with it |
-| Lee-Yang zeros of covers, arXiv:2612.02542 | Open. No counterexample found; one possible new formula for three-layer cyclic covers |
+| Lee-Yang zeros of covers, arXiv:2612.02542 | Open in general. An AI agent has a proof for graphs where deleting one vertex leaves pieces with at most one cycle each, not checked by a second reader yet. No counterexample found |
 | Three voters, arXiv:2612.15764 | Open. No counterexample for up to 19 options in our computer check. An older check of an equivalent case (arXiv:1707.03928) appears to cover 20; partial proofs were published by others on 22 December (Zenodo 25508086) |
 | Total distance at diameter 5, arXiv:2611.41641 | Fails at n = 15; settled by others: Zenodo 24804308. The main conjecture there is not affected |
 | Recovering trees from partitions, arXiv:2612.18870 | Open, lightly tested |

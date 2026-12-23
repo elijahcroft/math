@@ -1,5 +1,13 @@
 # Bursty arrivals: one conjecture has a short proof, the stronger one is false
 
+> **Not new. Both answers were published first by others.** We found that out after writing this page, on 23 December 2026.
+> - Conjecture 4.1 (c^2 >= 1): Qi-Ming He, "Bounds on the mean and squared coefficient of variation of phase-type distributions", J. Appl. Probab. 58 (2021) 880-889,
+>   [doi:10.1017/jpr.2021.18](https://doi.org/10.1017/jpr.2021.18). We read the abstract only.
+> - Conjecture 4.2: Yitzchak Shmalo, [yspennstate/mmpp-stationary-order](https://github.com/yspennstate/mmpp-stationary-order), November 2026, with a 12-phase counterexample, smaller than ours, and a failure for
+>   Poisson processes with periodic rates. A separate Lean disproof with 15 phases is listed in [open-math-agents issue 182459](https://github.com/lefttosolve2/open-math-agents/issues/182459).
+>
+> The page stays as an independent check with a short proof. We do not know whether the short proof is written down elsewhere.
+
 **Source.** A. Asanjarani and Y. Nazarathy, "Stationary Markovian Arrival Processes: Results and Open Problems", arXiv:1905.01736 (2019), ANZIAM J. 64 (2022).
 
 **Setting.** Arrivals (calls, customers, data packets) come at random, at a rate that itself switches at random between levels. If the switching is a Markov chain with finitely many phases, this is a
@@ -42,6 +50,4 @@ The authors also believed that both statements hold for general random rates. Th
 
 ## Status
 - **Checked:** the example was found by an AI agent (Claude Fable), with two programs and a simulation. A second model (Claude Opus) recomputed it with separate code, and found the short proof and the clock argument.
-- **Newness:** a literature check is running. The proof of the first statement is so short that it may well be known under another name.
-- **Open here:** the smallest number of phases for which Conjecture 4.2 fails. The authors proved it for 2.
 - Not peer reviewed.
