@@ -1,0 +1,9 @@
+limits d = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48]
+weights c = L/d = [1260, 840, 840, 420, 280, 280, 280, 252, 210, 180, 105]  L = 5040
+sum 1/(d_i - 1) = 598946417/518507055 = 1.15513648507637 > 1: True
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False
+length 144 copies m = [36, 24, 24, 12, 8, 8, 8, 9, 6, 6, 3] largest gaps D = [4, 6, 6, 12, 18, 18, 18, 20, 24, 28, 48] all D_i <= d_i: True  value max c_i*D_i = 5040  m non-increasing: False

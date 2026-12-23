@@ -1,0 +1,3 @@
+n 14 k 3 shapes 135
+shape 0 ((((((((((((xx)x)x)x)x)x)x)x)x)x)x)x)x m 1140 base 3420 nodes 15012802 found 1 T found True others 0 minother None sec 793.7
+shape 100 ((((((((xx)x)(xx))(xx))((xx)x))x)x)x)x m 1140 base 3420 nodes 15504139 found 1 T found True others 0 minother None sec 934.6
