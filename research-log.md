@@ -9,11 +9,15 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Sun, Conjecture 4.30(iii) | Fails at m = 1, n = 2: [sun-conjecture-4-30-iii](sun-conjecture-4-30-iii) |
 | Simplices, "exactly one exists" (Integers 24 (2024), #A60) | "At most one" settled by others; "at least one" fails too: [simplex-no-solution](simplex-no-solution) |
 | Laplacian energy, arXiv:2611.03879v2, row 40 | Settled by others on 11 December; smaller example here: [laplacian-energy](laplacian-energy) |
-| Gupta-Osogami moment conjecture for queues | Strong candidate, proof unfinished: [in-progress](in-progress/multiserver-queue) |
+| Gupta-Osogami moment conjecture for queues | False for 2 servers and 4 moments at very low arrival rates: [queue-moments](queue-moments) |
 | Interpolation, arXiv:2508.13554v2, Conjecture 6.1 | Simple counterexample candidate (n = 2, k = 1, g = z^3/6), numbers checked once more; no write-up yet |
-| Auction payments rise no faster than bids, arXiv:1209.2131 | About 850,000 test evaluations with mutually conflicting losers reach a rate of 1 and never exceed it. Looks true, open |
+| Auction payments rise no faster than bids, arXiv:1209.2131 | False: [auction-payments](auction-payments). About 850,000 earlier test evaluations had missed it, and we had first guessed it was true |
 | Lee-Yang zeros of covers, arXiv:2612.02542 | Open. No counterexample found; one possible new formula for three-layer cyclic covers |
-| Three voters, arXiv:2612.15764 | Being worked on |
+| Three voters, arXiv:2612.15764 | Open. No counterexample for up to 19 options in our computer check. An older check of an equivalent case (arXiv:1707.03928) appears to cover 20; partial proofs were published by others on 22 December (Zenodo 25508086) |
+| Total distance at diameter 5, arXiv:2611.41641 | Fails at n = 15; settled by others: Zenodo 24804308. The main conjecture there is not affected |
+| Recovering trees from partitions, arXiv:2612.18870 | Open, lightly tested |
+| Pool testing in nested groups, arXiv:2005.13650 | Dropped: others report a computer-checked proof (seen in search results only) |
+| Series-parallel slowdown 4/3, arXiv:0904.4512 | Dropped: others report a Lean disproof of 21 December (seen in search results only) |
 | Dyck path involution, arXiv:2612.37690 | Open. Second half reduced to the first half, using three quoted theorems; no failure in the classes tested. The author has announced a proof |
 | Spectral gap of the Dyck path chain, arXiv:2612.13484 | Settled by others: arXiv:2612.20487 |
 | Weighted graph burning, arXiv:2612.02839 | Settled by others: 20-vertex counterexample, Zenodo, December |

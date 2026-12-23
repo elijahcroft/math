@@ -7,7 +7,12 @@ with multiplicity vector x whose support vector is division compatible with the 
 **Already known (not ours):** "at most one" fails. Credit: comment of 18 September 2026 on trureturing issue 7333; foraevum/solved-conjectures, December 2026.
 
 **Theorem.** Let x = (1,1,1,1,y) and let the poset on {1,...,5} have exactly the relations 1<3, 1<4, 2<3, 2<5.
-For every y >= 2 there is **no** IDP reflexive simplex with these data. (For y = 1 a computer search finds exactly one: (8,27,216,504,756).)
+For every y >= 2 there is **no** IDP reflexive simplex with these data and support vector r1 < r2 < r3 < r4 < r5. (For y = 1 a computer search finds exactly one: (8,27,216,504,756).)
+
+**About the order.** The paper lists support vectors in increasing order in its theorems (for example Theorem 7), but does not repeat this in
+Conjecture 1. It must be meant: without it, x = (1,1,1) with the single relation 1<2 would have two solutions, (2,6,9) and (3,12,8), against the paper's own
+statement that three distinct entries allow at most one. The theorem needs the order too: (6,175,1050,168,1400) with 1400 taken twice has the same
+divisibilities and is reflexive and IDP. So if any order were allowed, "at most one" would fail at once, and this example would not settle "at least one".
 
 ## Setup
 r1 < r2 < r3 < r4 < r5, N = 1 + r1 + r2 + r3 + r4 + y*r5. Reflexive means every ri divides N; put ci = N/ri.
@@ -50,6 +55,8 @@ Smallest case y = 2, a 6-dimensional simplex: the only two candidates passing (C
 - All reflexive simplices with x = (1,1,1,1,y), y = 1..6, listed; those with this pattern passing (C) match Steps 1-3 exactly.
 - The bad points for those lists, and Step 5 heights for y up to 38; nothing lies below the Step 5 point for y = 2..6 (full scan).
 - IDP decided from scratch for the survivor: yes for y = 1, no for y = 2, 3.
-Lean proof: in progress. No earlier report of this half was found (23 December 2026); the search was not exhaustive. Not peer reviewed.
+Lean proof: done for every y >= 2 (Lean 4.37.1 with Mathlib, folder `lean`), with the order condition above. It uses the paper's geometric definitions, has no `sorry`, and depends only on Lean's three standard axioms. The y = 1 count is a computer search, not Lean.
 
-Run `python hand.py` to repeat the checks (Python 3, nothing else needed).
+No earlier report of this half was found (23 December 2026); the search was not exhaustive. Not peer reviewed.
+
+Run `python hand.py` to repeat the checks (Python 3, nothing else needed). `python order.py` checks the examples in the note about the order.
