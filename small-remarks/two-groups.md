@@ -50,7 +50,7 @@ Not true: that x_s >= Moran >= x_n for every r (fails often in fix_scan.py).
 
 *Second reader's check* (`two-groups-programs/second_check.py`, own program, exact fractions): K > 0 at all corners for s, n <= 22 (221,375 cases) and the symmetry; signs of all 58,895 comparisons for 6,256 parameter sets with s, n <= 5 and r from 1/50 to 30, all right.
 
-For r < 1 the general inequality held in all 7,628 random graphs with 3 or 4 sites (exact) and in 1,500 with up to 6 (floating point). We have no proof.
+For r < 1 the general inequality held in all 7,628 random graphs with 3 or 4 sites (exact) and in 1,500 with up to 6 (floating point). **It is false nevertheless:** for every r < 1 some graph violates it, see [weaker-mutants](../weaker-mutants). For two groups it stays true, as proved above.
 
 ## The two conjectures
 ### 1a. Conjecture 6.2
