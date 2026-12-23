@@ -2,6 +2,8 @@
 
 **In plain words.** Genes are copied and lost while species split. For a fixed tree of k species and n genes found today, one can count all histories that explain them. The count depends on the shape of the tree. C. Chauve, Y. Ponty and M. Wallner (Journal of Mathematical Biology 80 (2020), [arXiv:1905.04971](https://arxiv.org/abs/1905.04971), Conjecture 4.5) conjectured from experiments that the most lopsided tree ("caterpillar") allows the most histories and the most even tree the fewest, for n large enough, and that the growth rate rises faster than linearly in k for the caterpillar and linearly for the even tree.
 
+> **Not new.** Ali Romman proved the same theorem first ([page of 27 November 2026](https://aliromman.com/math/chauve-history-growth), with a Lean proof, [DOI 10.5281/zenodo.25175551](https://doi.org/10.5281/zenodo.25175551)). Scott Schubr (editions from 10 December 2026, [archive](https://research.luminaryoddities.org/caterpillar-balanced-species-trees-duplication-loss-histories/v/3)) and Zixuan He (12 December 2026, [DOI 10.5281/zenodo.25123381](https://doi.org/10.5281/zenodo.25123381)) followed, by their abstracts with the same logarithm argument as below and with the exact growth constants. Our work was done on 23 December 2026 without knowing theirs, and adds nothing to it as far as we can see.
+
 **Result: true, and for every n ≥ 2, not only for large n.** Only these two shapes reach the extremes (for k ≥ 4, where there is a choice). The growth rate is of order k² for the caterpillar and of order k for the even tree. ("Even" means: split k into halves, rounded down and up, again and again. The paper defines this only for powers of 2.)
 
 ## Proof
@@ -25,4 +27,4 @@ Let H be the generating function of the histories for a tree S (z marks a gene).
 
 `trees_exact.py` and `trees_growth.py` are the referee's programs (849 shapes up to k = 12, and all bounds in step 7).
 
-Proof by one Claude Opus 5.6, read step by step by another, who wrote `check.py`. A Claude Fable 5.2 as referee found it correct, and supplied the upper bound for the caterpillar and the constants in step 7. A newness check is at work. Not peer reviewed.
+Proof by one Claude Opus 5.6, read step by step by another, who wrote `check.py`. A Claude Fable 5.2 as referee found it correct, and supplied the upper bound for the caterpillar and the constants in step 7. Not peer reviewed.
