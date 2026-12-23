@@ -1,5 +1,4 @@
-> **Draft, 23 December 2026.** Theorems 1 and 6 were followed line by line by a second AI model, and the main examples were recomputed with separate exact code. Theorems 2 to 5 and 7 are still being
-> refereed. Not peer reviewed.
+> **23 December 2026.** Written by an AI model (Claude Opus) and refereed line by line by a second one (Claude Fable), which wrote its own exact program and found no error. The points it raised are worked in. Not peer reviewed.
 
 # How fast can a winner's payment rise with his own bid? Core-selecting auctions with the quadratic rule
 
@@ -13,9 +12,9 @@ Abhishek and Hajek (arXiv:1209.2131, 2012) conjectured that under the quadratic 
 | when the bound is at least 1, the root term is attained exactly for | w−1 = k², k ≥ 2 | w = p², p ≥ 3 |
 | rate at most 1 | exactly for w ≤ 5 | exactly for w ≤ 9 |
 | exact worst rate, small w | w = 6: 10/9, w = 7: 6/5, w = 8: 21/16 (Thm 4) | w = 9: 1, w = 16: 5/4, w = 25: 3/2 |
-| fewest losers with rate > 1 | exactly 3 (Thm 5) | 3 or 4 (Thm 5 and Section 7) |
+| fewest losers with rate > 1 | exactly 3 (Thm 5) | exactly 3 (Thm 5) |
 
-So the conjecture is false, for both rules, and no constant bounds the rate.
+So the conjecture, which is about the quadratic rule, is false. The same statement also fails for the minimum-revenue variant, about which the paper makes no conjecture. No constant bounds the rate under either rule.
 
 **The smallest example in winners** (6 winners, 4 losers). Winner 0 wants item 0 and bids b₀. Winners 1 to 5 each want their own item j and bid 10. Losers: {0,1,2,3} at 30, {0,4,5} at 13, {0,4} at 10, {0,5} at 10. When b₀ goes from 9 to 10, winner 0's payment goes from 87/11 to 9, that is, up by 12/11.
 
@@ -141,7 +140,7 @@ It is **not** true that the worst rate is always max_k nk/(n+k²). For 21 winner
 
 Here winners may want any bundles and losers may be compatible with each other.
 
-**Theorem 5.** (a) With at most two losers the rate is at most 1, under both rules. (b) Under the quadratic rule three losers can give a rate above 1.
+**Theorem 5.** (a) With at most two losers the rate is at most 1, under both rules. (b) Three losers can give a rate above 1, under both rules.
 
 *Proof of (a).* With one loser there is one constraint set, a special case of the argument for two. Let the losers have constraint sets N₁, N₂. If the losers are compatible there is a third constraint set N₁₂ = N₁∪N₂. Let 0 be free and q ≠ 0, otherwise the rate is 0 or 1. Let A, B be the sets of free winners j ≠ 0 in N₁, N₂. We use (3) and (4).
 
@@ -172,6 +171,8 @@ Here winners may want any bundles and losers may be compatible with each other.
 - Also 0 < x < b. So this is the projection, and p₀ = 7−t−x₀ = 6−24t/23. The rate is **24/23**. ∎
 
 The example in Section 0 has 6 winners, the fewest possible, and 4 losers. For it, at b₀ = 10−t: x₀ = 1+t/11, x₁ = x₂ = x₃ = 3−4t/11, x₄ = x₅ = 8−6t/11, with multipliers 7−7t/11 for {0,1,2,3} and 2−5t/11 for {0,4,5}. We have not determined the fewest losers for 6 winners, or the fewest winners for 3 losers.
+
+**Theorem 5(b) for the variant.** In the three-loser example the loser who wants all 11 items bids 52, so every core point has revenue at least 52. The quadratic-rule point has revenue exactly 52. So it is also the nearest point among the core points of least revenue, and the payments and the rate 24/23 are the same under the variant.
 
 ## 7. The minimum-revenue variant
 
@@ -223,7 +224,7 @@ Best value of the family of Theorem 7 against the bound (exact arithmetic, settl
 | family | 1.0294 | 1.0769 | 1.1111 | 1.1441 | 1.1842 | 1.2121 | 1.25 | 1.3644 | 1.5 | 1.6169 |
 | bound | 1.0406 | 1.0792 | 1.1160 | 1.1514 | 1.1854 | 1.2182 | 1.25 | 1.3680 | 1.5 | 1.6193 |
 
-**Example with four losers** (11 winners, variant). Winner 0 bids b₀ and winners 1 to 10 bid 4 each. Losers: {0,1,2,3} and {0,4,5,6} at 12, {4,…,10} and {1,2,3,7,8,9,10} at 21. When b₀ goes from 3 to 4 the payment goes from 45/23 to 3, a rate of 24/23. By Theorem 5(a) two losers never suffice. We do not know whether three can.
+**Example with four losers** (11 winners, variant). Winner 0 bids b₀ and winners 1 to 10 bid 4 each. Losers: {0,1,2,3} and {0,4,5,6} at 12, {4,…,10} and {1,2,3,7,8,9,10} at 21. When b₀ goes from 3 to 4 the payment goes from 45/23 to 3, a rate of 24/23. By Theorem 5(a) two losers never suffice, and by Theorem 5(b) three do.
 
 ## 8. Computation
 
@@ -246,5 +247,5 @@ All of it is exact rational arithmetic unless marked "floating point". None of i
 ## 10. Open
 
 - Quadratic rule: the exact worst rate for w = 13, 14, 20, 21, 22 and other w not listed after Theorem 4.
-- Variant: the exact worst rate for non-square w ≥ 10, and whether three losers can suffice.
+- Variant: the exact worst rate for non-square w ≥ 10.
 - The fewest losers for a given number of winners.
