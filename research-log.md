@@ -17,7 +17,7 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | Sensor placement, arXiv:1109.5466, Conjecture 5.1 | False for 9 sensors and 9 places: [sensor-placement](sensor-placement) |
 | Logistic growth in connected patches, arXiv:2103.13144v3, Conjecture 4.4 | **Proved:** [patch-populations](patch-populations) |
 | Household epidemics, R_0 >= R_2, arXiv:1410.4469, Remark 1 | **Proved:** [household-epidemics](household-epidemics) |
-| Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | Open. Held in 924 exact cases, sizes up to 32. Being worked on by two agents |
+| Household epidemics, herd immunity (Ball et al., J. Math. Biol. 87, Conj. 4.12) | **Proved:** [herd-immunity](herd-immunity) |
 | Tree shapes with simultaneous branching, arXiv:2511.16799 and 2602.07426 | Open. Held in larger exhaustive tests |
 | Neural circuits from partial recordings, arXiv:2603.18497v2, Conjecture 9 | **False:** [neural-circuits](neural-circuits) |
 | Compartment models, arXiv:2412.05283v3, Conjecture 4.6 | False in a boundary case: [compartment-models](compartment-models). **Found first by others** (October 2026) |

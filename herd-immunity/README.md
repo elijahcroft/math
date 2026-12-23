@@ -1,0 +1,25 @@
+# Herd immunity in households: catching it needs more immune people than vaccinating at random
+
+**Setting.** People live in households of the same size n. A disease spreads inside households and between them. A population has *herd immunity* when a new outbreak can no longer grow.
+- h_C is the share of people who must be immune if we vaccinate at random.
+- h~_D is the share if immunity comes from a first epidemic instead (the standard approximation used in the paper).
+
+**Conjecture 4.12** (Ball, Critcher, Neal, Sirl, J. Math. Biol. 87 (2023) 83). For every common household size n > 1 and all infection rates for which an epidemic is possible, h~_D > h_C. The authors prove it for n = 2 and 3 and write that a proof for larger n "has not been forthcoming".
+
+**Theorem.** The conjecture is true for every n >= 2, every positive finite rate of spread within households and every distribution of the infectious period with a finite positive mean.
+
+## Why it is true
+Pick one person, Ann. Her *possible infectors* are the household members from whom the disease could travel to her. The more of them are still susceptible, the easier a second outbreak grows.
+- **After an epidemic:** if Ann escaped, all her possible infectors escaped too. Otherwise she would have been infected. So susceptible people come with their whole chain of infectors.
+- **After random vaccination** of the same share of people, each housemate is susceptible independently of Ann.
+
+The proof searches for Ann's possible infectors one contact at a time. At every step, whatever was seen before, the chance of finding another susceptible one is at least as large after an epidemic. So a population protected by an epidemic is easier to infect again than one with the same share vaccinated at random, and it needs more immune people.
+
+The [full proof](proof.md) is about one page and uses only the standard contact graph and Harris's inequality.
+
+**Limits.** It is about households of one common size. For mixed sizes the authors show that the order can reverse. It is about h~_D, not the exact level h_D of an epidemic that is stopped part-way. It compares a mathematical model with random vaccination by a perfect vaccine, and is not medical advice.
+
+## Status
+- **Newness:** no proof found by 23 December 2026 (web, arXiv, titles of citing works, about 20 public collections of AI results). lefttosolve.com lists it as open, without contributions. Not opened: L. Critcher's 2025 PhD thesis (Nottingham), which is said to repeat the conjecture, and a 2026 paper by Ball and Critcher.
+- **Checked:** `python check.py` lists all contact graphs for small households in exact fractions; `check_formula.py` is the agent's test for households of up to 15 people with the paper's own formula.
+- Found by an AI agent (Claude Opus), followed line by line by a second Claude Opus. A Claude Fable agent is working on the same question without knowing this answer. Not peer reviewed, no Lean proof yet.
