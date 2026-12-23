@@ -82,7 +82,7 @@ so alpha_j (M_i - M_j) <= gamma_ij/kappa_i. QED
 
 **Case 1: c > y_x.** x and all l_i are near; the far clients form a subset of R.
 *Moves.* tau_m arises from tau_0 by taking near clients out and putting them at the start, where they cost no step. Taking a near client out of a row does not increase D_z for the others, D, or U, for any activity pattern
-(check the two neighbours: a far->near step can be lost or handed on, never gained; two near->far steps are never created). So S_T, S_D, S_U >= 0.
+(write near as 0 and far as 1: deleting a 0 from a row can only merge blocks of 1s, and every step belongs to the start or end of such a block). So S_T, S_D, S_U >= 0.
 *x.* Given x active, tau' = x,C has the same steps as C alone, tau_0 = C,x has D_x = D(tau_0) = U(tau_0) = U^C (superscript C: the row C alone). So
  u = -E U^C - mF E Phi^C.       (5)
 Hence Lambda >= E U^C >= P(some right client beyond c is active). Integrated over c > y_x this gives E[(Y - y_x)^+].
@@ -145,7 +145,7 @@ Proved about K: only K <= C(n, n_L). Seen in floating-point experiments: at most
 *Claim:* the result is <= (1+d)^n OPT <= (1+eps) OPT.
 *Proof.* The cost of completing a partial order by a fixed skip-free rest is K + A + a(u-v) with |a| <= W, W = sum of the remaining p. Replacing it by the kept one of its cell changes the total by at most W d (u+v) = d W E|X| <= d * total, since each remaining active client arrives no earlier than |X| and is independent of X.
 Start from an optimal order and do this after each of the n steps; each time the total grows by a factor <= 1+d. QED
-The number of cells is O((n^2 B/eps)^2) if all numbers have at most B bits (the logarithm of the range of nonzero u is O(nB)), so O(n^6 B^2/eps^2) operations: a fully polynomial approximation scheme.
+The number of cells is O((n^2 B/eps)^2) if all numbers have at most B bits (the logarithm of the range of nonzero u is O(nB)), so O(n^6 B^2/eps^2) arithmetic operations on numbers of O(nB) bits: a fully polynomial approximation scheme.
 
 ## 7. Checks (all in `programs`; Python Fractions unless noted)
 

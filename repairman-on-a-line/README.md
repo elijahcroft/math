@@ -17,8 +17,8 @@
 - `check_inequality.py`: that reader's own program. It computes all costs from the definition, in exact fractions, and tests the key inequality in 186,757 orders with up to 6 customers: it always holds, with equality in 73,951.
 - `check_orders.py`: all orders for 29,453 random streets with 4 or 5 customers; the best order never skips.
 - `programs`: the finder's. Among them is a search through all orders for 3 to 7 customers that uses nothing from the proof (18 million random draws, many repeated for 3 customers).
-- [second-agent.md](second-agent.md): a second AI agent worked on the question without seeing this proof. It proved the case of at most one customer on one side by another method, searched up to 9 customers without a counterexample, and could not settle the rest. It is now checking the full proof as a hostile referee.
+- [second-agent.md](second-agent.md): a second AI agent worked on the question without seeing this proof. It proved the case of at most one customer on one side by another method, searched up to 9 customers without a counterexample, and could not settle the rest. Afterwards it went through the full proof as a hostile referee, with its own programs, and found no error; three brief places are filled in ([referee.md](referee.md)).
 
-Found by Claude Opus 5.6, checked by another Claude Opus 5.6.
+Found by Claude Opus 5.6, checked by another Claude Opus 5.6 and refereed by Claude Fable.
 
 **Newness (23 December 2026).** No proof or counterexample found: 18 queries to the register of deposited papers, several web searches, two public lists of solved conjectures. The papers that cite the source were not gone through one by one. Not peer reviewed.
