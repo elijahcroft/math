@@ -1,6 +1,6 @@
 # Full proofs
 
-Written by a Claude Fable agent on 23 December 2026. File names t1.py to t11.py refer to the folder `programs`.
+Written by a Claude Fable agent on 23 December 2026. File names t1.py to t13.py refer to the folder `programs`. Section 8 was written before Sections 12 to 14, which prove one half of its conjecture.
 
 ## 1. Model and notation
 
@@ -168,3 +168,76 @@ The move that decides is: firm m hops just to the left of firm m-1. Assume at th
 Computed (exact fractions, best replies by walking all breakpoints, t8.py): for n = 4, 6, ..., 18 the largest gain over all firms and all places is exactly 0 at g = g* + 10^-6, 1.01 g*, 1.5 g*, 4 g*, 30 g*, 6n^4, 10^9, and positive at g* - 10^-6 (firm m to just left of firm m-1), 0.9 g*, (g*+g_loc)/2, 1.01 g_loc. An earlier bisection on the largest gain (t2.py, n = 4..12), which does not use (*), gives the same numbers. A grid check that uses only the solver (t11.py, n <= 12) agrees.
 
 So for n <= 18 the picture is: no equilibrium for g < g*(n) (proved for g < g_loc(n); sample points in between), exactly one for g >= g*(n) (uniqueness proved; existence proved for g >= 6n^4, sample points in between).
+
+## 9 to 11. Notation for the exact limit
+
+n = 2m, l_i and X_i as in the stable placement, R_0 = 0, R_s = 1/(2 + 2/g - R_{s-1}), and
+
+    omega(g) = g (1 - R_{m-1}(g)) + 2 = g (1/R_m(g) - 1),
+    H(g) = g (g - 2m + 3) - (m-1)(g+1) omega(g).
+
+Inequality (*) of Section 8 is H(g) >= 0.
+
+## 12. Below g*(n) the hop gains
+
+**Lemma 7.** (a) omega is concave on g > 0, with omega(g) -> 2 as g -> 0. (b) H(g)/(g+1) is convex, tends to -2(m-1) < 0 as g -> 0 and to +infinity as g -> infinity; so H has exactly one positive root g*(n), H < 0 on (0, g*(n)) and H > 0 beyond. (c) H(g_loc(n)) < 0, so g_loc(n) < g*(n).
+
+*Proof.* (a) Let N = gT + 2I of size m (T tridiagonal (-1,2,-1)). By Lemma 3(b) with all c = 2, (N^(-1))_mm = 1/(g(2 + 2/g - R_{m-1})) = R_m/g. So omega(g) = 1/(N^(-1))_mm - g = min{ x'(gT + 2I)x : x_m = 1 } - g, a minimum of functions that are affine in g: concave. As g -> 0, R_m -> 0 like g/2, so g/R_m - g -> 2.
+(b) H/(g+1) = g - (2m-2) + (2m-2)/(g+1) - (m-1) omega(g): convex plus convex. At g -> 0 it tends to 0 - (m-1)*2. For large g, omega(g) <= g/m + 2 + 2(m-1) (Lemma 3(d): 1 - R_{m-1} <= 1/m + 2(m-1)/g), so H/(g+1) >= g(1 - (m-1)/m) - const -> infinity. A convex function that starts negative and tends to +infinity has one root and changes sign once.
+(c) At g = g_loc, R_{m-1} = (m-2)/(m-1) + 2/g, hence omega = g/(m-1) and H = g(g-2m+3) - (g+1)g = -2(m-1)g < 0. QED
+(Tested: t12.py, m = 2..15: second differences of H/(g+1) on 146 sample points, one sign change, H(g_loc) < 0.)
+
+**Theorem E.** Let n = 2m >= 4 and g > m-2. Move firm m to y = X_{m-1} - eta, where with kappa = (g-m+2)/(g(m-1)) > 0, Omega = (1+1/g) omega + 1, Den = kappa (g + omega) + Omega:
+
+    eta = l_m (2 + omega/g)/Den,     new share of the mover = l_m + Delta,     Delta = l_m (Omega/g - kappa)/Den.
+
+Delta > 0 exactly when (m-1)(g+1) omega > g(g-2m+3), i.e. when H(g) < 0. Consequently, for every g < g*(n) the candidate is not an equilibrium, and by Theorem A **there is no equilibrium at all for g < g*(n)**. (For g <= m-2 use Theorem C: m-2 < n(n-2)/2.)
+
+*Proof.* We write down the client equilibrium after the move and check (S); by Lemma 1(a) (whose uniqueness proof does not use positivity) it is the solution.
+Places in order: X_1, ..., X_{m-2}, y, X_{m-1}, 1/2, 1 - X_{m-1}, ..., 1 - X_1. Put tau = eta (1 + 1/g)/(m-1), W_m = l_m (kappa + 2 + 1/g)/Den, and W_i = W_m s_{n-i}/s_m for m <= i <= n, where s_0 = 0, s_1 = 1, s_{t+1} = (2 + 2/g) s_t - s_{t-1} (so s_t > 0 increases and s_t/s_{t+1} = R_t, W_n = 0, W_{m+1} = R_{m-1} W_m). Shares:
+
+    firms 1..m-2:  l_i - tau;    mover: lambda = l_m + Delta;    firm m-1: lambda - eta/g;
+    old firm i >= m+1:  l_{n+1-i} + W_{i-1} - W_i.
+
+Boundaries: b_i = X_i - i tau (i <= m-2); b_{m-1} = y; b_i = (old b_i) - W_i for i >= m (old b_m = 1/2, old b_i = place of firm i+1).
+The three numbers eta, Delta, W_m were obtained by solving the linear equations
+(E1) Delta = l_m/g - eta kappa, (E2) W_m = -Delta + eta(1 + 1/g), (E3) W_m omega = l_m + g Delta - eta;
+indeed (E1) gives Delta, then eta = (l_m/g - Delta)/kappa = l_m(2 + omega/g)/Den, then the numerator of -Delta + eta(1+1/g) is kappa + 2 + 1/g, and (E3) holds by substitution.
+Check of (S):
+* b_{m-1} = y: X_{m-2} - (m-2)tau + lambda = X_{m-1} - eta is, with lambda from the next line, (m-1)tau = eta(1+1/g). b_m = y + lambda - eta/g = 1/2 - W_m is (E2). b_n = 1 as W_n = 0.
+* i <= m-3: b_i <= X_i (tau >= 0), phi_i is the old value and share differences are the old ones.
+* i = m-2: b <= X_{m-2}, phi = -(y - X_{m-2}) = -(l_{m-1} - eta); the equation g(lambda - l_{m-2} + tau) = -(l_{m-1} - eta) reads lambda = l_{m-1} - tau + eta/g, which with tau as above is (E1).
+* i = m-1: b = y, phi = -eta: the share of firm m-1 is lambda - eta/g.
+* i = m (between X_{m-1} and 1/2), regime 0: phi = l_m - 2W_m; the equation g(l_m + W_m - W_{m+1} - lambda + eta/g) = l_m - 2W_m is (E3), because W_m - W_{m+1} = (1 - R_{m-1}) W_m.
+* i >= m+1, regime 0: phi = (old value) - 2W_i, and the equation becomes g(W_{i+1} - 2W_i + W_{i-1}) = 2W_i, which is the recursion of s.
+Regimes are as claimed provided: tau >= 0 and 0 <= eta <= l_{m-1} (the mover is between firms m-2 and m-1, boundaries left of the firms on the left), and 0 <= W_i <= (gap between the two firms at index i) for i >= m. Now eta > 0 and W_m > 0 since kappa, omega, Den > 0. eta <= l_{m-1} = l_m(1+1/g): because (1+1/g) Den >= Omega >= omega + 1 + omega/g >= 2 + omega/g (omega >= 2). W_m <= l_m: because Den >= kappa + Omega (as g + omega >= 1) and Omega >= 2 + 1/g. For i > m: 0 <= W_i <= W_m <= l_m <= l_{n+1-i} = gap at index i. For m = 2 there are no firms on the left and the same formulas hold (kappa = 1).
+Finally Delta > 0 iff Omega/g > kappa iff (g+1) omega + g > g(g-m+2)/(m-1) iff H(g) < 0. QED
+(Tested: t12.py, n = 4..20, 144 pairs (n,g) with g from m-2+1/7 to 10^6: the explicit shares equal the exact solver's output, and sign(Delta) = -sign(H).)
+
+**Corollary.** For even n >= 4: no equilibrium for g < g*(n); exactly one (the candidate) for g >= 6n^4. g*(4) = 4 + 2 sqrt 5; g*(n) = n^3/12 + O(n^2).
+
+## 13. Above g*(n): the part that is proved
+
+**Proposition 8.** Let n = 2m >= 4 and g > g_loc(n).
+(a) Firm k <= m cannot gain by any place inside its own slot [X_{k-1}, X_{k+1}] (for k = m: [X_{m-1}, 1 - X_{m-1}]).
+(b) Over all places y in the slot [X_{m-2}, X_{m-1}] (X_0 = 0), the largest share of firm m is l_m + Delta of Theorem E, attained at y* = X_{m-1} - eta. So firm m gains somewhere in that slot if and only if H(g) < 0, i.e. g < g*(n).
+
+*Proof.* For g > g_loc(n): g > n/2, and D_k(c) > 0 for every c in {0,2}^(n-1) and every k <= m. Indeed by Lemma 3(c),(d) the worst case is A_{k-2} = (k-2)/(k-1), c_k = 2, c_{k-1} = 0, B_{k+1} = R_{n-1-k}; (k-2)/(k-1) increases with k and R_{n-1-k} decreases with k, so k = m is the worst, and there the condition (m-2)/(m-1) + 2/g < R_{m-1}(g) is g > g_loc(n).
+(a) Steps 2 and 3 of Section 7 used only these two facts.
+(b) To the right of y*: take the exact solution at y* (Theorem E) as certificate in Lemma 4 for the mover at y in [y*, X_{m-1}], rank m-1. Only two relations change: at index m-2, phi = -(y - X_{m-2}) <= -(y* - X_{m-2}) (the ">=" side); at index m-1, phi(y*; y, X_{m-1}) = -(X_{m-1} - y) >= -eta (the "<=" side). So the share is <= l_m + Delta. To the left of y*: h(y) = y - b_{m-1}(y) has slope >= 1 - n/(2g) > 0 and h(y*) = 0, so the mover is never to the right of its cell; hence on every piece the slope is positive (Lemma 2, with D_{m-1}(c) > 0), and the share increases up to y*. QED
+(Tested: t12.py, n = 4..12, six values of g on both sides of g*(n): the maximum over 301 places of the slot never exceeds l_m + Delta and the share at y* equals it.)
+
+So the only thing missing for "equilibrium iff g >= g*(n)" is:
+
+**Open step.** For g*(n) <= g < 6n^4, firm k <= m does not gain in any slot other than its own, except that for (k, slot) = (m, m-1) this is Proposition 8(b).
+
+## 14. What is missing, and what was computed
+
+*Why it stalls.* For a target slot j the natural proof is the one of Proposition 8(b): the share is largest where the mover sits at the right end of its cell (j <= m), the firms on its left are all in regime -1, and the share there is (y - sum_{i<j} (y - X_i)/g)/j; a gain is possible iff that best place lies to the right of y_c = X_j - j(X_k - X_j)/(g-j+1). Deciding this needs the exact solution of the chain to the right of the mover: firms j..k-1 (each pushed one slot to the right, regime 0 with a forcing term), then firms k+1..m, then the right half. For (k,j) = (m,m-1) that chain is one firm plus a homogeneous recursion, which is why (*) is explicit. For general (k,j) the chain has two or three blocks with different recursions, and I did not find a closed form or a comparison that shows (m,m-1) is the binding case. To first order the margins are (k-j)(n-k-j)/(n^2 g) against second-order terms of size about n/g^2, so (m,m-1) is binding at leading order, but a proof must control the second-order terms exactly, not in absolute value.
+*Why no C n^3 from the method of Section 7.* There the exact gain is compared with the first-order gain using |error| <= 3n^2/g against a margin 1/(2n^2). The margin 1/n^2 is real (it is attained near (m,m-1)), and the second-order terms really are of size n^2/g in absolute value before cancellation; n^3 only comes out after the cancellation that the exact chain solution gives. So any bound better than n^4 needs the same missing step.
+
+*Computed (exact arithmetic).* t13.py: for n = 4, 6, 8, 10, 12 and 31 values of g spread geometrically between g*(n) and 6n^4, no firm has a profitable move from the candidate (best replies by walking all breakpoints). t8.py: the same for n <= 18 at g* + 10^-6, 1.01 g*, 1.5 g*, 4 g*, 30 g*, 6n^4, 10^9. No violation was ever found for g >= g*(n).
+
+**Conjecture (unchanged).** For even n >= 4 an equilibrium exists if and only if g >= g*(n). "Only if" is now Theorem E; "if" is proved for g >= 6n^4 and for the two families of moves in Proposition 8.
+
+New files: t12.py (Lemma 7, Theorem E, Proposition 8), t13.py and t13.txt (denser sample of g).

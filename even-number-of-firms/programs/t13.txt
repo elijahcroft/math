@@ -1,0 +1,5 @@
+4 31 values of g between g* and 6n^4: violations 0
+6 31 values of g between g* and 6n^4: violations 0
+8 31 values of g between g* and 6n^4: violations 0
+10 31 values of g between g* and 6n^4: violations 0
+12 31 values of g between g* and 6n^4: violations 0
