@@ -26,6 +26,13 @@ What was tried and how it turned out, 22 to 23 December 2026. The work was done 
 | 3/4 of the maximin share on a cycle, Lonc, Truszczynski 2020 | Survived short searches with 4 to 7 agents |
 | Tax rate 1/7 for bin packing games, Kern, Qiu 2012 | Survived; largest ratio found 1.159, below 7/6 |
 | Complete and EF1 reviewer assignments, Payan, Zick 2022, Conj. 3.1 | No example in 1.95 million small random cases; open |
+| Gene histories and species trees, Chauve, Ponty, Wallner 2020, Conj. 4.5 | True: [species-trees](species-trees) |
+| Edit-distance buckets, Chen, Shao 2023, Conj. 1 | False: [word-buckets](word-buckets) |
+| Speed of a tumour front, Colson and co-authors 2021, Conj. 3.17 | True up to 8/3 of the conjectured range: [tumour-front](tumour-front) |
+| Patch shares with degenerate noise, Hening, Nguyen, Yin 2018, Remark 2.7 | True for connected patches: [patch-shares](patch-shares) |
+| Gene noise without self-regulation, Wang, He 2023, Conj. 1 | True as intended, but in substance already in Dattani, Barahona 2017; false as literally worded |
+| Gene noise in networks with cycles, Wang, He 2023, Conj. 2 | Already settled by others (arXiv:2512.20887, arXiv:2605.15401) |
+| Two sign changes in a cost of incentives, Duong, Durbac, Han 2023 | Survived exact tests: up to 40 players, and eight sizes up to 200 |
 | Clumsy packing of the 3x6 rectangle, Miller, O'Connor, Shank 2022, Question 4.1 | 6, not 8: [clumsy-packing](clumsy-packing) |
 | Influence number of the minimum spanning tree at most 8, Biniaz, Maheshwari, Smid | Survived about 10 minutes of annealing with 10 to 18 points |
 | Spanning trees of degree at most 3 or 4 in the plane, Fekete and co-authors 1997, Conj. 7 | Survived for 5 to 8 points; the conjectured ratios are reached |
