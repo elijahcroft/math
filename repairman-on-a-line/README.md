@@ -13,6 +13,7 @@
 **The unit weights matter.** If whole groups at one point are always active together, skipping can be right: groups of 100, 20 and 1 at 10, -10, 9 with chances 1/5, 1, 1 cost 513 with a skip and at least 777 without.
 
 ## Checks
+- **Checked by computer in full** ([lean](lean), Lean 4 with Mathlib): for any number of customers at any places and all chances in (0,1], an order with a skip is never optimal, and an optimal order exists. The cost is defined there directly as the mean over all sets of customers who need a visit. Also checked: the values 32/5 and 801/125 of the example. A second AI model read the statements and repeated the whole check from a clean copy. Lean uses a somewhat different argument for the main step, so it confirms the theorem and not every line of the paper proof; the approximation scheme is not in Lean.
 - A second reader followed the proof line by line and found no error.
 - `check_inequality.py`: that reader's own program. It computes all costs from the definition, in exact fractions, and tests the key inequality in 186,757 orders with up to 6 customers: it always holds, with equality in 73,951.
 - `check_orders.py`: all orders for 29,453 random streets with 4 or 5 customers; the best order never skips.

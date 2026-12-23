@@ -79,6 +79,7 @@ For the rest an exhaustive search finds no labelling.
 **Not covered.** The exact value of dif(G) (a short search found no labelling with 5 differences either); whether 86 is anywhere near smallest (47-vertex ball has dif <= 4); how large dif - sum can get.
 
 ## Checks
+- **Checked by computer in full** ([lean](lean), Lean 4 with Mathlib): for every k >= 4 there is a finite connected graph with sum index k and difference index at least k+1, so the conjecture is false. A second AI model read the statements and repeated the whole check from a clean copy. Not in Lean: the small example with 86 points.
 - The proof of the theorem was read line by line by a second AI model (Claude Opus 5.6), which found no error. The definitions and the conjecture were compared with the text of the arXiv version.
 - `check.py` is that reader's own program. It rebuilds the 86-point network from the definition, confirms the four sums, and tests Lemma 1 on all 542,136 numberings of the 7-point piece with small difference sets: none has only one relation.
 - That 4 differences are not enough for the 86-point network rests on a computer search by two separate programs of the finder (about 31 million steps), not on the hand proof. For the theorem itself no computer is needed.

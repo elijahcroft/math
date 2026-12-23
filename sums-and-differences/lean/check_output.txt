@@ -1,0 +1,51 @@
+lean: Statement (2 s, peak 720 MB)
+lean: Labels (4 s, peak 861 MB)
+lean: Count (2 s, peak 749 MB)
+lean: Ball (2 s, peak 771 MB)
+lean: Main (2 s, peak 819 MB)
+lean: Examples (2 s, peak 762 MB)
+lean: Audit (2 s, peak 728 MB)
+def SumDiff.sums : {V : Type} → SimpleGraph V → (V → ℤ) → Set ℤ :=
+fun {V} G f => {s | ∃ u v, G.Adj u v ∧ s = f u + f v}
+def SumDiff.differences : {V : Type} → SimpleGraph V → (V → ℤ) → Set ℤ :=
+fun {V} G f => {s | ∃ u v, G.Adj u v ∧ s = |f u - f v|}
+def SumDiff.sumIndex : {V : Type} → SimpleGraph V → ℕ :=
+fun {V} G => sInf {m | ∃ f, Function.Injective f ∧ (sums G f).ncard = m}
+def SumDiff.diffIndex : {V : Type} → SimpleGraph V → ℕ :=
+fun {V} G => sInf {m | ∃ f, Function.Injective f ∧ (differences G f).ncard = m}
+def SumDiff.IndicesAreAttained : Prop :=
+∀ (V : Type) [Finite V] (G : SimpleGraph V),
+  (∀ (f : V → ℤ), (sums G f).Finite ∧ (differences G f).Finite) ∧
+    (∃ f, Function.Injective f ∧ (sums G f).ncard = sumIndex G) ∧
+      (∃ f, Function.Injective f ∧ (differences G f).ncard = diffIndex G) ∧
+        ∀ (f : V → ℤ), Function.Injective f → sumIndex G ≤ (sums G f).ncard ∧ diffIndex G ≤ (differences G f).ncard
+def SumDiff.MainTheorem : Prop :=
+∀ (k : ℕ), 4 ≤ k → ∃ V, ∃ (_ : Finite V), ∃ G, G.Connected ∧ sumIndex G = k ∧ k + 1 ≤ diffIndex G
+def SumDiff.Conjecture : Prop :=
+∀ (V : Type) [Finite V] (G : SimpleGraph V), diffIndex G ≤ sumIndex G
+def SumDiff.ballGraph : {k : ℕ} → (z : Fin k → ℤ) → (R : ℕ) → SimpleGraph ↥(ball z R) :=
+fun {k} z R => { Adj := fun v w => v ≠ w ∧ ∃ i, ↑v + ↑w = Pi.single i 2, symm := ⋯, loopless := ⋯ }
+def SumDiff.start : (k : ℕ) → Fin k → ℤ :=
+fun k i => if ↑i < 3 then 1 else if ↑i = 3 then -2 else 0
+def SumDiff.radius : ℕ → ℕ :=
+fun m => 2 * m * (600 * m) ^ (m - 1)
+main_theorem : MainTheorem
+conjecture_false : ¬Conjecture
+indices_are_attained : IndicesAreAttained
+SumDiff.Examples.sumIndex_triangle : sumIndex Examples.triangle = 3
+SumDiff.Examples.diffIndex_triangle : diffIndex Examples.triangle = 2
+'SumDiff.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumDiff.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumDiff.indices_are_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumDiff.Examples.sumIndex_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumDiff.Examples.diffIndex_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms used: Classical.choice, propext, Quot.sound
+second check with leanchecker, one module at a time
+leanchecker: Statement ok (7 s, peak 354 MB)
+leanchecker: Labels ok (8 s, peak 349 MB)
+leanchecker: Count ok (7 s, peak 341 MB)
+leanchecker: Ball ok (7 s, peak 260 MB)
+leanchecker: Main ok (7 s, peak 346 MB)
+leanchecker: Examples ok (7 s, peak 349 MB)
+leanchecker: Audit ok (7 s, peak 145 MB)
+All good.
