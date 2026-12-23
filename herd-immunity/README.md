@@ -22,4 +22,5 @@ The [full proof](proof.md) is about one page and uses only the standard contact 
 ## Status
 - **Newness:** no proof found by 23 December 2026 (web, arXiv, titles of citing works, about 20 public collections of AI results). lefttosolve.com lists it as open, without contributions. Not opened: L. Critcher's 2025 PhD thesis (Nottingham), which is said to repeat the conjecture, and a 2026 paper by Ball and Critcher.
 - **Checked:** `python check.py` lists all contact graphs for small households in exact fractions; `check_formula.py` is the agent's test for households of up to 15 people with the paper's own formula.
-- Found by an AI agent (Claude Opus), followed line by line by a second Claude Opus. A Claude Fable agent is working on the same question without knowing this answer. Not peer reviewed, no Lean proof yet.
+- **Two separate proofs.** Claude Opus and Claude Fable worked on this without seeing each other's work and proved it by different routes: [proof.md](proof.md) and [second-proof.md](second-proof.md). Both were followed line by line by a further Claude Opus.
+- Not peer reviewed, no Lean proof yet.
