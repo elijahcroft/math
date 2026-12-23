@@ -32,7 +32,9 @@ The new j-th largest value is max(Vj, min(Z, V(j-1))).
 
 1. *Tails.* Let a_j(x) = P(Vj > x), a_0 = 1. In steady state the average decrease and increase of (Vj - x)^+ balance: a_j(x) = L * integral over u >= x of P(Vj <= u < min(Z, V(j-1))) du. If Z > u, then S > u or
    u lies in an interval of length Vk. So a_j(x) <= L * (integral over u >= x of P(S>u) a_(j-1)(u) du) + LW. By induction a_j(x) <= (Lg(x))^j/j! + LW * (sum for i = 0..j-1 of (Lg(x))^i/i!).
-2. *Upper bound.* The same balance for Vk^2/2 gives W <= LmW + L * integral of u P(S>u) a_(k-1)(u) du. Insert step 1 and use: the integral of u P(S>u) g(u)^i du is J_(i+1)/(i+1).
+2. *Upper bound.* The same balance for Vk^2/2 gives W = L * E[(min(Z, V(k-1))^2 - Vk^2)/2]. For all values with V(k-1) >= Vk, (min(Vk+S, V(k-1))^2 - Vk^2)/2 <= min(S, V(k-1))^2/2 + S*Vk. (If V(k-1) >= Vk+S, both
+   sides are S^2/2 + S*Vk. Otherwise the left side is (V(k-1)^2-Vk^2)/2, which is at most (S^2+2S*Vk)/2 if V(k-1) >= S, and at most V(k-1)^2/2 if not.) The arriving customer's own S is independent of the V's, so
+   W <= LmW + L * integral of u P(S>u) a_(k-1)(u) du. Insert step 1 and use: the integral of u P(S>u) g(u)^i du is J_(i+1)/(i+1).
 3. *Lower bound.* If at least k past customers have service time minus time since arrival above x, none of them can be gone after a further time x. So all servers are busy then, and Vk > x. The number of such customers is
    Poisson with mean L g(x). QED
 
@@ -45,14 +47,15 @@ The new j-th largest value is max(Vj, min(Z, V(j-1))).
 | moments n | result |
 |---|---|
 | 2, 3 | true (proved in the thesis) |
-| 4 | false for 2 servers; no failure found for 3 to 8 servers |
-| 5 | false for 2 to 5 servers; no failure found for 6, 7, 8 |
+| 4 | false for 2 servers. For 3 or more: D* cannot be beaten by small changes (proved), and no failure was found |
+| 5 | false for 2 to 5 servers, **true for 6 or more** ([proof](five-moments.md)) |
 | 6 or more | **false for every number of servers** |
 
 The last row comes from placing three of the values very close together; the full proof will be added here. For 2 servers and odd n >= 5 the claimed smallest case is never the smallest at low load.
 
 ## Status
 - **Checked:** exact fractions (`python check_all.py`), including n = 6 with 2 to 12 servers. `check_first_proof.py` belongs to a different, earlier proof. `simulate.js` (Node) repeats the busy-load runs.
-- **Two AI agents** disproved it separately with different proofs. The proofs were then followed step by step by a second AI model. Not peer reviewed.
+- **Two AI agents** disproved it separately with different proofs. The proofs were then followed step by step by a second AI model. One of the two agents refereed the other's
+  statements without seeing the proofs: it proved the lower bound and the last statement on odd n again, and asked for more detail in the upper bound, now given in step 2. Not peer reviewed.
 - **Newness:** no earlier proof or disproof found by 23 December 2026. Checked: the thesis, the tech report, and the papers listed as citing the journal version (21 on Semantic Scholar, 16 on OpenAlex), mostly by title.
   The journal version itself has not been read. For a single server, a related two-moment conjecture was disproved by van Leeuwaarden (arXiv:2612.14595, 9 December 2026).
