@@ -37,4 +37,4 @@ M. van Ee (PhD thesis, VU Amsterdam 2017, Conjecture 6.10) studies k paths that 
 
 Found by Claude Opus 5.6, checked by another Claude Opus 5.6. Proofs: [proofs.md](proofs.md).
 
-**Newness (23 December 2026).** No correction or answer found in the register of deposited papers or in web searches. Not read: the publisher's page of the EJOR paper (a correction note would stand there) and O. Kella's paper of 1993. The slip should be shown to the authors before anything is made of it. Not peer reviewed.
+**Newness (23 December 2026).** No correction or answer found in the register of deposited papers or in web searches. The Crossref record of the EJOR paper (DOI 10.1016/j.ejor.2020.02.026) lists no correction and two citing papers. Not read: the publisher's own page, the two citing papers, and O. Kella, "Star search - a different show" (Israel J. Math. 81 (1993) 145-159). The slip should be shown to the authors before anything is made of it. Not peer reviewed.
