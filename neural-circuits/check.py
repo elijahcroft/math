@@ -48,3 +48,8 @@ hub = [(i, 14) if i < 14 else (14, i) for i in range(18) if i != 14]; B59 = cliq
 print('14 neurons, self-connections: missing', len(A14), 'formula', formula(14, A14, True), '| mod p:', deficiency_mod(14, A14), '| moments:', *deficiency_float(14, A14, True))
 print('   control, one pair less missing:', formula(14, A14[1:], True), deficiency_mod(14, A14[1:]), deficiency_float(14, A14[1:], True)[0])
 for name, Q in (('59', B59), ('57', B57)): print('18 neurons, no self-connections: missing', len(Q), 'formula', formula(18, Q, False), '| moments:', *deficiency_float(18, Q, False))
+two = lambda p, q: [(i, p + j) for i in range(p) for j in range(q)]
+def formula_two(p, q, i, loops):                              # two sessions sharing i neurons: only the numbers of chosen neurons matter
+    n = p + q + i; m = p * q; e = n * (n - 1) // 2 + (0 if loops else n)
+    return max([0, 3 * m - e] + [3 * (x * q + y * p - x * y) - 2 * a * (n - a) - (0 if loops else n) for x in range(p + 1) for y in range(q + 1) for a in range(max(1, x + y), min(n // 2, x + y + i) + 1)])
+for p, q, i in ((9, 10, 5), (10, 10, 5)): print('two sessions sharing %d neurons, %d neurons in all: formula' % (i, p + q + i), formula_two(p, q, i, True), '| moments:', *deficiency_float(p + q + i, two(p, q), True))

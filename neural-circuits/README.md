@@ -10,7 +10,11 @@ Failing either test means the wiring cannot be determined (proved in the paper).
 
 **Result: the conjecture is false**, with and without self-connections.
 
-## The counterexample
+## The simplest picture: two recording sessions
+Record **25 neurons** in two sessions of 15 neurons each, with 5 neurons in both. The tests say that this is enough. In fact 5 free directions remain (self-connections allowed). Sessions of 14 and 15 neurons with 5 in common, 24 neurons in all, already fail. Without self-connections two sessions of 20 neurons
+with 6 in common fail (34 neurons).
+
+## The smallest counterexample we know
 Take **14 neurons**: two groups of 6 and 2 extra neurons. Two neurons of the same group are never recorded together (30 missing pairs); all other pairs are. Self-connections are allowed.
 
 Both tests are passed. Still, a generic circuit of this kind can be changed continuously without changing any recorded number.
@@ -26,6 +30,6 @@ The [full proof](proof.md) is one page of linear algebra (Theorem 1), with a sec
 ## Status
 - **Newness:** the conjecture is two days old. No proof or disproof found by 23 December 2026 on arXiv and the web; a check of public AI collections is running.
 - **Checked:** `python check.py` (needs numpy) confirms the counterexamples in two ways: with the paper's linear system modulo a prime, and directly from the definition in floating point. Recording one more pair in the 14-neuron pattern removes the problem.
-- Found by an AI agent (Claude Opus), proof followed by hand and checked with separate programs by a second Claude Opus. A Claude Fable agent is still working on the same question without knowing this answer.
+- Found by an AI agent (Claude Opus), proof followed by hand and checked with separate programs by a second Claude Opus. **A Claude Fable agent disproved the conjecture separately**, without seeing this answer, with the two-session examples. Both proofs rest on the same idea.
 - **Not settled:** whether 14 and 18 are the smallest sizes, and what the right formula is. The paper's theorems are not affected.
 - Not peer reviewed.
