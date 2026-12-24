@@ -1,0 +1,29 @@
+# 2. Rising prices: betting everything is not always best
+
+**The question.** You need more money than you have, and the only way to get it is a casino with one kind of bet. The price of what you want goes up a little every day. How should you bet to have the best chance of getting there?
+
+**What was believed.** "Bold play" means betting everything, or just enough to reach the goal. When prices stand still it is the best plan in any fair or unfair casino. R. Chen, L. Shepp and A. Zame (2004) saw that rising prices can break this, and made two conjectures about when bold play stays best.
+
+**What breaks it.** Both conjectures fail. In these casinos a more careful first bet, followed by bold play, wins more often:
+
+| a win pays | price rise per bet | chance to win a bet | careful first bet | bold play |
+|---|---|---|---|---|
+| 0.8 times the stake | 2% | 5/9 (fair) | **52.20%** | 52.10% |
+| 0.8 times the stake | 2% | 111/200 (unfair) | **52.12%** | 52.03% |
+| 2 times the stake | 5% | 1/3 (fair) | **25.93%** | 25.33% |
+
+**The whole answer.** We also have an exact rule for every casino of this kind: bold play is best exactly when one number passes a simple test. In a fair casino that pays more than the stake it is *never* best once prices rise.
+
+**See it yourself.** `python check_2_rising_prices.py` (under a second, exact fractions).
+
+**Why it matters.** Bold play is a classic result of probability theory (Dubins and Savage, 1965). This settles when it survives rising prices.
+
+**How sure are we?**
+- **Checked completely by computer** in the proof language Lean 4, including the exact rule, with no outside theorem assumed. Plans that toss extra coins are left out there.
+- Also a proof on paper, refereed by two further AI models.
+- Earlier disproof for rising prices: none found. A close relative of the effect has been known since R. Chen's work of 1977 (a fixed goal, where late success counts less), so the idea is not new, only the case of rising prices. Those older papers have not been read.
+- Not peer reviewed.
+
+**Source.** R. Chen, L. Shepp, A. Zame, *Journal of Applied Probability* 41 (2004), 587-592; repeated in R. Chen, L. Shepp, Y.-C. Yao, C.-H. Zhang, same journal 42 (2005), 121-137. **Full details:** [bold-play](../bold-play)
+
+*This is about probability, not advice for gamblers: in all these casinos you break even at best.*

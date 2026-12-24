@@ -1,7 +1,7 @@
 # own checks for "dif(G) <= sum(G) is false"
 import json,itertools,sys
 from fractions import Fraction as F
-E=None; g=json.load(open(sys.argv[1])); print(type(g).__name__, list(g)[:6] if isinstance(g,dict) else len(g))
+E=None; g=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'programs/graph86.json')); print(type(g).__name__, list(g)[:6] if isinstance(g,dict) else len(g))
 # rebuild the 86-vertex graph from the definition instead of using the file
 k=4
 def nb(v): return [tuple((2 if t==i else 0)-v[t] for t in range(k)) for i in range(k)]
