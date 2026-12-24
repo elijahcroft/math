@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use a result, proof or program from this repository, please cite it."
+title: "math: counterexamples and proofs for published conjectures"
+type: software
+authors:
+  - family-names: Croft
+    given-names: Elijah
+repository-code: "https://github.com/elijahcroft/math"
+url: "https://github.com/elijahcroft/math"
+date-released: 2026-12-23
+license:
+  - MIT
+  - CC-BY-4.0
