@@ -64,10 +64,10 @@ F_2(.)/(1-F_1(x)). The proof bounds it without the division. The slip is in the 
 
 **Correct criterion (proved).** Let p_1/b_1 >= p_2/b_2. Not turning is optimal if and only if
 
-  (x+y)(1-F_1(x)) >= (b_1+y) F_2(y)  for all 0 <= x < b_1, 0 < y <= b_2.   (*)
+  (x+y)(1-F_1(x)) >= (b_1+y) F_2(y)  for all 0 <= x < b_1, 0 < y <= b_2.   (\*)
 
-Their condition is (*) on the two edges x = 0 and y = b_2 only.
-*Proof.* The best search without turns goes to b_1 first, C = b_1 p_2. The search x, y, b_1, b_2 has C - b_1 p_2 = (x+y)(1-F_1(x)) - (b_1+y)F_2(y), so (*) is
+Their condition is (\*) on the two edges x = 0 and y = b_2 only.
+*Proof.* The best search without turns goes to b_1 first, C = b_1 p_2. The search x, y, b_1, b_2 has C - b_1 p_2 = (x+y)(1-F_1(x)) - (b_1+y)F_2(y), so (\*) is
 necessary. Conversely let A(w) = b_1(p_2 - F_2(w)) be the cost of finishing when the left ray is explored to w. For a leg to x on ray 1 (x = 0 if none) and
 the next leg to y on ray 2, cost of the two + A(y) - A(w) = (x+y)(1-F_1(x)) - (b_1+y)F_2(y) + (b_1-x)F_2(w) >= 0. Adding up gives C >= A(0) = b_1 p_2: if ray 2 is
 finished first then A = 0; if ray 1 is, its last leg costs exactly A(w). Infinitely many legs: as in C1. QED

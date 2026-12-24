@@ -10,7 +10,7 @@
 
 **See it yourself.** `python check_4_numbered_networks.py` (under a second). It checks the 86-point network and its 4 sums, and the final count of the proof for a larger network. It does *not* repeat the long search showing that 4 differences are never enough for the 86 points.
 
-**Why it matters.** J. Harrington and co-authors had first proposed an exact formula linking the two counts. Haslegrave showed that the formula is wrong and suggested this weaker rule as what should still hold. Even the weaker rule fails.
+**Why it matters.** J. Harrington and co-authors first proposed an exact formula linking the two counts. When it turned out to be wrong, they proposed instead that the number of differences lies between half the number of sums and the number of sums. Haslegrave disproved the lower half and conjectured the upper half again. The upper half fails too.
 
 **How sure are we?**
 - **The general statement is checked completely by computer** in the proof language Lean 4.

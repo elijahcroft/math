@@ -95,7 +95,7 @@ the other fluxes follow: b_i = a_i - (change of y_i1)/h, c_i = b_i - (change of 
 | 16 | 0.641 | 0.000652 | 0.00301 | 4.63e-06 | 5.35e-06 | 0.00021 | 2.34e-05 |
 
 On a segment every rate is a linear function or a product of two, so the cost is a finite sum of logarithms of rationals (mean of ln over a segment from p to q = (q ln q - p ln p)/(q-p) - 1).
-- cost = 1.034343555836370168861426...  - A >= psi(7.69380989) = 1.045418760285776587...  - margin 0.011075.
+- cost = 1.034343555836370168861426...; A >= psi(7.69380989) = 1.045418760285776587...; margin 0.011075.
 Programs: cert.py (Python fractions, atanh series with remainder) and verify.js (BigInt intervals, repeated square roots; plus a crude quadrature 1.0343427). Same digits.
 Even with all data rounded to 2 digits the cost is 1.044240 < A. beta = 3: 32 segments, 3 digits, cost 0.283983637... < 0.285994652... (cert_b3_J32_s3.json).
 At the very end a flux ratio blows up; the last segment is cut just before 0 and Step 2 finishes.
