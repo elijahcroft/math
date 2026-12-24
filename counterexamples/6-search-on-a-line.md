@@ -26,7 +26,7 @@ These chances are forward biased, so the theorem says not to turn early. That ta
 **How sure are we?**
 - **Checked completely by computer** in the proof language Lean 4: the counterexample, the correct condition, and the direction that holds (for finitely many places).
 - Also short proofs on paper.
-- Earlier correction: none found. The authors were written to on 23 December 2026.
+- Earlier correction: none found. An older condition by O. Kella (1993) is, by its abstract, only a sufficient one; that paper has not been read. The authors were written to on 23 December 2026.
 - Not peer reviewed.
 
 **Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587688](https://doi.org/10.5281/zenodo.25587688)

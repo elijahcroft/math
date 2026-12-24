@@ -23,7 +23,7 @@ So the infection dies out sooner than the formula says. In a town of 1,000 peopl
 - Proof on paper, with the price of the path computed exactly by three programs, and a fourth in decimals.
 - A second AI agent disproved it separately with its own path.
 - The formula fails for every kind of unequal infectiousness when the infection is only just able to spread; that part uses computer algebra and was not repeated by anyone.
-- Earlier disproof: none found. One related paper (Ball and Clancy, 2023) has not been read.
+- Earlier disproof: none found. Clancy's second paper of 2018 allows any infectious period when people differ in how easily they catch the infection, but only the exponential law when they differ in how infectious they are. One related paper (Ball and Clancy, 2023) has not been read; as Clancy describes its model in 2025, new infections depend only on the total number infected, so unequal infectiousness is not covered.
 - Not peer reviewed.
 
 **Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587649](https://doi.org/10.5281/zenodo.25587649)

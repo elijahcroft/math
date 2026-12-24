@@ -15,7 +15,7 @@ By Elijah Croft, found with computational help from Claude (Anthropic). Nothing 
 
 Each paper has its own permanent link on Zenodo, a public research archive run by CERN.
 
-**Why these six?** Each breaks a claim that was printed or is openly published, no earlier disproof was found, and each was checked in at least two independent ways. "None found" describes a search, not a guarantee of being first; every page says what has not been read.
+**Why these six?** Each breaks a claim that was printed or is openly published, no earlier disproof was found, and each was checked in at least two independent ways. "None found" describes a search, not a guarantee of being first; every page says what has not been read, and [newness-check.md](newness-check.md) lists what was searched.
 
 ## Check one yourself
 You need Python 3 and nothing else. [Download the files](https://github.com/elijahcroft/math/archive/refs/heads/main.zip), unzip, open the folder `counterexamples` and run, for example:
