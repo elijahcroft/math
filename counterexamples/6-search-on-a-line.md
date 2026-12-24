@@ -29,4 +29,6 @@ These chances are forward biased, so the theorem says not to turn early. That ta
 - Earlier correction: none found. The authors were written to on 23 December 2026.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587688](https://doi.org/10.5281/zenodo.25587688)
+
 **Source.** S. Alpern, T. Lidbetter, "Search and delivery man problems: When are depth-first paths optimal?", *European Journal of Operational Research* 285 (2020), 965-976, Theorem 7 ([arXiv:1910.13178](https://arxiv.org/abs/1910.13178)). **Full details:** [search-without-turning](../search-without-turning)

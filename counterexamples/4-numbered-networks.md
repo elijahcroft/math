@@ -19,4 +19,6 @@
 - Earlier disproof: none found.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587615](https://doi.org/10.5281/zenodo.25587615)
+
 **Source.** J. Haslegrave, "Sum index, difference index and exclusive sum number of graphs" (2023), Conjecture 5.3 in [arXiv:2104.06959](https://arxiv.org/abs/2104.06959). **Full details:** [sums-and-differences](../sums-and-differences)

@@ -24,6 +24,8 @@
 - Earlier disproof for rising prices: none found. A close relative of the effect has been known since R. Chen's work of 1977 (a fixed goal, where late success counts less), so the idea is not new, only the case of rising prices. Those older papers have not been read.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587535](https://doi.org/10.5281/zenodo.25587535)
+
 **Source.** R. Chen, L. Shepp, A. Zame, *Journal of Applied Probability* 41 (2004), 587-592; repeated in R. Chen, L. Shepp, Y.-C. Yao, C.-H. Zhang, same journal 42 (2005), 121-137. **Full details:** [bold-play](../bold-play)
 
 *This is about probability, not advice for gamblers: in all these casinos you break even at best.*

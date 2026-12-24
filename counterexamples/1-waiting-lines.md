@@ -25,4 +25,6 @@ It also happens in busy systems: service times 3, 5, 9 (24, 36 and 4 out of 64) 
 - Earlier disproof: none found. The printed journal version has not been read; the conjecture was read in the thesis.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587468](https://doi.org/10.5281/zenodo.25587468)
+
 **Source.** V. Gupta, PhD thesis, Carnegie Mellon CMU-CS-11-114 (2011), Conjecture 3.1, Case 2 (i). **Full details:** [queue-moments](../queue-moments)

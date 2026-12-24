@@ -26,4 +26,6 @@ Count them: tasks 5 and 6 (importance 168 and 167) get 8 turns each, task 7 (imp
 - Earlier disproof: none found in two rounds of searching. The conjecture was read in the authors' 2017 report and thesis, not in the 2018 journal article.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587573](https://doi.org/10.5281/zenodo.25587573)
+
 **Source.** B. Pessoa, D. Aloise, L. Cabral, [GERAD report G-2017-37](https://www.gerad.ca/papers/G-2017-37.pdf), Conjecture 1; journal version *Computers & Operations Research* 91 (2018), 121-131. **Full details:** [fair-sequences](../fair-sequences)

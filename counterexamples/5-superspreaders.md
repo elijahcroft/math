@@ -26,4 +26,6 @@ So the infection dies out sooner than the formula says. In a town of 1,000 peopl
 - Earlier disproof: none found. One related paper (Ball and Clancy, 2023) has not been read.
 - Not peer reviewed.
 
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587649](https://doi.org/10.5281/zenodo.25587649)
+
 **Source.** D. Clancy, "Persistence time of SIS infections in heterogeneous populations and networks", *Journal of Mathematical Biology* 77 (2018), 545-570, Discussion ([open access](https://pmc.ncbi.nlm.nih.gov/articles/PMC6132977/)). **Full details:** [persistence-times](../persistence-times)
