@@ -24,7 +24,7 @@
 - Earlier disproof of these two conjectures: none found. Close relatives are known, so the idea itself is not new. Bold play can fail when late success counts less (R. Chen, 1977). It can also fail when the number of bets is limited (Dvoretzky, in the book of Dubins and Savage; Y.-C. Yao, 2007, who also names a case with a limited number of bets, rising prices and a win of more than the stake). The conjectures are about unlimited play. Yao's paper has been read (introduction and theorems); Chen's is known only through it.
 - Not peer reviewed.
 
-**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587535](https://doi.org/10.5281/zenodo.25587535)
+**Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587534](https://doi.org/10.5281/zenodo.25587534) (this link opens the newest version)
 
 **Source.** R. Chen, L. Shepp, A. Zame, *Journal of Applied Probability* 41 (2004), 587-592; repeated in R. Chen, L. Shepp, Y.-C. Yao, C.-H. Zhang, same journal 42 (2005), 121-137. **Full details:** [bold-play](../bold-play)
 
