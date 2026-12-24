@@ -26,6 +26,6 @@
 
 **Paper.** PDF with the full proof, and all programs: [doi.org/10.5281/zenodo.25587534](https://doi.org/10.5281/zenodo.25587534) (this link opens the newest version)
 
-**Source.** R. Chen, L. Shepp, A. Zame, *Journal of Applied Probability* 41 (2004), 587-592; repeated in R. Chen, L. Shepp, Y.-C. Yao, C.-H. Zhang, same journal 42 (2005), 121-137. **Full details:** [bold-play](../bold-play)
+**Source.** R. Chen, L. Shepp, A. Zame, *Journal of Applied Probability* 41 (2004), 587-592; repeated in R. Chen, L. Shepp, Y.-C. Yao, C.-H. Zhang, same journal 42 (2005), 121-137. Close relatives: R. Chen, *Z. Wahrscheinlichkeitstheorie* 39 (1977), 167-174; Y.-C. Yao, *Journal of Applied Probability* 44 (2007), 212-225. **Full details:** [bold-play](../bold-play)
 
 *This is about probability, not advice for gamblers: in all these casinos you break even at best.*
