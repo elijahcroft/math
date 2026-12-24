@@ -73,7 +73,7 @@ the next leg to y on ray 2, cost of the two + A(y) - A(w) = (x+y)(1-F_1(x)) - (b
 finished first then A = 0; if ray 1 is, its last leg costs exactly A(w). Infinitely many legs: as in C1. QED
 *Tests (exact).* The identity on 60,000 random inputs; the criterion agreed with the exact optimum in all 21,000 random two-ray distributions.
 
-**What it matters.** C2 is the most useful item: a published theorem with a short counterexample and a short repair. C1 closes the thesis's question.
+**Scope.** C2 repairs a published theorem. C1 answers the question of the thesis.
 For three or more rays an exact criterion remains open; C1 gives a sufficient condition, wider than Kella's (1993) as the thesis explains.
 **Searches.** Five web searches (thesis conjecture, Kella's condition, one-turn searches, corrigendum to the EJOR paper, later uses of "forward biased"):
 no settlement, no correction. Not opened: Kella's paper itself, the ScienceDirect page of the EJOR paper (a note there would not have been seen).

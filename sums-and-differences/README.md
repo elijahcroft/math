@@ -27,14 +27,14 @@ Edges: the triangle v1v2v3, the edges v_i w_i, the edges w_i z. (K4 with the thr
 
 ### Difference labellings as walks
 Let f be injective on a connected graph F containing H, all differences in D = {d_1,...,d_K} (distinct, positive).
-Give the directed edge u->v the label s*eps_j in Z^K when f(v)-f(u) = s*d_j, s = +1 or -1. Let pi: Z^K -> Z, pi(eps_j) = d_j, L = ker pi.
+Give the directed edge u->v the label s\*eps_j in Z^K when f(v)-f(u) = s\*d_j, s = +1 or -1. Let pi: Z^K -> Z, pi(eps_j) = d_j, L = ker pi.
 Labels of a walk add up to a vector n with pi(n) = change of f. So a closed walk has label sum in L.
-L contains no m*eps_j (m != 0), and no eps_i + eps_j or eps_i - eps_j (i != j).
+L contains no m\*eps_j (m != 0), and no eps_i + eps_j or eps_i - eps_j (i != j).
 
 **Lemma 1.** The label sums of the cycles of H (lengths 3 and 5) span a space of dimension at least 2.
 
 Proof. Let a, b, c be the labels of v1->v2, v2->v3, v3->v1, and rho = a+b+c in L.
-(1) No two of a,b,c are opposite (the third would lie in L), and they are not all equal. So |rho|_1 = 3, the sizes of its nonzero entries are 1,1,1 or 2,1,
+(1) No two of a,b,c are opposite (the third would lie in L), and they are not all equal. So |rho|\_1 = 3, the sizes of its nonzero entries are 1,1,1 or 2,1,
 its entries have gcd 1, and rho+c, rho+a, rho+b have 1-norm 4 (no cancellation).
 (2) Suppose the span has dimension 1. Then every cycle sum is an integer multiple of rho.
 Let q_i be the label sum of z->w_i->v_i. The three 5-cycles give
@@ -52,14 +52,14 @@ All cases are impossible. QED
 
 **Lemma 2.** If every vertex of F is within distance R of z, then |V(F)| <= 10 (2R+15)^(K-2).
 
-Proof. f(v)-f(z) = pi(n) with |n|_1 <= R. By Lemma 1 L contains independent rho1 = rho (1-norm 3, entries at most 2 in size) and rho2
-(1-norm <= 5). Choose i, j with the 2x2 minor Delta of (rho1,rho2) in columns i,j largest in size; 1 <= |Delta| <= 2*5 = 10.
+Proof. f(v)-f(z) = pi(n) with |n|\_1 <= R. By Lemma 1 L contains independent rho1 = rho (1-norm 3, entries at most 2 in size) and rho2
+(1-norm <= 5). Choose i, j with the 2x2 minor Delta of (rho1,rho2) in columns i,j largest in size; 1 <= |Delta| <= 2\*5 = 10.
 Let alpha, beta be real with n - alpha rho1 - beta rho2 =: x zero in places i, j. By Cramer and the choice of i,j,
 |x_l| <= |n_l|+|n_i|+|n_j| <= R. Replace n by n' = n - floor(alpha) rho1 - floor(beta) rho2 = x + {alpha} rho1 + {beta} rho2: same pi.
 (n'_i,n'_j) lies in a half-open parallelogram with |Delta| <= 10 lattice points; every other |n'_l| <= R+7. Count. QED
 
-**End of the proof.** Two steps change v into v+2(e_j-e_i). So the ball of radius 2s about z contains z+2x for all x in Z^k with sum 0 and |x|_1 <= 2s.
-With s = (k-1)u this includes all choices |x_1|,...,|x_(k-1)| <= u, so the ball F of radius R = 2(k-1)u has at least (2u+1)^(k-1) vertices.
+**End of the proof.** Two steps change v into v+2(e_j-e_i). So the ball of radius 2s about z contains z+2x for all x in Z^k with sum 0 and |x|\_1 <= 2s.
+With s = (k-1)u this includes all choices |x_1|,...,|x\_(k-1)| <= u, so the ball F of radius R = 2(k-1)u has at least (2u+1)^(k-1) vertices.
 If dif(F) <= k, enlarge D to exactly k elements; Lemma 2 gives (2u+1)^(k-1) <= 10 (4(k-1)u+15)^(k-2), false for u large.
 So dif(F) >= k+1 while sum(F) = k. For k = 4, u = 185 is enough (51064811 > 49952250), i.e. the ball of radius 1110. QED
 

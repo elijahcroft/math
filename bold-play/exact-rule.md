@@ -145,22 +145,22 @@ n -> infinity gives (T), so bold play is optimal by 1.2. With Section 2 this pro
 (By-product: a superfair casino with 1/(1+r) < w <= 1/2 and w < p has C(1/lambda) >= (1/lambda)^kappa > 1/r, so (B) fails and bold play is not optimal.)
 
 ## 5. Critical inflation rates
-On [0,1] C grows with a, and it depends continuously on a (stated without proof; it matters only for a = a* itself), so V_a(1/r) and V_a(h) do not increase with a. Hence
-- r>1, w<1/(1+r): the good rates are exactly 0<a<=a* for one number a*<1/r (the set could be empty; it was not in the cases computed).
-- r<1, 1/2<w<1/(1+r), r>0.618: the bad rates are exactly a*<a<r^2+r-1 (possibly none). From r^2+r-1 on bold play is optimal again.
+On [0,1] C grows with a, and it depends continuously on a (stated without proof; it matters only for a = a\* itself), so V_a(1/r) and V_a(h) do not increase with a. Hence
+- r>1, w<1/(1+r): the good rates are exactly 0<a<=a\* for one number a\*<1/r (the set could be empty; it was not in the cases computed).
+- r<1, 1/2<w<1/(1+r), r>0.618: the bad rates are exactly a\*<a<r^2+r-1 (possibly none). From r^2+r-1 on bold play is optimal again.
 
-| r | w | 1/(1+r) | a* | bad range |
+| r | w | 1/(1+r) | a\* | bad range |
 |---|---|---|---|---|
-| 2 | 0.33 | 0.3333 | 0.0023076 | (a*, 2) |
-| 2 | 0.30 | 0.3333 | 0.0197598 | (a*, 2) |
-| 2 | 0.25 | 0.3333 | 0.0489030 | (a*, 2) |
-| 1.5 | 0.39 | 0.4 | 0.0148433 | (a*, 1.5) |
-| 3 | 0.24 | 0.25 | 0.0037152 | (a*, 3) |
-| 0.8 | 0.555 | 0.5556 | 0.0057534 | (a*, 0.44) |
-| 0.8 | 0.53 | 0.5556 | 0.2214879 | (a*, 0.44) |
-| 0.9 | 0.51 | 0.5263 | 0.1782580 | (a*, 0.71) |
+| 2 | 0.33 | 0.3333 | 0.0023076 | (a\*, 2) |
+| 2 | 0.30 | 0.3333 | 0.0197598 | (a\*, 2) |
+| 2 | 0.25 | 0.3333 | 0.0489030 | (a\*, 2) |
+| 1.5 | 0.39 | 0.4 | 0.0148433 | (a\*, 1.5) |
+| 3 | 0.24 | 0.25 | 0.0037152 | (a\*, 3) |
+| 0.8 | 0.555 | 0.5556 | 0.0057534 | (a\*, 0.44) |
+| 0.8 | 0.53 | 0.5556 | 0.2214879 | (a\*, 0.44) |
+| 0.9 | 0.51 | 0.5263 | 0.1782580 | (a\*, 0.71) |
 
-(a* from exact enclosures and bisection.) For all 12 computed pairs an exact search with one changed stake finds no violation at 0.97a* and finds one at 1.03a*. `crit.py`.
+(a\* from exact enclosures and bisection.) For all 12 computed pairs an exact search with one changed stake finds no violation at 0.97a\* and finds one at 1.03a\*. `crit.py`.
 
 ## 6. Checks
 - `exact.py` (fractions, straight from the definition of the game, no use of C): 335 parameter sets with r<1 where the theorem says "optimal", about 115,000 single-stake deviations compared exactly: none beats bold play, 85 undecided because the expansion was cut off.
@@ -172,4 +172,4 @@ On [0,1] C grows with a, and it depends continuously on a (stated without proof;
 
 ## 7. What is cited, what is not covered
 - Cited: bold play is optimal in a fair or unfavourable casino when prices do not rise (Dubins and Savage 1965; taken from the 2005 paper, the book was not read). It is used only for an unfavourable casino with w > 1/2. For the fair casino and for w ≤ 1/2 nothing is cited. The Lean proof in [lean](lean) proves this theorem as well (for casinos with one kind of bet), so nothing has to be cited any more; `lean/README.md` lists where it is shorter than the text above.
-- Not covered: favourable casinos, apart from the remark at the end of Section 4; the best plan where bold play is not optimal; a closed formula for a*.
+- Not covered: favourable casinos, apart from the remark at the end of Section 4; the best plan where bold play is not optimal; a closed formula for a\*.
