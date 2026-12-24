@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use a result, proof or program from this repository, please cite it."
 title: "math: counterexamples and proofs for published conjectures"
+abstract: "Counterexamples and proofs for published conjectures, each with a program or a written proof that can be checked. Found with computational help from Claude (Anthropic). Nothing here has been peer reviewed; results that others found first are credited in the README."
 type: software
 authors:
   - family-names: Croft
@@ -8,6 +9,5 @@ authors:
 repository-code: "https://github.com/elijahcroft/math"
 url: "https://github.com/elijahcroft/math"
 date-released: 2026-12-23
-license:
-  - MIT
-  - CC-BY-4.0
+# Written material: CC BY 4.0 (LICENSE-TEXT.md). Programs and Lean files: MIT (LICENSE).
+license: CC-BY-4.0
